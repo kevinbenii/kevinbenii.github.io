@@ -226,6 +226,18 @@
                             </div>
                             <p>K-AI Part 13 - Each tool's details dialog now has Edit and Delete buttons. The edit form uses the same client side validation as the server's Joi rules and sends a PUT request, and Delete asks to confirm before sending a DELETE request. A state variable shows if it worked, and the list updates right away without refreshing the page.</p>
                         </article>
+                        <!-- Project Part 14 -->
+                        <article class="card setup-card">
+                            <h4>Project Part 14 - Server CRUD MongoDB</h4>
+                            <img src="images/postrequest.png" alt="Screenshot of the K-AI AI Directory with tools saved in MongoDB">
+                            <div class="setup-links">
+                                <a href="https://github.com/kevinbenii/setup" target="_blank">Server Code</a><br>
+                                <a href="https://setup-qe5y.onrender.com/" target="_blank">Server on Render</a><br>
+                                <a href="https://github.com/kevinbenii/k-ai" target="_blank">Client Code</a><br>
+                                <a href="https://kevinbenii.github.io/k-ai/" target="_blank">Live Site</a>
+                            </div>
+                            <p>K-AI Part 14 - The tools are now saved in a MongoDB database with Mongoose, so added, edited, and deleted tools stay after the page or server restarts. Each tool has a schema and model that include a picture, and the POST, PUT, and DELETE requests save their changes to the database. The server still checks every tool with Joi before saving it.</p>
+                        </article>
                     </div>
                 </section>
             </main>
