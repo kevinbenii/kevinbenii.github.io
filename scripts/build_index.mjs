@@ -58,7 +58,7 @@ const experience = [
     points: ['Build fast, custom websites and Shopify stores for small businesses, handling development, design and client relationships.',
       'Launched 5 Shopify storefronts for sneaker, streetwear and luxury resale startups (including EZ Flips NC and Suave Sneaks), bringing in $1,250+ in project revenue and $40 a month in recurring revenue.',
       'Own the full client lifecycle, from consultation and tiered pricing to launch, with responsive design, SEO and analytics, plus code reviews, documentation and CI/CD.'] },
-  { when: 'Sep 2026 – Present', role: 'Scrum Master and Lead Developer', org: 'Hurricane Relief Management System', where: 'USC', tag: 'Team project', link: '#relief',
+  { when: 'Sep 2026 – Present', role: 'Scrum Master', org: 'Hurricane Relief Management System', where: 'USC', tag: 'Team project', link: '#relief',
     points: ['Lead a 3-person Agile team building a JavaFX app that tracks storms, matches families to shelters with space, and routes volunteers to open requests.',
       'Top contributor (85 of 218 commits): Java logic for hurricane-radius filtering, shelter check-in and password rules, plus JUnit tests and Javadoc.',
       'Closed 27 major issues and drove approval of the database schema; the team’s release has 323 JUnit tests.'] },
