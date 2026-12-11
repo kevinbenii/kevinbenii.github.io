@@ -6,6 +6,8 @@ import { writeFileSync } from 'node:fs'
 const SITE = 'https://kevinbenii.github.io/'
 const GH = 'https://github.com/kevinbenii'
 const LINKEDIN = 'https://www.linkedin.com/in/kevinbeni'
+const RESUME = 'assets/Kevin-Beni-Resume.pdf'
+const DL = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"/><path fill="currentColor" d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"/></svg>'
 
 const GH_ICON = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>'
 const ARROW = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg>'
@@ -185,6 +187,7 @@ const html = `<!doctype html>
           <p class="pf-hero__lede">Computer Information Systems student at the University of South Carolina, aiming at AI strategy, technology consulting, data analytics and software engineering. Every project below ships with a live demo or a reproducible benchmark, tests, and honest metrics.</p>
           <div class="pf-hero__actions">
             <a class="kb-btn kb-btn--primary" href="#work">See my work ${ARROW}</a>
+            <a class="kb-btn kb-btn--secondary" href="${RESUME}" download type="application/pdf">${DL}Resume (PDF)</a>
             ${ext(LINKEDIN, 'kb-btn kb-btn--secondary', `LinkedIn ${EXT}`)}
             ${ext(GH, 'kb-btn kb-btn--secondary', `${GH_ICON}GitHub`)}
           </div>
@@ -290,9 +293,11 @@ const html = `<!doctype html>
     <section class="pf-contact" id="contact" aria-labelledby="contact-title">
       <div class="kb-container">
         <h2 id="contact-title">Hiring for an internship?</h2>
-        <p>I am looking for roles in AI strategy, technology consulting, data analytics and software engineering. The fastest way to reach me is LinkedIn.</p>
+        <p>I am looking for roles in AI strategy, technology consulting, data analytics and software engineering. Email me or message me on LinkedIn.</p>
         <div class="pf-hero__actions">
-          ${ext(LINKEDIN, 'kb-btn kb-btn--primary', `Message me on LinkedIn ${EXT}`)}
+          <a class="kb-btn kb-btn--primary" href="mailto:kevinbeni326@gmail.com">Email me</a>
+          <a class="kb-btn kb-btn--secondary" href="${RESUME}" download type="application/pdf">${DL}Download resume</a>
+          ${ext(LINKEDIN, 'kb-btn kb-btn--secondary', `LinkedIn ${EXT}`)}
           ${ext(GH, 'kb-btn kb-btn--secondary', `${GH_ICON}See the code`)}
         </div>
       </div>
@@ -305,6 +310,7 @@ const html = `<!doctype html>
         <span>© ${new Date().getFullYear()} Kevin Beni</span>
         <nav aria-label="Footer">
           <a href="#work">Projects</a>
+          <a href="${RESUME}">Resume</a>
           ${ext(LINKEDIN, '', 'LinkedIn')}
           ${ext(GH, '', 'GitHub')}
           ${ext(`${GH}/kevinbenii.github.io/blob/main/LEGAL.md`, '', 'Licenses')}

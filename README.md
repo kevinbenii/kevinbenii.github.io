@@ -16,7 +16,7 @@ Personal portfolio of Kevin Beni, Computer Information Systems student (minor in
 | Experience | Internship, business, team project and AI club work, plus leadership |
 | Skills | Languages, data & ML, AI, web and practices |
 | Education | Degree, coursework, honors, and links to CSCE 242 and CSCE 190 class work |
-| Contact | LinkedIn and GitHub |
+| Contact | Email, resume download (`assets/Kevin-Beni-Resume.pdf`), LinkedIn and GitHub |
 
 ## How it's built
 
