@@ -245,14 +245,42 @@ function render(D) {
   ], S.demo_boutique.audits);
 }
 
-document.querySelectorAll("#tabs button").forEach((b) =>
-  b.addEventListener("click", () => {
-    document.querySelectorAll("#tabs button, .tab").forEach((x) => x.classList.remove("active"));
-    b.classList.add("active");
-    $(b.dataset.tab).classList.add("active");
-    history.replaceState(null, "", "#" + b.dataset.tab);
-    b.scrollIntoView({ block: "nearest", inline: "center" });
-  }));
+// Dashboard tabs: ARIA tab pattern (roles, aria-selected, roving tabindex, arrow/Home/End keys).
+const tabButtons = [...document.querySelectorAll("#tabs button")];
+$("tabs").setAttribute("role", "tablist");
+tabButtons.forEach((b) => {
+  const panel = $(b.dataset.tab);
+  b.id = "tab-" + b.dataset.tab;
+  b.setAttribute("role", "tab");
+  b.setAttribute("aria-controls", panel.id);
+  panel.setAttribute("role", "tabpanel");
+  panel.setAttribute("aria-labelledby", b.id);
+  panel.tabIndex = 0;
+});
+function selectTab(b, focus, updateHash = true) {
+  tabButtons.forEach((x) => {
+    const on = x === b;
+    x.classList.toggle("active", on);
+    x.setAttribute("aria-selected", String(on));
+    x.tabIndex = on ? 0 : -1;
+    $(x.dataset.tab).classList.toggle("active", on);
+  });
+  if (!updateHash) return;
+  history.replaceState(null, "", "#" + b.dataset.tab);
+  b.scrollIntoView({ block: "nearest", inline: "center" });
+  if (focus) b.focus();
+}
+tabButtons.forEach((b, i) => {
+  b.addEventListener("click", () => selectTab(b, false));
+  b.addEventListener("keydown", (e) => {
+    const n = tabButtons.length;
+    const to = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    selectTab(tabButtons[to], true);
+  });
+});
+selectTab(tabButtons.find((b) => b.classList.contains("active")) || tabButtons[0], false, false);
 
 fetch("data/shoplens.json")
   .then((r) => { if (!r.ok) throw new Error("data/shoplens.json: HTTP " + r.status); return r.json(); })
@@ -260,6 +288,6 @@ fetch("data/shoplens.json")
     render(D);
     const tab = location.hash.slice(1);
     const btn = document.querySelector(`#tabs button[data-tab="${CSS.escape(tab)}"]`);
-    if (btn) btn.click();
+    if (btn) selectTab(btn, false);
   })
   .catch((e) => { $("kpis").replaceChildren(); document.querySelector("main").prepend(el("p", "Could not load the dashboard data (" + e.message + "). Refresh to try again.", "kb-callout kb-callout--bad")); });
