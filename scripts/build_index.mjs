@@ -93,7 +93,6 @@ const certifications = [
   ['Anthropic', 'Claude Academy: Claude 101', 'Dec 2026'],
   ['Anthropic', 'Claude Academy: AI Fluency, Framework and Foundations', 'Dec 2026'],
   ['Google', 'Google AI Professional Certificate', 'Jul 2026'],
-  ['Certiport', 'Information Technology Specialist: Python', ''],
 ]
 
 const honors = [
