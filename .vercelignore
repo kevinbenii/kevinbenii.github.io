@@ -1,0 +1,8 @@
+# Not part of the website. GitHub Pages (Jekyll) doesn't publish these either.
+.vscode
+.github
+scripts
+docs
+README.md
+LEGAL.md
+shoplens/vendor/LICENSE-chartjs.md

@@ -1,6 +1,6 @@
 # Kevin Beni · Portfolio
 
-**Live site: [kevinbenii.github.io](https://kevinbenii.github.io/)**
+**Live site: [kevinbeni.vercel.app](https://kevinbeni.vercel.app/)** (mirror: [kevinbenii.github.io](https://kevinbenii.github.io/))
 
 Personal portfolio of Kevin Beni, Computer Information Systems student (minor in Business Information Management) at the University of South Carolina. It brings together nine projects, including a team project, in machine learning, data analytics, optimization, voice AI and full-stack web, plus experience, skills, education and coursework.
 
@@ -24,11 +24,21 @@ Personal portfolio of Kevin Beni, Computer Information Systems student (minor in
 - Styles: the shared design system in `kb/` plus `site.css`. Project screenshots live in `assets/projects/` (WebP, about 25 KB each).
 - No JavaScript, no cookies, no analytics and no third-party requests. A strict Content Security Policy only allows files from this site. Fonts are self-hosted.
 
+## Hosting
+
+The same files are served from two places, with no build step:
+
+- **Vercel** (main address, `kevinbeni.vercel.app`): every push to `main` deploys. `vercel.json` sets the security headers (Content-Security-Policy per page, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, no framing) and adds a trailing slash to folder addresses. `.vercelignore` keeps repository-only files (README, scripts, docs) off the site.
+- **GitHub Pages** (`kevinbenii.github.io`): unchanged. The home page's canonical link points to the Vercel address so search engines treat it as the main one.
+
+Links between pages on this site are root-relative (`/shoplens/`), so visitors stay on whichever address they opened. `404.html` is used by both hosts.
+
 ## Repository layout
 
 | Folder | Contents |
 |---|---|
 | `index.html`, `site.css`, `kb/`, `assets/` | Portfolio home page, design system, images |
+| `404.html`, `vercel.json`, `.vercelignore` | Not-found page and Vercel settings |
 | `scripts/` | Page generator |
 | `shoplens/`, `carematch/`, `twi-bridge/`, `feeline/` | Static live demos for four projects (precomputed results, no backend). Each folder is self-contained, with its own `legal.html` |
 | `csce242/` | Web Development: assignments, exercises and the K-AI semester project |
@@ -40,10 +50,10 @@ ShopLens, CareMatch, Twi Bridge and FeeLine run as static pages from this reposi
 
 | Demo | What it shows |
 |---|---|
-| [ShopLens](https://kevinbenii.github.io/shoplens/) | Store analytics, demand forecast, customer segments, SEO audit and product copy, precomputed from the UCI Online Retail dataset (CC BY 4.0) |
-| [CareMatch](https://kevinbenii.github.io/carematch/) | A week of caregiver schedules from OR-Tools CP-SAT vs a greedy dispatcher, plus a callout re-planning drill. All data is synthetic |
-| [Twi Bridge](https://kevinbenii.github.io/twi-bridge/) | English and Twi translation benchmark with 95% confidence intervals, and an in-browser Twi spelling helper |
-| [FeeLine](https://kevinbenii.github.io/feeline/) | Football transfer fee tracker: the 50 biggest fees, world-record history since 1893, the women's market and a leave-one-out tested fee model. Data adapted from Wikipedia (CC BY-SA 4.0) |
+| [ShopLens](https://kevinbeni.vercel.app/shoplens/) | Store analytics, demand forecast, customer segments, SEO audit and product copy, precomputed from the UCI Online Retail dataset (CC BY 4.0) |
+| [CareMatch](https://kevinbeni.vercel.app/carematch/) | A week of caregiver schedules from OR-Tools CP-SAT vs a greedy dispatcher, plus a callout re-planning drill. All data is synthetic |
+| [Twi Bridge](https://kevinbeni.vercel.app/twi-bridge/) | English and Twi translation benchmark with 95% confidence intervals, and an in-browser Twi spelling helper |
+| [FeeLine](https://kevinbeni.vercel.app/feeline/) | Football transfer fee tracker: the 50 biggest fees, world-record history since 1893, the women's market and a leave-one-out tested fee model. Data adapted from Wikipedia (CC BY-SA 4.0) |
 
 When a project gets its own repository with GitHub Pages, it is served at the same address, so links keep working; the folder here can then be deleted.
 
