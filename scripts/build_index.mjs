@@ -3,7 +3,8 @@
 // The project filter is CSS only (radio buttons + :has()), so it needs no script.
 import { writeFileSync } from 'node:fs'
 
-const SITE = 'https://kevinbenii.github.io/'
+// Canonical address (Vercel). GitHub Pages serves the same files at kevinbenii.github.io.
+const SITE = 'https://kevinbeni.vercel.app/'
 const GH = 'https://github.com/kevinbenii'
 const LINKEDIN = 'https://www.linkedin.com/in/kevinbeni'
 const RESUME = 'assets/Kevin-Beni-Resume.pdf'
@@ -48,19 +49,19 @@ const projects = [
     text: 'A JavaFX app that coordinates hurricane relief: it tracks storms, matches families to shelters with space, and routes volunteers to open requests with live driving directions. Built in Scrum sprints from requirements and UML through a tested release.',
     metric: ['323', 'JUnit tests; I wrote 85 of the team’s 218 commits'], stack: ['Java 21', 'JavaFX', 'JUnit', 'Maven', 'OpenRouteService'] },
   { id: 'shoplens', name: 'ShopLens', kind: 'Analytics engineering', img: 'shoplens', roles: ['data', 'ai', 'biz'],
-    live: 'https://kevinbenii.github.io/shoplens/', repo: null,
+    live: '/shoplens/', repo: null,
     text: 'Store analytics for small online shops: dbt models, a demand forecast, customer segments, an SEO audit and product-copy help.',
     metric: ['7 of 8', 'weeks the forecast beats a seasonal baseline'], stack: ['Python', 'SQL', 'dbt', 'DuckDB', 'LightGBM'] },
   { id: 'carematch', name: 'CareMatch', kind: 'Optimization · Operations', img: 'carematch', roles: ['data', 'swe', 'biz'],
-    live: 'https://kevinbenii.github.io/carematch/', repo: null,
+    live: '/carematch/', repo: null,
     text: 'Weekly caregiver scheduling for home-care agencies, with routing, continuity of care and one-second re-planning when someone calls out.',
     metric: ['81.5%', 'visit coverage, up from 76.8%, zero rule violations'], stack: ['Python', 'OR-Tools CP-SAT'] },
   { id: 'twibridge', name: 'Twi Bridge', kind: 'NLP research', img: 'twi-bridge', roles: ['ai', 'data'],
-    live: 'https://kevinbenii.github.io/twi-bridge/', repo: null,
+    live: '/twi-bridge/', repo: null,
     text: 'An honest English and Twi translation benchmark with confidence intervals, plus an in-browser Twi spelling helper for a low-resource language.',
     metric: ['1,500', 'test sentences, every system re-scored with confidence intervals'], stack: ['Python', 'sacreBLEU', 'Gradio'] },
   { id: 'feeline', name: 'FeeLine', kind: 'Sports analytics · Valuation model', img: 'feeline', roles: ['data', 'ai', 'biz'],
-    live: 'https://kevinbenii.github.io/feeline/', repo: null,
+    live: '/feeline/', repo: null,
     text: 'Tracks football’s 50 most expensive transfers, 130 years of world-record fees and the women’s market, with a model that flags over- and under-priced deals. Openly licensed data only.',
     metric: ['20.5%', 'lower error than a median baseline, nested leave-one-out'], stack: ['Python', 'NumPy', 'Ridge regression', 'SVG'] },
 ]

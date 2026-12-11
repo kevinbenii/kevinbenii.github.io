@@ -9,7 +9,7 @@ data and library licenses they use (UCI Online Retail CC BY 4.0, Chart.js MIT, M
 ## Privacy
 This site is static. It has no cookies, no analytics, no forms and no third-party scripts. The demos run
 only their own scripts and send nothing anywhere.
-GitHub Pages may keep its own server logs.
+GitHub Pages and Vercel, which host it, may keep their own server logs.
 
 ## Third-party assets
 | Asset | Used for | License |
