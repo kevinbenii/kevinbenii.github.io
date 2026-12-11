@@ -73,7 +73,7 @@
       ]
     },
     {
-      "source": "/shoplens/:path*",
+      "source": "/shoplens/(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -82,7 +82,7 @@
       ]
     },
     {
-      "source": "/carematch/:path*",
+      "source": "/carematch/(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -91,7 +91,7 @@
       ]
     },
     {
-      "source": "/feeline/:path*",
+      "source": "/feeline/(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "source": "/twi-bridge/:path*",
+      "source": "/twi-bridge/(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
