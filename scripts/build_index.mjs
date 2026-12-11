@@ -59,6 +59,10 @@ const projects = [
     live: 'https://kevinbenii.github.io/twi-bridge/', repo: null,
     text: 'An honest English and Twi translation benchmark with confidence intervals, plus an in-browser Twi spelling helper for a low-resource language.',
     metric: ['1,500', 'test sentences, every system re-scored with confidence intervals'], stack: ['Python', 'sacreBLEU', 'Gradio'] },
+  { id: 'feeline', name: 'FeeLine', kind: 'Sports analytics · Valuation model', img: 'feeline', roles: ['data', 'ai', 'biz'],
+    live: 'https://kevinbenii.github.io/feeline/', repo: null,
+    text: 'Tracks football’s 50 most expensive transfers, 130 years of world-record fees and the women’s market, with a model that flags over- and under-priced deals. Openly licensed data only.',
+    metric: ['20.5%', 'lower error than a median baseline, nested leave-one-out'], stack: ['Python', 'NumPy', 'Ridge regression', 'SVG'] },
 ]
 
 const experience = [

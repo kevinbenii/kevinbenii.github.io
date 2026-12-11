@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-kb-project="feeline">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>FeeLine: football transfer fee tracker</title>
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="FeeLine tracks football's 50 most expensive transfers, the world-record fee since 1893 and the women's market, with a leave-one-out tested fee model. Openly licensed data.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="kb/kb.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="kb">
+<a class="kb-skip" href="#main">Skip to content</a>
+  <header class="kb-header kb-header--static">
+    <div class="kb-header__inner">
+      <a class="kb-brand" href="https://kevinbenii.github.io/" aria-label="Kevin Beni, portfolio home"><span class="kb-mark" aria-hidden="true">KB</span><span class="kb-brand__name">Kevin Beni</span></a>
+      <span class="kb-crumb" aria-hidden="true">/</span>
+      <span class="kb-project-name">FeeLine</span>
+      <nav class="kb-nav" aria-label="Portfolio">
+        <a href="https://kevinbenii.github.io/#projects"><span>Projects</span></a>
+        <a class="kb-nav__cta" href="https://kevinbenii.github.io/#contact"><span>Contact</span></a>
+      </nav>
+    </div>
+  </header>
+
+<section class="fl-hero">
+  <div class="kb-container">
+    <span class="kb-eyebrow">Data analytics · Valuation model · Football</span>
+    <h1 class="kb-title">Who pays what for football’s most expensive players</h1>
+    <p class="kb-lede">FeeLine tracks the 50 biggest transfer fees ever paid, 130 years of world-record fees and the women’s market, and tests a model that says which deals look over or under the going rate. <span class="kb-pill">Openly licensed data only</span></p>
+  </div>
+</section>
+
+<main id="main" class="kb-container">
+  <p id="load-error" class="kb-pill kb-pill--bad" hidden>The data could not be loaded. Please reload the page.</p>
+  <section id="kpis" class="kpis" aria-label="Headline numbers" aria-live="polite">
+    <div class="kpi" aria-hidden="true"><div class="kb-skeleton sk-l"></div><div class="kb-skeleton sk-v"></div></div><div class="kpi" aria-hidden="true"><div class="kb-skeleton sk-l"></div><div class="kb-skeleton sk-v"></div></div><div class="kpi" aria-hidden="true"><div class="kb-skeleton sk-l"></div><div class="kb-skeleton sk-v"></div></div><div class="kpi" aria-hidden="true"><div class="kb-skeleton sk-l"></div><div class="kb-skeleton sk-v"></div></div><div class="kpi" aria-hidden="true"><div class="kb-skeleton sk-l"></div><div class="kb-skeleton sk-v"></div></div>
+  </section>
+
+  <section class="card">
+    <h2>The world transfer record, 1893 to today <span class="muted" id="rec-note"></span></h2>
+    <div class="chart" id="rec-chart"></div>
+    <p class="muted small" id="rec-caption"></p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Where the money goes</h2>
+      <p class="small muted">Share of top-50 fees paid by English clubs, by era.</p>
+      <div id="eras" class="bars"></div>
+    </div>
+    <div class="card">
+      <h2>Spend by buying country</h2>
+      <p class="small muted">Total top-50 fees paid, € millions.</p>
+      <div id="buyers" class="bars"></div>
+    </div>
+  </section>
+
+  <section class="card" id="table-card">
+    <h2>The top 50 transfers <span class="muted small" id="tbl-count"></span></h2>
+    <div class="filters" role="group" aria-label="Filter transfers">
+      <label class="f"><span>Search</span><input id="q" class="kb-input" type="search" maxlength="40" placeholder="Player or club" autocomplete="off"></label>
+      <label class="f"><span>Position</span><select id="f-pos" class="kb-select"><option value="">All</option></select></label>
+      <label class="f"><span>Buyer country</span><select id="f-buy" class="kb-select"><option value="">All</option></select></label>
+    </div>
+    <div class="kb-table-wrap">
+      <table class="kb-table" id="tbl">
+        <thead><tr>
+          <th><button data-k="player">Player</button></th>
+          <th><button data-k="year">Year</button></th>
+          <th>Move</th>
+          <th><button data-k="position">Position</button></th>
+          <th class="num"><button data-k="fee_eur_m">Fee €m</button></th>
+          <th class="num"><button data-k="model_eur_m">Model €m</button></th>
+          <th class="num"><button data-k="premium_pct">vs model</button></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="muted small">“Model €m” is the fee the model predicts for that deal when the deal itself is left out of training (leave-one-out), so every number is an honest out-of-sample estimate. A positive “vs model” means the buyer paid more than comparable deals suggest.</p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Fee estimator</h2>
+      <p class="small">If a club pays a top-50 fee, roughly how big will it be? Pick the deal type.</p>
+      <div class="est-form">
+        <label class="f"><span>Season</span><select id="e-year" class="kb-select"></select></label>
+        <label class="f"><span>Position</span><select id="e-pos" class="kb-select"></select></label>
+        <label class="f"><span>Buyer’s league</span><select id="e-buy" class="kb-select"></select></label>
+        <label class="f"><span>Seller’s league</span><select id="e-sell" class="kb-select"></select></label>
+        <label class="chk"><input type="checkbox" id="e-rep"> Player already had a top-50 move</label>
+      </div>
+      <div class="est-out" aria-live="polite">
+        <div class="big" id="e-val">–</div>
+        <div class="muted small" id="e-range"></div>
+      </div>
+      <p class="muted small">Only valid inside the elite market the model was trained on (fees of €76m and up). It is a teaching model, not a price for any real player.</p>
+    </div>
+    <div class="card">
+      <h2>How good is the model?</h2>
+      <div class="kb-table-wrap"><table class="kb-table" id="eval"><thead><tr><th>Method</th><th class="num">MAE €m</th><th class="num">MAPE</th><th class="num">R² (log)</th></tr></thead><tbody></tbody></table></div>
+      <h3 class="h3">What moves the price</h3>
+      <div id="coef" class="bars"></div>
+      <p class="muted small" id="eval-note"></p>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Clubs: net sellers and net buyers</h2>
+      <p class="small muted">Top-50 fees received minus fees paid, € millions.</p>
+      <div id="clubs" class="bars bars--signed"></div>
+    </div>
+    <div class="card">
+      <h2>The women’s market</h2>
+      <p class="small" id="w-note"></p>
+      <div class="kb-table-wrap"><table class="kb-table" id="wtbl"><thead><tr><th>Player</th><th>Move</th><th class="num">Fee €k</th><th class="num">Year</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="card notes">
+    <h2>Data and method</h2>
+    <ul class="small">
+      <li><strong>Source.</strong> <span id="src-line"></span> Tables were converted to CSV by hand; clubs were tagged with their league’s country. No Transfermarkt or other scraped data is used, and nothing here is a “market value”.</li>
+      <li><strong>Model.</strong> Ridge regression on log(fee) with season, position, buyer and seller league, repeat move and domestic move. The ridge strength is chosen inside each leave-one-out fold, so the scores above are fully out of sample.</li>
+      <li><strong>Limits.</strong> 50 deals is a small, top-truncated sample: player age, contract length, add-ons and form are not in the open data yet. Read “vs model” as “unusual for its type”, not as a verdict on a player.</li>
+    </ul>
+  </section>
+</main>
+  <footer class="kb-footer">
+    <div class="kb-footer__inner">
+      <div>
+        <h2>FeeLine</h2>
+        <p>A tracker and valuation model for football's most expensive transfers, built only on openly licensed data. Transfer data: Wikipedia contributors, <a href="https://en.wikipedia.org/wiki/List_of_most_expensive_association_football_transfers" rel="noopener noreferrer">List of most expensive association football transfers</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>
+        <p>Built by <a href="https://kevinbenii.github.io/">Kevin Beni</a>, Computer Information Systems, University of South Carolina.</p>
+      </div>
+      <div>
+        <h2>More projects</h2>
+        <ul class="kb-footer__projects">
+            <li><span class="kb-dot kb-dot--stormready" aria-hidden="true"></span><a href="https://kevinbenii.github.io/stormready-sc/">StormReady SC</a></li>
+            <li><span class="kb-dot kb-dot--pitchperfect" aria-hidden="true"></span><a href="https://kevinbenii.github.io/pitchperfect/">PitchPerfect</a></li>
+            <li><span class="kb-dot kb-dot--shoplens" aria-hidden="true"></span><a href="https://kevinbenii.github.io/shoplens/">ShopLens</a></li>
+            <li><span class="kb-dot kb-dot--carematch" aria-hidden="true"></span><a href="https://kevinbenii.github.io/carematch/">CareMatch</a></li>
+            <li><span class="kb-dot kb-dot--twibridge" aria-hidden="true"></span><a href="https://kevinbenii.github.io/twi-bridge/">Twi Bridge</a></li>
+            <li class="is-current"><span class="kb-dot kb-dot--feeline" aria-hidden="true"></span><a href="https://kevinbenii.github.io/feeline/">FeeLine</a></li>
+            <li><span class="kb-dot kb-dot--kai" aria-hidden="true"></span><a href="https://kevinbenii.github.io/k-ai/">K-AI</a></li>
+            <li><span class="kb-dot kb-dot--chores" aria-hidden="true"></span><a href="https://kevinbenii.github.io/Chore-Chart/">Chore Planner</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="kb-footer__bar">
+      <div>
+        <span>© 2026 Kevin Beni. All rights reserved. Data under CC BY-SA 4.0.</span>
+        <nav aria-label="Footer">
+          <a href="https://github.com/kevinbenii" rel="noopener noreferrer">GitHub</a>
+          <a href="legal.html">Terms &amp; licenses</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+<script src="app.js"></script>
+</body>
+</html>
