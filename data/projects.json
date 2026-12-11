@@ -154,7 +154,7 @@
         "data"
       ],
       "live": "/twi-bridge/",
-      "text": "An honest English and Twi translation benchmark with confidence intervals, plus an in-browser Twi spelling helper for a low-resource language.",
+      "text": "A reproducible English and Twi translation benchmark with confidence intervals, plus an in-browser Twi spelling helper for a low-resource language.",
       "metric": [
         "1,500",
         "test sentences, every system re-scored with confidence intervals"

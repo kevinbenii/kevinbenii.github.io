@@ -17,13 +17,13 @@ const EXT = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
 // Role tracks. Keys are used in data-roles and in the CSS filter (site.css).
 const roles = [
   { key: 'ai', label: 'AI & machine learning', short: 'AI & ML',
-    text: 'Trained and evaluated models with honest validation, plus LLM and speech products with guardrails.' },
+    text: 'Models trained and evaluated with rigorous validation, plus LLM and speech products with guardrails.' },
   { key: 'data', label: 'Data & analytics', short: 'Data & analytics',
     text: 'Pipelines, dbt models, forecasts and dashboards that turn raw data into decisions.' },
   { key: 'swe', label: 'Software engineering', short: 'Software',
     text: 'Tested, deployed web apps with CI, security checks and a shared design system.' },
   { key: 'biz', label: 'Strategy & consulting', short: 'Strategy & consulting',
-    text: 'Problems picked from real operations: sales coaching, small shops, home care, storm planning and the football transfer market.' },
+    text: 'Projects grounded in real business operations: sales coaching, small shops, home care, storm planning and the football transfer market.' },
 ]
 
 // Projects come from one file: data/projects.json. Add a project there and rebuild;
@@ -54,7 +54,7 @@ const experience = [
     points: ['Design, build and refine front-end pages and UI components in HTML, CSS and JavaScript for a homecare startup’s website, testing changes before production.',
       'Research and recommend design alternatives, then implement the coding changes to front-end pages and UI elements.',
       'Work with developers on mobile-responsive layouts that work across phones, tablets and desktops.'] },
-  { when: 'Jan 2026 – Present', role: 'Co-Founder and Web Developer', org: 'Webs by Ward', where: 'Raleigh, NC', tag: 'Business',
+  { when: 'Jan 2026 – Present', role: 'Co-Founder and Web Developer', org: 'Webs by Ward', where: 'Raleigh, NC', tag: 'Founder',
     points: ['Build fast, custom websites and Shopify stores for small businesses, handling development, design and client relationships.',
       'Launched 5 Shopify storefronts for sneaker, streetwear and luxury resale startups (including EZ Flips NC and Suave Sneaks), bringing in $1,250+ in project revenue and $40 a month in recurring revenue.',
       'Own the full client lifecycle, from consultation and tiered pricing to launch, with responsive design, SEO and analytics, plus code reviews, documentation and CI/CD.'] },
@@ -62,13 +62,10 @@ const experience = [
     points: ['Lead a 3-person Agile team building a JavaFX app that tracks storms, matches families to shelters with space, and routes volunteers to open requests.',
       'Top contributor (85 of 218 commits): Java logic for hurricane-radius filtering, shelter check-in and password rules, plus JUnit tests and Javadoc.',
       'Closed 27 major issues and drove approval of the database schema; the team’s release has 323 JUnit tests.'] },
-  { when: 'Oct 2026 – Present', role: 'Member, voice AI team', org: 'Gamecock AI & Machine Learning Association (GAMA)', where: 'USC', tag: 'AI',
+  { when: 'Oct 2026 – Present', role: 'Voice AI Team Member', org: 'Gamecock AI & Machine Learning Association (GAMA)', where: 'USC', tag: 'Student org',
     points: ['Build an AI voice roleplay platform with an 8-person team so marketing students can practice consultative selling.',
       'Engineer the full flow (scenario setup, live voice chat, transcript, scored feedback) with speech-to-text, text-to-speech and LLM personas, testing with real users.',
       'Turned a grading rubric into weighted criteria that return an overall score, evidence from the transcript and an improved answer.'] },
-  { when: 'Jun 2024 – Sep 2024', role: 'Busser', org: 'Rioz Brazilian Steakhouse', where: 'Myrtle Beach, SC', tag: 'Work',
-    points: ['Cleared and reset tables quickly for servers during high-volume service.',
-      'Kept the dining room clean and helped staff across the shift to keep guests happy.'] },
 ]
 
 const leadership = [
@@ -76,8 +73,6 @@ const leadership = [
   ['Recruitment Advisor (Rho Alpha)', 'USC Interfraternity Council · Jul 2026 – Present', 'Chosen through a competitive selection to mentor 1,000+ potential new members and sponsor 35+ directly; trained in mentorship and conflict resolution.'],
   ['Diversity, Equity and Inclusion Chair', 'USC Sigma Phi Epsilon · Mar 2026 – Present', 'Lead chapter-wide initiatives and training, and set strategy with the executive board and campus groups.'],
   ['Recruitment Committee', 'USC Sigma Phi Epsilon · Jul 2026 – Present', 'Plan and promote recruitment events with chapter leadership to grow the chapter and connect with prospective members.'],
-  ['STEM Night Mentor', 'Computer Science Honor Society', 'Mentored students at STEM nights.'],
-  ['Captain, Men’s Soccer', 'Carolina Forest High School', 'Led the team to regional championships.'],
 ]
 
 const skills = [
@@ -97,10 +92,9 @@ const certifications = [
 const honors = [
   ['2025–2026', 'South Carolina LIFE Scholarship (merit)'],
   ['2024', 'ArcGIS Online Competition, Top 4 in South Carolina'],
-  ['High school', 'Computer Science Honor Society, National Honor Society'],
 ]
 
-const coursework = ['Data Analytics', 'Software Design', 'Linear Algebra', 'Numerical Methods', 'Scientific Computing', 'Networking', 'Embedded Systems', 'Real-Time Software']
+const coursework = ['Algorithmic Design I & II (Java)', 'Software Engineering', 'Web Applications', 'Discrete Mathematics', 'UNIX/Linux Fundamentals', 'Computer Hardware Foundations', 'Principles of Management', 'Survey of Accounting', 'Economics']
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 const ext = (href, cls, label) => `<a class="${cls}" href="${href}" rel="noopener noreferrer">${label}</a>`
@@ -197,7 +191,7 @@ const html = `<!doctype html>
           <p class="pf-hero__eyebrow"><span class="pf-hero__dot" aria-hidden="true"></span>Open to internships</p>
           <h1 class="pf-hero__title" id="hero-title">Kevin Beni</h1>
           <p class="pf-hero__tagline">I build data and AI products that solve <span>real problems</span>.</p>
-          <p class="pf-hero__lede">Computer Information Systems student at the University of South Carolina, aiming at AI strategy, technology consulting, data analytics and software engineering. Every project below comes with a live demo, a video or a reproducible benchmark, plus tests and honest metrics.</p>
+          <p class="pf-hero__lede">Computer Information Systems student at the University of South Carolina, focused on AI strategy, technology consulting, data analytics and software engineering. Every project below comes with a live demo, a video or a reproducible benchmark, plus tests and measured results.</p>
           <div class="pf-hero__actions">
             <a class="kb-btn kb-btn--primary" href="#work">See my work ${ARROW}</a>
             <a class="kb-btn kb-btn--secondary" href="${RESUME}" download type="application/pdf">${DL}Resume (PDF)</a>
@@ -330,7 +324,7 @@ const html = `<!doctype html>
     <section class="pf-contact" id="contact" aria-labelledby="contact-title">
       <div class="kb-container">
         <h2 id="contact-title">Hiring for an internship?</h2>
-        <p>I am looking for roles in AI strategy, technology consulting, data analytics and software engineering. Email me or message me on LinkedIn.</p>
+        <p>I am seeking internships in AI strategy, technology consulting, data analytics and software engineering. Email me or message me on LinkedIn.</p>
         <div class="pf-hero__actions">
           <a class="kb-btn kb-btn--primary" href="mailto:kevinbeni326@gmail.com">Email me</a>
           <a class="kb-btn kb-btn--secondary" href="${RESUME}" download type="application/pdf">${DL}Download resume</a>
