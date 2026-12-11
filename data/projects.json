@@ -98,7 +98,7 @@
     {
       "id": "kai",
       "name": "K-AI",
-      "kind": "AI search · Answer engine",
+      "kind": "AI assistant · Answer engine",
       "featured": true,
       "img": "k-ai",
       "roles": [
@@ -108,7 +108,7 @@
       ],
       "live": "https://kevinbenii.github.io/k-ai/",
       "repo": "https://github.com/kevinbenii/k-ai",
-      "text": "An answer engine for choosing AI tools: ask a question, get a brief with a decision matrix and a numbered source for every claim. Runs in the browser with no server, with an optional Claude mode. Grew out of a USC course project presented to the CSE department.",
+      "text": "An AI tool answer engine with Nyansa, a voice assistant: ask out loud or type, and get a short brief with a decision matrix and a numbered source for every claim. Runs in the browser with no server, with an optional Claude mode. Grew out of a USC course project presented to the CSE department.",
       "metric": [
         "97.5%",
         "top-1 accuracy on a 40-question retrieval benchmark"
@@ -117,6 +117,7 @@
         "React",
         "Vite",
         "BM25 search",
+        "Web Speech API",
         "Claude API"
       ]
     },
