@@ -3,8 +3,8 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
-const gbp = (v, d = 0) => "£" + Number(v).toLocaleString("en-GB", { maximumFractionDigits: d, minimumFractionDigits: d });
-const num = (v, d = 0) => Number(v).toLocaleString("en-GB", { maximumFractionDigits: d, minimumFractionDigits: d });
+const usd = (v, d = 0) => "$" + Number(v).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
+const num = (v, d = 0) => Number(v).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
 const pct = (v, d = 0) => (100 * v).toFixed(d) + "%";
 const BLUE = "#008060", GREY = "#a3adbd", GREEN = "#047857", ORANGE = "#d97706";
 
@@ -69,14 +69,14 @@ function render(D) {
 
   // Overview
   kpis("kpis", [
-    [gbp(K.revenue), "Net merchandise revenue"], [num(K.orders), "Orders"], [gbp(K.aov, 2), "Average order value"],
+    [usd(K.revenue), "Net merchandise revenue"], [num(K.orders), "Orders"], [usd(K.aov, 2), "Average order value"],
     [num(K.customers), "Identified customers"], [pct(K.repeat_customer_rate), "Customers who ordered again"],
     [pct(K.return_rate_units, 1), "Units returned"],
   ]);
   const months = A.monthly.map((m) => m.month.slice(0, 7));
   chart("ch-monthly", {
     data: { labels: months, datasets: [
-      { type: "bar", label: "Revenue (£)", data: A.monthly.map((m) => m.revenue), backgroundColor: BLUE, yAxisID: "y" },
+      { type: "bar", label: "Revenue (USD)", data: A.monthly.map((m) => m.revenue), backgroundColor: BLUE, yAxisID: "y" },
       { type: "line", label: "Orders", data: A.monthly.map((m) => m.orders), borderColor: ORANGE, backgroundColor: ORANGE, yAxisID: "y1" },
     ] },
     options: { scales: { y: { position: "left" }, y1: { position: "right", grid: { drawOnChartArea: false } } } },
@@ -90,15 +90,15 @@ function render(D) {
     (() => {
       const full = A.monthly.slice(0, -1); // the last month is partial (data ends on the 9th)
       const hi = full.reduce((a, b) => (a.revenue > b.revenue ? a : b)), lo = full.reduce((a, b) => (a.revenue < b.revenue ? a : b));
-      const name = (m) => new Date(m.month + "T00:00:00").toLocaleString("en-GB", { month: "long", year: "numeric" });
-      return `Revenue peaks in ${name(hi)} at ${gbp(hi.revenue)}, ${num(hi.revenue / lo.revenue, 1)}x the quietest month (${name(lo)}). Build stock from September.`;
+      const name = (m) => new Date(m.month + "T00:00:00").toLocaleString("en-US", { month: "long", year: "numeric" });
+      return `Revenue peaks in ${name(hi)} at ${usd(hi.revenue)}, ${num(hi.revenue / lo.revenue, 1)}x the quietest month (${name(lo)}). Build stock from September.`;
     })(),
     `The next-week SKU forecast cuts error from ${pct(sn.sku_week_wape)} to ${pct(lgb.sku_week_wape)} WAPE vs the seasonal-naive baseline (${F.folds} weekly backtests).`,
     `Product pages scored ${S.store.before.avg_score}/100 on the SEO audit before the copy assistant and ${S.store.after.avg_score}/100 after.`,
   ].forEach((t) => ins.appendChild(el("li", t)));
   chart("ch-cats", {
     type: "bar",
-    data: { labels: A.categories.map((c) => c.category), datasets: [{ label: "Revenue (£)", data: A.categories.map((c) => c.revenue), backgroundColor: BLUE }] },
+    data: { labels: A.categories.map((c) => c.category), datasets: [{ label: "Revenue (USD)", data: A.categories.map((c) => c.revenue), backgroundColor: BLUE }] },
     options: { indexAxis: "y", plugins: { legend: { display: false } } },
   });
 
@@ -142,7 +142,7 @@ function render(D) {
     type: "bar",
     data: { labels: A.segments.map((s) => s.rfm_segment), datasets: [
       { label: "Customers", data: A.segments.map((s) => s.customers), backgroundColor: GREY, yAxisID: "y" },
-      { label: "Revenue (£)", data: A.segments.map((s) => s.revenue), backgroundColor: BLUE, yAxisID: "y1" },
+      { label: "Revenue (USD)", data: A.segments.map((s) => s.revenue), backgroundColor: BLUE, yAxisID: "y1" },
     ] },
     options: { scales: { y: { position: "left" }, y1: { position: "right", grid: { drawOnChartArea: false } } } },
   });
@@ -176,7 +176,7 @@ function render(D) {
   // Products
   table("top-products", [
     { label: "#", key: "_i" }, { label: "Product", key: "description" }, { label: "Category", key: "category" },
-    { label: "Revenue", key: "revenue", num: 1, fmt: (v) => gbp(v) }, { label: "Units", key: "units", num: 1, fmt: (v) => num(v) },
+    { label: "Revenue", key: "revenue", num: 1, fmt: (v) => usd(v) }, { label: "Units", key: "units", num: 1, fmt: (v) => num(v) },
   ], A.top_products.map((p, i) => Object.assign({ _i: i + 1 }, p)));
   table("pairs", [
     { label: "If they buy", key: "description_a" }, { label: "they also buy", key: "description_b" },
@@ -185,7 +185,7 @@ function render(D) {
   const totRev = A.abc.reduce((s, r) => s + r.revenue, 0), totSku = A.abc.reduce((s, r) => s + r.skus, 0);
   table("abc", [
     { label: "Class", key: "abc_class" }, { label: "SKUs", key: "skus", num: 1, fmt: (v) => `${num(v)} (${pct(v / totSku)})` },
-    { label: "Revenue", key: "revenue", num: 1, fmt: (v) => `${gbp(v)} (${pct(v / totRev)})` },
+    { label: "Revenue", key: "revenue", num: 1, fmt: (v) => `${usd(v)} (${pct(v / totRev)})` },
   ], A.abc);
   table("returns", [
     { label: "Product", key: "description" }, { label: "Sold", key: "units", num: 1, fmt: (v) => num(v) },
