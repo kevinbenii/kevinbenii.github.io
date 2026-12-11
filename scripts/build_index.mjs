@@ -42,6 +42,11 @@ const projects = [
     live: 'https://kevinbenii.github.io/Chore-Chart/', repo: `${GH}/Chore-Chart`,
     text: 'Fair weekly chore plans for a household, built around everyone’s free time and ages. Used by 70+ people.',
     metric: ['18.3 → 0', 'schedule conflicts a week across 200 test households'], stack: ['JavaScript', 'Local search'] },
+  { id: 'relief', featured: true, short: 'Hurricane Relief', team: 'Team of 3 with Jon Luu (design lead) and Max Vogel (dev lead). My role: Scrum Master.', name: 'Hurricane Relief Management System', kind: 'Team project · Java desktop app', img: 'hurricane-relief.svg',
+    imgAlt: 'Architecture diagram: families, volunteers and shelter staff use 20 JavaFX screens that call one Server facade, which uses hurricane, shelter, request and user managers, JSON storage and the OpenRouteService API', roles: ['swe', 'biz'],
+    live: null, repo: `${GH}/completesystemdesign`, video: 'https://youtu.be/UrnvAgf0Tps', videoLabel: 'Watch walkthrough',
+    text: 'A JavaFX app that coordinates hurricane relief: it tracks storms, matches families to shelters with space, and routes volunteers to open requests with live driving directions. Built in Scrum sprints from requirements and UML through a tested release.',
+    metric: ['323', 'JUnit tests; I wrote 85 of the team’s 218 commits'], stack: ['Java 21', 'JavaFX', 'JUnit', 'Maven', 'OpenRouteService'] },
   { id: 'shoplens', name: 'ShopLens', kind: 'Analytics engineering', img: 'shoplens', roles: ['data', 'ai', 'biz'],
     live: null, repo: null,
     text: 'Store analytics for small online shops: dbt models, a demand forecast, customer segments, an SEO audit and product-copy help.',
@@ -63,9 +68,9 @@ const experience = [
   { when: 'Jan 2026 – Present', role: 'Co-Founder and Web Developer', org: 'Webs by Ward', where: 'Raleigh, NC', tag: 'Business',
     points: ['Launched five Shopify stores for sneaker and resale startups, from requirements and pricing to SEO.',
       'Turn client requirements into business rules, with code reviews, documentation and CI/CD.'] },
-  { when: 'Sep 2026 – Present', role: 'Scrum Master and Lead Developer', org: 'Hurricane Relief Management System', where: 'USC', tag: 'Team project',
+  { when: 'Sep 2026 – Present', role: 'Scrum Master and Lead Developer', org: 'Hurricane Relief Management System', where: 'USC', tag: 'Team project', link: '#relief',
     points: ['Lead a 3-person Agile team; closed 27 major issues and drove approval of the database schema.',
-      'Top contributor (50 commits): Java server logic for hurricane-radius filtering and nearest-shelter search, with Javadoc for every public class.'] },
+      'Top contributor (85 of 218 commits): Java logic for hurricane-radius filtering, shelter check-in and password rules, plus JUnit tests and Javadoc.'] },
   { when: 'Sep 2026 – Present', role: 'Member, voice AI team', org: 'Gamecock AI & Machine Learning Association (GAMA)', where: 'USC', tag: 'AI',
     points: ['One of 8 builders of a voice AI roleplay tool for marketing students: scenario setup, live voice chat, transcript and scored feedback.',
       'Turned a grading rubric into weighted criteria that score AI responses for accuracy, performance and clarity.'] },
@@ -85,9 +90,10 @@ const skills = [
 ]
 
 const certifications = [
-  ['Google', 'Google AI Professional Certificate (2026)'],
-  ['Certiport', 'Information Technology Specialist: Python'],
-  ['OSHA', 'OSHA 10-Hour General Industry Safety'],
+  ['Anthropic', 'Claude Academy: Claude 101', 'Dec 2026'],
+  ['Anthropic', 'Claude Academy: AI Fluency, Framework and Foundations', 'Dec 2026'],
+  ['Google', 'Google AI Professional Certificate', 'Jul 2026'],
+  ['Certiport', 'Information Technology Specialist: Python', ''],
 ]
 
 const honors = [
@@ -106,18 +112,20 @@ const liveCount = projects.filter((p) => p.live).length
 const card = (p) => `
           <article class="pf-card${p.featured ? ' pf-card--featured' : ''}" id="${p.id}" data-kb-project="${p.id}" data-roles="${p.roles.join(' ')}">
             <div class="pf-card__media">
-              <img src="assets/projects/${p.img}.webp" width="800" height="500" ${p.featured ? '' : 'loading="lazy" '}decoding="async" alt="Screenshot of the ${esc(p.name)} app">
-              ${p.live ? '<span class="kb-pill kb-pill--good pf-card__status">Live demo</span>' : '<span class="kb-pill kb-pill--neutral pf-card__status">Demo coming soon</span>'}
+              <img src="assets/projects/${p.img.includes('.') ? p.img : `${p.img}.webp`}" width="800" height="500" ${p.featured ? '' : 'loading="lazy" '}decoding="async" alt="${esc(p.imgAlt || `Screenshot of the ${p.name} app`)}">
+              ${p.live ? '<span class="kb-pill kb-pill--good pf-card__status">Live demo</span>' : p.video ? '<span class="kb-pill kb-pill--neutral pf-card__status">Video demo</span>' : '<span class="kb-pill kb-pill--neutral pf-card__status">Demo coming soon</span>'}
             </div>
             <div class="pf-card__body">
-              <span class="pf-card__kind">${p.featured ? 'Featured · ' : ''}${esc(p.kind)}</span>
-              <h3 class="pf-card__title">${esc(p.name)}</h3>
+              <span class="pf-card__kind">${esc(p.kind)}</span>
+              <h3 class="pf-card__title">${esc(p.name)}</h3>${p.team ? `
+              <p class="pf-card__team">${esc(p.team)}</p>` : ''}
               <p class="pf-card__text">${esc(p.text)}</p>
               <p class="pf-metric"><strong>${esc(p.metric[0])}</strong> <span>${esc(p.metric[1])}</span></p>
               <ul class="pf-stack" aria-label="Built with">${p.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
               <p class="pf-card__roles"><span class="pf-visually-hidden">Fits: </span>${p.roles.map((r) => `<span>${esc(roleLabel(r))}</span>`).join('')}</p>
               <div class="pf-card__actions">${p.live ? `
-                <a class="kb-btn kb-btn--primary kb-btn--sm" href="${p.live}">Open demo ${ARROW}</a>` : ''}${p.repo ? `
+                <a class="kb-btn kb-btn--primary kb-btn--sm" href="${p.live}">Open demo ${ARROW}</a>` : ''}${p.video ? `
+                ${ext(p.video, 'kb-btn kb-btn--primary kb-btn--sm', `${esc(p.videoLabel)} ${EXT}`)}` : ''}${p.repo ? `
                 ${ext(p.repo, 'kb-btn kb-btn--secondary kb-btn--sm', `${GH_ICON}Code`)}` : ''}
               </div>
             </div>
@@ -131,7 +139,7 @@ const roleCards = roles.map((r) => `
           <li class="pf-role" data-role="${r.key}">
             <h3>${esc(r.label)}</h3>
             <p>${esc(r.text)}</p>
-            <p class="pf-role__projects">${projects.filter((p) => p.roles.includes(r.key)).map((p) => `<a href="#${p.id}">${esc(p.name)}</a>`).join('')}</p>
+            <p class="pf-role__projects">${projects.filter((p) => p.roles.includes(r.key)).map((p) => `<a href="#${p.id}">${esc(p.short || p.name)}</a>`).join('')}</p>
           </li>`).join('')
 
 const expItems = experience.map((e) => `
@@ -139,7 +147,7 @@ const expItems = experience.map((e) => `
             <div class="pf-exp__when"><span>${esc(e.when)}</span><span class="kb-pill kb-pill--neutral">${esc(e.tag)}</span></div>
             <div class="pf-exp__body">
               <h3>${esc(e.role)}</h3>
-              <p class="pf-exp__org">${esc(e.org)} · ${esc(e.where)}</p>
+              <p class="pf-exp__org">${e.link ? `<a href="${e.link}">${esc(e.org)}</a>` : esc(e.org)} · ${esc(e.where)}</p>
               <ul>${e.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
             </div>
           </li>`).join('')
@@ -191,7 +199,7 @@ const html = `<!doctype html>
           <p class="pf-hero__eyebrow"><span class="pf-hero__dot" aria-hidden="true"></span>Open to internships</p>
           <h1 class="pf-hero__title" id="hero-title">Kevin Beni</h1>
           <p class="pf-hero__tagline">I build data and AI products that solve <span>real problems</span>.</p>
-          <p class="pf-hero__lede">Computer Information Systems student at the University of South Carolina, aiming at AI strategy, technology consulting, data analytics and software engineering. Every project below ships with a live demo or a reproducible benchmark, tests, and honest metrics.</p>
+          <p class="pf-hero__lede">Computer Information Systems student at the University of South Carolina, aiming at AI strategy, technology consulting, data analytics and software engineering. Every project below comes with a live demo, a video or a reproducible benchmark, plus tests and honest metrics.</p>
           <div class="pf-hero__actions">
             <a class="kb-btn kb-btn--primary" href="#work">See my work ${ARROW}</a>
             <a class="kb-btn kb-btn--secondary" href="${RESUME}" download type="application/pdf">${DL}Resume (PDF)</a>
@@ -218,9 +226,20 @@ const html = `<!doctype html>
             <li><strong>Now</strong> Web Development Intern, Blue Safe Homecare</li>
             <li><strong>Founder</strong> Webs by Ward, 5 Shopify stores launched</li>
             <li><strong>Award</strong> ArcGIS Online Competition, Top 4 in SC</li>
-            <li><strong>Certified</strong> Google AI Professional · IT Specialist (Python)</li>
+            <li><strong>Certified</strong> Google AI Professional · Anthropic AI Fluency</li>
           </ul>
         </aside>
+      </div>
+    </section>
+
+    <section class="pf-results" aria-label="Results at a glance">
+      <div class="kb-container">
+        <ul class="pf-results__list">
+          <li><strong>0.962</strong><span>AUC, hurricane risk model on held-out states</span></li>
+          <li><strong>+4.7 pts</strong><span>visit coverage from CareMatch’s optimizer</span></li>
+          <li><strong>323</strong><span>JUnit tests on the team relief app</span></li>
+          <li><strong>5</strong><span>Shopify stores launched for clients</span></li>
+        </ul>
       </div>
     </section>
 
@@ -276,8 +295,9 @@ const html = `<!doctype html>
 
     <section class="kb-container pf-section" id="education" aria-labelledby="education-title">
       <p class="kb-eyebrow">Education</p>
-      <h2 class="pf-section__title" id="education-title">Education and honors</h2>
+      <h2 class="pf-section__title" id="education-title">Education, certifications and honors</h2>
       <div class="pf-edu">
+        <div class="pf-edu__main">
         <div class="kb-card pf-edu__school">
           <h3>University of South Carolina</h3>
           <p class="pf-exp__org">Molinaroli College of Engineering and Computing · Columbia, SC</p>
@@ -286,13 +306,6 @@ const html = `<!doctype html>
           <h4>Relevant coursework</h4>
           <ul class="pf-stack">${coursework.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
         </div>
-        <div class="pf-edu__side">
-          <div class="kb-card">
-            <h3>Certifications</h3>
-            <ul class="pf-honors">${certifications.map(([y, t]) => `<li><span>${esc(y)}</span>${esc(t)}</li>`).join('')}</ul>
-            <h3 class="pf-edu__h3">Honors</h3>
-            <ul class="pf-honors">${honors.map(([y, t]) => `<li><span>${esc(y)}</span>${esc(t)}</li>`).join('')}</ul>
-          </div>
           <div class="pf-course">
             <a class="kb-card pf-course__item" href="csce242/">
               <strong>CSCE 242 · Web Development ${ARROW}</strong>
@@ -302,6 +315,15 @@ const html = `<!doctype html>
               <strong>CSCE 190 · User-centered design ${ARROW}</strong>
               <span>Problem statement, affinity diagram and app concept sketches.</span>
             </a>
+          </div>
+        </div>
+        <div class="pf-edu__side">
+          <div class="kb-card">
+            <h3>Certifications</h3>
+            <ul class="pf-certs">${certifications.map(([org, t, d]) => `<li><strong>${esc(t)}</strong><span>${esc(org)}${d ? ` · ${esc(d)}` : ''}</span></li>`).join('')}</ul>
+            ${ext(`${LINKEDIN}/details/certifications/`, 'pf-textlink', `Verify on LinkedIn ${EXT}`)}
+            <h3 class="pf-edu__h3">Honors</h3>
+            <ul class="pf-honors">${honors.map(([y, t]) => `<li><span>${esc(y)}</span>${esc(t)}</li>`).join('')}</ul>
           </div>
         </div>
       </div>
@@ -322,14 +344,32 @@ const html = `<!doctype html>
   </main>
 
   <footer class="kb-footer">
+    <div class="kb-footer__inner">
+      <div>
+        <h2>Kevin Beni</h2>
+        <p>Computer Information Systems at the University of South Carolina. Building data and AI products for AI strategy, consulting, analytics and engineering teams.</p>
+      </div>
+      <div class="pf-footer__cols">
+        <nav aria-label="Projects">
+          <h2>Projects</h2>
+          <ul class="kb-footer__projects">${projects.map((p) => `<li><i class="kb-dot kb-dot--${p.id}" aria-hidden="true"></i><a href="#${p.id}">${esc(p.short || p.name)}</a></li>`).join('')}</ul>
+        </nav>
+        <nav aria-label="Contact">
+          <h2>Contact</h2>
+          <ul class="pf-footer__list">
+            <li><a href="mailto:kevinbeni326@gmail.com">Email</a></li>
+            <li>${ext(LINKEDIN, '', 'LinkedIn')}</li>
+            <li>${ext(GH, '', 'GitHub')}</li>
+            <li><a href="${RESUME}">Resume (PDF)</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
     <div class="kb-footer__bar">
       <div>
-        <span>© ${new Date().getFullYear()} Kevin Beni</span>
+        <span>© ${new Date().getFullYear()} Kevin Beni. All rights reserved.</span>
         <nav aria-label="Footer">
-          <a href="#work">Projects</a>
-          <a href="${RESUME}">Resume</a>
-          ${ext(LINKEDIN, '', 'LinkedIn')}
-          ${ext(GH, '', 'GitHub')}
+          <a href="#main">Back to top</a>
           ${ext(`${GH}/kevinbenii.github.io/blob/main/LEGAL.md`, '', 'Licenses')}
         </nav>
       </div>
