@@ -36,6 +36,12 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--kb-header-h) + 12
 .kb .pf-hero .kb-btn--secondary:hover, .kb .pf-contact .kb-btn--secondary:hover { background: rgba(255,255,255,.12); }
 
 .pf-snapshot { padding: var(--kb-s5); border: 1px solid rgba(255,255,255,.1); border-radius: var(--kb-r-lg); background: rgba(255,255,255,.04); backdrop-filter: blur(6px); }
+.pf-profile { display: flex; align-items: center; gap: var(--kb-s4); margin-bottom: var(--kb-s4); padding-bottom: var(--kb-s4); border-bottom: 1px solid rgba(255,255,255,.08); }
+.pf-profile__photo { flex: none; width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(165, 180, 252, .55); box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+.pf-profile__name { margin: 0; font-size: var(--kb-text-lg); font-weight: 700; color: #fff; }
+.pf-profile__role { margin: 2px 0 6px; font-size: var(--kb-text-sm); color: var(--kb-on-night-muted); line-height: 1.4; }
+.kb .pf-profile__link { display: inline-flex; align-items: center; gap: 6px; font-size: var(--kb-text-sm); font-weight: 600; color: #a5b4fc; text-decoration: none; }
+.kb .pf-profile__link:hover { color: #c7d2fe; text-decoration: underline; }
 .pf-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--kb-s3); margin: 0; }
 .pf-facts div { padding: var(--kb-s3) var(--kb-s4); border: 1px solid rgba(255,255,255,.08); border-radius: var(--kb-r); background: rgba(255,255,255,.04); }
 .pf-facts dt { font-size: var(--kb-text-xs); text-transform: uppercase; letter-spacing: .08em; color: var(--kb-on-night-muted); }
@@ -146,6 +152,7 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--kb-header-h) + 12
 .pf-edu__school p { margin: 0 0 var(--kb-s2); color: var(--kb-ink-2); }
 .pf-edu__meta { display: flex; flex-wrap: wrap; gap: var(--kb-s2); }
 .pf-edu__meta span { padding: 2px 10px; border-radius: var(--kb-r-pill); background: var(--kb-accent-soft); color: var(--kb-accent-strong); font-size: var(--kb-text-sm); font-weight: 600; }
+.pf-edu__h3 { margin-top: var(--kb-s5) !important; }
 .pf-edu__side { display: grid; gap: var(--kb-s4); align-content: start; }
 .pf-honors { list-style: none; margin: var(--kb-s3) 0 0; padding: 0; display: grid; gap: var(--kb-s2); color: var(--kb-ink-2); }
 .pf-honors li { display: flex; gap: var(--kb-s3); }

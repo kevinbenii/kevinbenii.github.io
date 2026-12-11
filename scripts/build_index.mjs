@@ -84,10 +84,16 @@ const skills = [
   ['Practices', ['Agile/Scrum', 'Git & GitHub', 'GitHub Actions CI', 'Automated testing', 'GitHub Pages', 'Render', 'Figma']],
 ]
 
+const certifications = [
+  ['Google', 'Google AI Professional Certificate (2026)'],
+  ['Certiport', 'Information Technology Specialist: Python'],
+  ['OSHA', 'OSHA 10-Hour General Industry Safety'],
+]
+
 const honors = [
-  ['2026', 'Google AI Professional Certificate'],
   ['2025–2026', 'South Carolina LIFE Scholarship (merit)'],
   ['2024', 'ArcGIS Online Competition, Top 4 in South Carolina'],
+  ['High school', 'Computer Science Honor Society, National Honor Society'],
 ]
 
 const coursework = ['Data Analytics', 'Software Design', 'Linear Algebra', 'Numerical Methods', 'Scientific Computing', 'Networking', 'Embedded Systems', 'Real-Time Software']
@@ -172,6 +178,7 @@ const html = `<!doctype html>
         <a href="#experience">Experience</a>
         <a class="pf-nav__wide" href="#skills">Skills</a>
         <a class="pf-nav__wide" href="#education">Education</a>
+        ${ext(LINKEDIN, 'pf-nav__wide', 'LinkedIn')}
         <a class="kb-nav__cta" href="#contact">Contact</a>
       </nav>
     </div>
@@ -193,6 +200,14 @@ const html = `<!doctype html>
           </div>
         </div>
         <aside class="pf-snapshot" aria-label="At a glance">
+          <div class="pf-profile">
+            <img class="pf-profile__photo" src="assets/kevin-beni.webp" width="480" height="480" decoding="async" alt="Headshot of Kevin Beni in a navy suit and red tie">
+            <div>
+              <p class="pf-profile__name">Kevin Beni</p>
+              <p class="pf-profile__role">B.S. Computer Information Systems · University of South Carolina</p>
+              ${ext(LINKEDIN, 'pf-profile__link', `linkedin.com/in/kevinbeni ${EXT}`)}
+            </div>
+          </div>
           <dl class="pf-facts">
             <div><dt>Projects</dt><dd>${projects.length}</dd></div>
             <div><dt>Live demos</dt><dd>${liveCount}</dd></div>
@@ -203,7 +218,7 @@ const html = `<!doctype html>
             <li><strong>Now</strong> Web Development Intern, Blue Safe Homecare</li>
             <li><strong>Founder</strong> Webs by Ward, 5 Shopify stores launched</li>
             <li><strong>Award</strong> ArcGIS Online Competition, Top 4 in SC</li>
-            <li><strong>Certified</strong> Google AI Professional</li>
+            <li><strong>Certified</strong> Google AI Professional · IT Specialist (Python)</li>
           </ul>
         </aside>
       </div>
@@ -273,7 +288,9 @@ const html = `<!doctype html>
         </div>
         <div class="pf-edu__side">
           <div class="kb-card">
-            <h3>Honors and certifications</h3>
+            <h3>Certifications</h3>
+            <ul class="pf-honors">${certifications.map(([y, t]) => `<li><span>${esc(y)}</span>${esc(t)}</li>`).join('')}</ul>
+            <h3 class="pf-edu__h3">Honors</h3>
             <ul class="pf-honors">${honors.map(([y, t]) => `<li><span>${esc(y)}</span>${esc(t)}</li>`).join('')}</ul>
           </div>
           <div class="pf-course">
