@@ -6,20 +6,20 @@ const $ = (id) => document.getElementById(id);
 const gbp = (v, d = 0) => "£" + Number(v).toLocaleString("en-GB", { maximumFractionDigits: d, minimumFractionDigits: d });
 const num = (v, d = 0) => Number(v).toLocaleString("en-GB", { maximumFractionDigits: d, minimumFractionDigits: d });
 const pct = (v, d = 0) => (100 * v).toFixed(d) + "%";
-const BLUE = "#e5e5e5", GREY = "#52525b", GREEN = "#4ade80", ORANGE = "#fbbf24";
+const BLUE = "#008060", GREY = "#a3adbd", GREEN = "#047857", ORANGE = "#d97706";
 
 // Shared portfolio chart style (kb design system): Inter, quiet grid, rounded bars
 if (window.Chart) {
   Chart.defaults.font.family = "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
   Chart.defaults.font.size = 12;
-  Chart.defaults.color = "#a1a1aa";
-  Chart.defaults.borderColor = "rgba(255,255,255,0.08)";
+  Chart.defaults.color = "#556070";
+  Chart.defaults.borderColor = "#e9edf3";
   Chart.defaults.elements.bar.borderRadius = 4;
   Chart.defaults.elements.line.tension = 0.3;
   Chart.defaults.elements.point.radius = 2;
   Chart.defaults.plugins.legend.labels.usePointStyle = true;
   Chart.defaults.plugins.legend.labels.boxWidth = 8;
-  Chart.defaults.plugins.tooltip.backgroundColor = "#1f1f23";
+  Chart.defaults.plugins.tooltip.backgroundColor = "#0b1220";
   Chart.defaults.plugins.tooltip.padding = 10;
   Chart.defaults.plugins.tooltip.cornerRadius = 8;
 }
@@ -118,7 +118,7 @@ function render(D) {
   chart("ch-fc", {
     type: "line",
     data: { labels: wk, datasets: [
-      { label: "Actual", data: F.weekly_totals.map((w) => w.actual), borderColor: "#ffffff", backgroundColor: "#ffffff", borderWidth: 3 },
+      { label: "Actual", data: F.weekly_totals.map((w) => w.actual), borderColor: "#0f172a", backgroundColor: "#0f172a", borderWidth: 3 },
       { label: "LightGBM", data: F.weekly_totals.map((w) => w.lightgbm), borderColor: GREEN, backgroundColor: GREEN },
       { label: "Seasonal naive", data: F.weekly_totals.map((w) => w.seasonal_naive), borderColor: GREY, backgroundColor: GREY, borderDash: [5, 4] },
     ] },
@@ -166,8 +166,8 @@ function render(D) {
     for (let m = 1; m <= maxM; m++) {
       const c = cells.find((x) => x.months_since === m);
       const td = el("td", c ? pct(c.retention) : "");
-      if (c) td.style.background = `rgba(255,255,255,${Math.min(0.9, c.retention * 1.6).toFixed(2)})`;
-      if (c && c.retention > 0.35) td.style.color = "#0a0a0a";
+      if (c) td.style.background = `rgba(0,128,96,${Math.min(1, c.retention * 1.6).toFixed(2)})`;
+      if (c && c.retention > 0.35) td.style.color = "#fff";
       r.appendChild(td);
     }
     ct.appendChild(r);
@@ -205,7 +205,7 @@ function render(D) {
   chart("ch-issues", {
     type: "bar",
     data: { labels: keys, datasets: [
-      { label: "Before", data: keys.map((k) => ic[k]), backgroundColor: "#f87171" },
+      { label: "Before", data: keys.map((k) => ic[k]), backgroundColor: "#b42318" },
       { label: "After", data: keys.map((k) => ia[k] || 0), backgroundColor: GREEN },
     ] },
     options: { indexAxis: "y" },
