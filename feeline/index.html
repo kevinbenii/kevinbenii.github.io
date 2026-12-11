@@ -54,7 +54,7 @@
     </div>
     <div class="card">
       <h2>Spend by buying country</h2>
-      <p class="small muted">Total top-50 fees paid, € millions.</p>
+      <p class="small muted">Total top-50 fees paid, US$ millions.</p>
       <div id="buyers" class="bars"></div>
     </div>
   </section>
@@ -73,14 +73,14 @@
           <th><button data-k="year">Year</button></th>
           <th>Move</th>
           <th><button data-k="position">Position</button></th>
-          <th class="num"><button data-k="fee_eur_m">Fee €m</button></th>
-          <th class="num"><button data-k="model_eur_m">Model €m</button></th>
+          <th class="num"><button data-k="fee_usd_m">Fee $m</button></th>
+          <th class="num"><button data-k="model_usd_m">Model $m</button></th>
           <th class="num"><button data-k="premium_pct">vs model</button></th>
         </tr></thead>
         <tbody></tbody>
       </table>
     </div>
-    <p class="muted small">“Model €m” is the fee the model predicts for that deal when the deal itself is left out of training (leave-one-out), so every number is an honest out-of-sample estimate. A positive “vs model” means the buyer paid more than comparable deals suggest.</p>
+    <p class="muted small">“Model $m” is the fee the model predicts for that deal when the deal itself is left out of training (leave-one-out), so every number is an honest out-of-sample estimate. A positive “vs model” means the buyer paid more than comparable deals suggest.</p>
   </section>
 
   <section class="grid">
@@ -98,11 +98,11 @@
         <div class="big" id="e-val">–</div>
         <div class="muted small" id="e-range"></div>
       </div>
-      <p class="muted small">Only valid inside the elite market the model was trained on (fees of €76m and up). It is a teaching model, not a price for any real player.</p>
+      <p class="muted small">Only valid inside the elite market the model was trained on (fees of about $70m and up). It is a teaching model, not a price for any real player.</p>
     </div>
     <div class="card">
       <h2>How good is the model?</h2>
-      <div class="kb-table-wrap"><table class="kb-table" id="eval"><thead><tr><th>Method</th><th class="num">MAE €m</th><th class="num">MAPE</th><th class="num">R² (log)</th></tr></thead><tbody></tbody></table></div>
+      <div class="kb-table-wrap"><table class="kb-table" id="eval"><thead><tr><th>Method</th><th class="num">MAE $m</th><th class="num">MAPE</th><th class="num">R² (log)</th></tr></thead><tbody></tbody></table></div>
       <h3 class="h3">What moves the price</h3>
       <div id="coef" class="bars"></div>
       <p class="muted small" id="eval-note"></p>
@@ -112,13 +112,13 @@
   <section class="grid">
     <div class="card">
       <h2>Clubs: net sellers and net buyers</h2>
-      <p class="small muted">Top-50 fees received minus fees paid, € millions.</p>
+      <p class="small muted">Top-50 fees received minus fees paid, US$ millions.</p>
       <div id="clubs" class="bars bars--signed"></div>
     </div>
     <div class="card">
       <h2>The women’s market</h2>
       <p class="small" id="w-note"></p>
-      <div class="kb-table-wrap"><table class="kb-table" id="wtbl"><thead><tr><th>Player</th><th>Move</th><th class="num">Fee €k</th><th class="num">Year</th></tr></thead><tbody></tbody></table></div>
+      <div class="kb-table-wrap"><table class="kb-table" id="wtbl"><thead><tr><th>Player</th><th>Move</th><th class="num">Fee $k</th><th class="num">Year</th></tr></thead><tbody></tbody></table></div>
     </div>
   </section>
 
@@ -126,7 +126,8 @@
     <h2>Data and method</h2>
     <ul class="small">
       <li><strong>Source.</strong> <span id="src-line"></span> Tables were converted to CSV by hand; clubs were tagged with their league’s country. No Transfermarkt or other scraped data is used, and nothing here is a “market value”.</li>
-      <li><strong>Model.</strong> Ridge regression on log(fee) with season, position, buyer and seller league, repeat move and domestic move. The ridge strength is chosen inside each leave-one-out fold, so the scores above are fully out of sample.</li>
+      <li><strong>US dollars.</strong> Every amount on this page is in US dollars. <span id="fx-note"></span></li>
+      <li><strong>Model.</strong> Ridge regression on log(fee) with season, position, buyer and seller league, repeat move and domestic move. It is fit on the source’s euro figures, because the top-50 list is ranked in euros, and every prediction is converted to dollars at the deal year’s rate; all errors above are measured in dollars. Fit directly on dollar fees, the same model barely beats the median baseline, because exchange-rate swings add noise that has nothing to do with the player. The ridge strength is chosen inside each leave-one-out fold, so the scores above are fully out of sample.</li>
       <li><strong>Limits.</strong> 50 deals is a small, top-truncated sample: player age, contract length, add-ons and form are not in the open data yet. Read “vs model” as “unusual for its type”, not as a verdict on a player.</li>
     </ul>
   </section>

@@ -63,7 +63,7 @@
       "live": "/shoplens/",
       "text": "Store analytics for small online shops: dbt models, a demand forecast, customer segments, an SEO audit and product-copy help.",
       "metric": [
-        "7 of 8",
+        "8 of 8",
         "weeks the forecast beats a seasonal baseline"
       ],
       "stack": [
@@ -134,7 +134,7 @@
       "live": "/feeline/",
       "text": "Tracks football’s 50 most expensive transfers, 130 years of world-record fees and the women’s market, with a model that flags over- and under-priced deals. Openly licensed data only.",
       "metric": [
-        "20.5%",
+        "20.1%",
         "lower error than a median baseline, nested leave-one-out"
       ],
       "stack": [
