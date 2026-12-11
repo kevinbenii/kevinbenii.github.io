@@ -96,22 +96,22 @@
           <li class="pf-role" data-role="ai">
             <h3>AI &amp; machine learning</h3>
             <p>Trained and evaluated models with honest validation, plus LLM and speech products with guardrails.</p>
-            <p class="pf-role__projects"><a href="#stormready">StormReady SC</a><a href="#pitchperfect">PitchPerfect</a><a href="#kai">K-AI</a><a href="#shoplens">ShopLens</a><a href="#twibridge">Twi Bridge</a><a href="#feeline">FeeLine</a></p>
+            <p class="pf-role__projects"><a href="#stormready">StormReady SC</a><a href="#pitchperfect">PitchPerfect</a><a href="#shoplens">ShopLens</a><a href="#kai">K-AI</a><a href="#feeline">FeeLine</a><a href="#twibridge">Twi Bridge</a></p>
           </li>
           <li class="pf-role" data-role="data">
             <h3>Data &amp; analytics</h3>
             <p>Pipelines, dbt models, forecasts and dashboards that turn raw data into decisions.</p>
-            <p class="pf-role__projects"><a href="#stormready">StormReady SC</a><a href="#shoplens">ShopLens</a><a href="#carematch">CareMatch</a><a href="#twibridge">Twi Bridge</a><a href="#feeline">FeeLine</a></p>
+            <p class="pf-role__projects"><a href="#stormready">StormReady SC</a><a href="#shoplens">ShopLens</a><a href="#carematch">CareMatch</a><a href="#feeline">FeeLine</a><a href="#twibridge">Twi Bridge</a></p>
           </li>
           <li class="pf-role" data-role="swe">
             <h3>Software engineering</h3>
             <p>Tested, deployed web apps with CI, security checks and a shared design system.</p>
-            <p class="pf-role__projects"><a href="#stormready">StormReady SC</a><a href="#pitchperfect">PitchPerfect</a><a href="#kai">K-AI</a><a href="#chores">Chore Planner</a><a href="#relief">Hurricane Relief</a><a href="#carematch">CareMatch</a></p>
+            <p class="pf-role__projects"><a href="#stormready">StormReady SC</a><a href="#pitchperfect">PitchPerfect</a><a href="#carematch">CareMatch</a><a href="#kai">K-AI</a><a href="#chores">Chore Planner</a><a href="#relief">Hurricane Relief</a></p>
           </li>
           <li class="pf-role" data-role="biz">
             <h3>Strategy &amp; consulting</h3>
-            <p>Problems picked from real operations: sales coaching, small shops, home care and storm planning.</p>
-            <p class="pf-role__projects"><a href="#pitchperfect">PitchPerfect</a><a href="#relief">Hurricane Relief</a><a href="#shoplens">ShopLens</a><a href="#carematch">CareMatch</a><a href="#feeline">FeeLine</a></p>
+            <p>Problems picked from real operations: sales coaching, small shops, home care, storm planning and the football transfer market.</p>
+            <p class="pf-role__projects"><a href="#pitchperfect">PitchPerfect</a><a href="#shoplens">ShopLens</a><a href="#carematch">CareMatch</a><a href="#kai">K-AI</a><a href="#feeline">FeeLine</a><a href="#relief">Hurricane Relief</a></p>
           </li>
       </ul>
     </section>
@@ -137,7 +137,7 @@
           <input type="radio" name="pf-filter" id="f-swe" value="swe">
           <label for="f-swe">Software<span class="pf-count">6</span></label>
           <input type="radio" name="pf-filter" id="f-biz" value="biz">
-          <label for="f-biz">Strategy &amp; consulting<span class="pf-count">5</span></label>
+          <label for="f-biz">Strategy &amp; consulting<span class="pf-count">6</span></label>
           </fieldset>
           <div class="pf-grid">
           <article class="pf-card pf-card--featured" id="stormready" data-kb-project="stormready" data-roles="ai data swe">
@@ -176,21 +176,89 @@
               </div>
             </div>
           </article>
-          <article class="pf-card" id="kai" data-kb-project="kai" data-roles="swe ai">
+          <article class="pf-card" id="shoplens" data-kb-project="shoplens" data-roles="data ai biz">
             <div class="pf-card__media">
-              <img src="assets/projects/k-ai.webp" width="800" height="500" loading="lazy" decoding="async" alt="Screenshot of the K-AI app">
+              <img src="assets/projects/shoplens.webp" width="800" height="500" loading="lazy" decoding="async" alt="Screenshot of the ShopLens app">
               <span class="kb-pill kb-pill--good pf-card__status">Live demo</span>
             </div>
             <div class="pf-card__body">
-              <span class="pf-card__kind">Full-stack web</span>
+              <span class="pf-card__kind">Analytics engineering</span>
+              <h3 class="pf-card__title">ShopLens</h3>
+              <p class="pf-card__text">Store analytics for small online shops: dbt models, a demand forecast, customer segments, an SEO audit and product-copy help.</p>
+              <p class="pf-metric"><strong>7 of 8</strong> <span>weeks the forecast beats a seasonal baseline</span></p>
+              <ul class="pf-stack" aria-label="Built with"><li>Python</li><li>SQL</li><li>dbt</li><li>DuckDB</li><li>LightGBM</li></ul>
+              <p class="pf-card__roles"><span class="pf-visually-hidden">Fits: </span><span>Data &amp; analytics</span><span>AI &amp; ML</span><span>Strategy &amp; consulting</span></p>
+              <div class="pf-card__actions">
+                <a class="kb-btn kb-btn--primary kb-btn--sm" href="/shoplens/">Open demo <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="pf-card" id="carematch" data-kb-project="carematch" data-roles="data swe biz">
+            <div class="pf-card__media">
+              <img src="assets/projects/carematch.webp" width="800" height="500" loading="lazy" decoding="async" alt="Screenshot of the CareMatch app">
+              <span class="kb-pill kb-pill--good pf-card__status">Live demo</span>
+            </div>
+            <div class="pf-card__body">
+              <span class="pf-card__kind">Optimization · Operations</span>
+              <h3 class="pf-card__title">CareMatch</h3>
+              <p class="pf-card__text">Weekly caregiver scheduling for home-care agencies, with routing, continuity of care and one-second re-planning when someone calls out.</p>
+              <p class="pf-metric"><strong>81.5%</strong> <span>visit coverage, up from 76.8%, zero rule violations</span></p>
+              <ul class="pf-stack" aria-label="Built with"><li>Python</li><li>OR-Tools CP-SAT</li></ul>
+              <p class="pf-card__roles"><span class="pf-visually-hidden">Fits: </span><span>Data &amp; analytics</span><span>Software</span><span>Strategy &amp; consulting</span></p>
+              <div class="pf-card__actions">
+                <a class="kb-btn kb-btn--primary kb-btn--sm" href="/carematch/">Open demo <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="pf-card pf-card--featured pf-card--flip" id="kai" data-kb-project="kai" data-roles="ai swe biz">
+            <div class="pf-card__media">
+              <img src="assets/projects/k-ai.webp" width="800" height="500" decoding="async" alt="Screenshot of the K-AI app">
+              <span class="kb-pill kb-pill--good pf-card__status">Live demo</span>
+            </div>
+            <div class="pf-card__body">
+              <span class="pf-card__kind">AI assistant · Answer engine</span>
               <h3 class="pf-card__title">K-AI</h3>
-              <p class="pf-card__text">One hub for AI tools: a searchable directory by category with a full add, edit and delete workflow. Presented to the USC CSE department.</p>
-              <p class="pf-metric"><strong>12</strong> <span>pages, React front end with an Express and MongoDB API</span></p>
-              <ul class="pf-stack" aria-label="Built with"><li>React</li><li>React Router</li><li>Express</li><li>MongoDB</li></ul>
-              <p class="pf-card__roles"><span class="pf-visually-hidden">Fits: </span><span>Software</span><span>AI &amp; ML</span></p>
+              <p class="pf-card__text">An AI tool answer engine with Nyansa, a voice assistant: ask out loud or type, and get a short brief with a decision matrix and a numbered source for every claim. Runs in the browser with no server, with an optional Claude mode. Grew out of a USC course project presented to the CSE department.</p>
+              <p class="pf-metric"><strong>97.5%</strong> <span>top-1 accuracy on a 40-question retrieval benchmark</span></p>
+              <ul class="pf-stack" aria-label="Built with"><li>React</li><li>Vite</li><li>BM25 search</li><li>Web Speech API</li><li>Claude API</li></ul>
+              <p class="pf-card__roles"><span class="pf-visually-hidden">Fits: </span><span>AI &amp; ML</span><span>Software</span><span>Strategy &amp; consulting</span></p>
               <div class="pf-card__actions">
                 <a class="kb-btn kb-btn--primary kb-btn--sm" href="https://kevinbenii.github.io/k-ai/">Open demo <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg></a>
                 <a class="kb-btn kb-btn--secondary kb-btn--sm" href="https://github.com/kevinbenii/k-ai" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Code</a>
+              </div>
+            </div>
+          </article>
+          <article class="pf-card" id="feeline" data-kb-project="feeline" data-roles="data ai biz">
+            <div class="pf-card__media">
+              <img src="assets/projects/feeline.webp" width="800" height="500" loading="lazy" decoding="async" alt="Screenshot of the FeeLine app">
+              <span class="kb-pill kb-pill--good pf-card__status">Live demo</span>
+            </div>
+            <div class="pf-card__body">
+              <span class="pf-card__kind">Sports analytics · Valuation model</span>
+              <h3 class="pf-card__title">FeeLine</h3>
+              <p class="pf-card__text">Tracks football’s 50 most expensive transfers, 130 years of world-record fees and the women’s market, with a model that flags over- and under-priced deals. Openly licensed data only.</p>
+              <p class="pf-metric"><strong>20.5%</strong> <span>lower error than a median baseline, nested leave-one-out</span></p>
+              <ul class="pf-stack" aria-label="Built with"><li>Python</li><li>NumPy</li><li>Ridge regression</li><li>SVG</li></ul>
+              <p class="pf-card__roles"><span class="pf-visually-hidden">Fits: </span><span>Data &amp; analytics</span><span>AI &amp; ML</span><span>Strategy &amp; consulting</span></p>
+              <div class="pf-card__actions">
+                <a class="kb-btn kb-btn--primary kb-btn--sm" href="/feeline/">Open demo <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="pf-card" id="twibridge" data-kb-project="twibridge" data-roles="ai data">
+            <div class="pf-card__media">
+              <img src="assets/projects/twi-bridge.webp" width="800" height="500" loading="lazy" decoding="async" alt="Screenshot of the Twi Bridge app">
+              <span class="kb-pill kb-pill--good pf-card__status">Live demo</span>
+            </div>
+            <div class="pf-card__body">
+              <span class="pf-card__kind">NLP research</span>
+              <h3 class="pf-card__title">Twi Bridge</h3>
+              <p class="pf-card__text">An honest English and Twi translation benchmark with confidence intervals, plus an in-browser Twi spelling helper for a low-resource language.</p>
+              <p class="pf-metric"><strong>1,500</strong> <span>test sentences, every system re-scored with confidence intervals</span></p>
+              <ul class="pf-stack" aria-label="Built with"><li>Python</li><li>sacreBLEU</li><li>Gradio</li></ul>
+              <p class="pf-card__roles"><span class="pf-visually-hidden">Fits: </span><span>AI &amp; ML</span><span>Data &amp; analytics</span></p>
+              <div class="pf-card__actions">
+                <a class="kb-btn kb-btn--primary kb-btn--sm" href="/twi-bridge/">Open demo <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg></a>
               </div>
             </div>
           </article>
@@ -228,74 +296,6 @@
               <div class="pf-card__actions">
                 <a class="kb-btn kb-btn--primary kb-btn--sm" href="https://youtu.be/UrnvAgf0Tps" rel="noopener noreferrer">Watch walkthrough <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2Zm6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1Z"/></svg></a>
                 <a class="kb-btn kb-btn--secondary kb-btn--sm" href="https://github.com/kevinbenii/completesystemdesign" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Code</a>
-              </div>
-            </div>
-          </article>
-          <article class="pf-card" id="shoplens" data-kb-project="shoplens" data-roles="data ai biz">
-            <div class="pf-card__media">
-              <img src="assets/projects/shoplens.webp" width="800" height="500" loading="lazy" decoding="async" alt="Screenshot of the ShopLens app">
-              <span class="kb-pill kb-pill--good pf-card__status">Live demo</span>
-            </div>
-            <div class="pf-card__body">
-              <span class="pf-card__kind">Analytics engineering</span>
-              <h3 class="pf-card__title">ShopLens</h3>
-              <p class="pf-card__text">Store analytics for small online shops: dbt models, a demand forecast, customer segments, an SEO audit and product-copy help.</p>
-              <p class="pf-metric"><strong>7 of 8</strong> <span>weeks the forecast beats a seasonal baseline</span></p>
-              <ul class="pf-stack" aria-label="Built with"><li>Python</li><li>SQL</li><li>dbt</li><li>DuckDB</li><li>LightGBM</li></ul>
-              <p class="pf-card__roles"><span class="pf-visually-hidden">Fits: </span><span>Data &amp; analytics</span><span>AI &amp; ML</span><span>Strategy &amp; consulting</span></p>
-              <div class="pf-card__actions">
-                <a class="kb-btn kb-btn--primary kb-btn--sm" href="/shoplens/">Open demo <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg></a>
-              </div>
-            </div>
-          </article>
-          <article class="pf-card" id="carematch" data-kb-project="carematch" data-roles="data swe biz">
-            <div class="pf-card__media">
-              <img src="assets/projects/carematch.webp" width="800" height="500" loading="lazy" decoding="async" alt="Screenshot of the CareMatch app">
-              <span class="kb-pill kb-pill--good pf-card__status">Live demo</span>
-            </div>
-            <div class="pf-card__body">
-              <span class="pf-card__kind">Optimization · Operations</span>
-              <h3 class="pf-card__title">CareMatch</h3>
-              <p class="pf-card__text">Weekly caregiver scheduling for home-care agencies, with routing, continuity of care and one-second re-planning when someone calls out.</p>
-              <p class="pf-metric"><strong>81.5%</strong> <span>visit coverage, up from 76.8%, zero rule violations</span></p>
-              <ul class="pf-stack" aria-label="Built with"><li>Python</li><li>OR-Tools CP-SAT</li></ul>
-              <p class="pf-card__roles"><span class="pf-visually-hidden">Fits: </span><span>Data &amp; analytics</span><span>Software</span><span>Strategy &amp; consulting</span></p>
-              <div class="pf-card__actions">
-                <a class="kb-btn kb-btn--primary kb-btn--sm" href="/carematch/">Open demo <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg></a>
-              </div>
-            </div>
-          </article>
-          <article class="pf-card" id="twibridge" data-kb-project="twibridge" data-roles="ai data">
-            <div class="pf-card__media">
-              <img src="assets/projects/twi-bridge.webp" width="800" height="500" loading="lazy" decoding="async" alt="Screenshot of the Twi Bridge app">
-              <span class="kb-pill kb-pill--good pf-card__status">Live demo</span>
-            </div>
-            <div class="pf-card__body">
-              <span class="pf-card__kind">NLP research</span>
-              <h3 class="pf-card__title">Twi Bridge</h3>
-              <p class="pf-card__text">An honest English and Twi translation benchmark with confidence intervals, plus an in-browser Twi spelling helper for a low-resource language.</p>
-              <p class="pf-metric"><strong>1,500</strong> <span>test sentences, every system re-scored with confidence intervals</span></p>
-              <ul class="pf-stack" aria-label="Built with"><li>Python</li><li>sacreBLEU</li><li>Gradio</li></ul>
-              <p class="pf-card__roles"><span class="pf-visually-hidden">Fits: </span><span>AI &amp; ML</span><span>Data &amp; analytics</span></p>
-              <div class="pf-card__actions">
-                <a class="kb-btn kb-btn--primary kb-btn--sm" href="/twi-bridge/">Open demo <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg></a>
-              </div>
-            </div>
-          </article>
-          <article class="pf-card" id="feeline" data-kb-project="feeline" data-roles="data ai biz">
-            <div class="pf-card__media">
-              <img src="assets/projects/feeline.webp" width="800" height="500" loading="lazy" decoding="async" alt="Screenshot of the FeeLine app">
-              <span class="kb-pill kb-pill--good pf-card__status">Live demo</span>
-            </div>
-            <div class="pf-card__body">
-              <span class="pf-card__kind">Sports analytics · Valuation model</span>
-              <h3 class="pf-card__title">FeeLine</h3>
-              <p class="pf-card__text">Tracks football’s 50 most expensive transfers, 130 years of world-record fees and the women’s market, with a model that flags over- and under-priced deals. Openly licensed data only.</p>
-              <p class="pf-metric"><strong>20.5%</strong> <span>lower error than a median baseline, nested leave-one-out</span></p>
-              <ul class="pf-stack" aria-label="Built with"><li>Python</li><li>NumPy</li><li>Ridge regression</li><li>SVG</li></ul>
-              <p class="pf-card__roles"><span class="pf-visually-hidden">Fits: </span><span>Data &amp; analytics</span><span>AI &amp; ML</span><span>Strategy &amp; consulting</span></p>
-              <div class="pf-card__actions">
-                <a class="kb-btn kb-btn--primary kb-btn--sm" href="/feeline/">Open demo <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg></a>
               </div>
             </div>
           </article>
@@ -436,7 +436,7 @@
       <div class="pf-footer__cols">
         <nav aria-label="Projects">
           <h2>Projects</h2>
-          <ul class="kb-footer__projects"><li><i class="kb-dot kb-dot--stormready" aria-hidden="true"></i><a href="#stormready">StormReady SC</a></li><li><i class="kb-dot kb-dot--pitchperfect" aria-hidden="true"></i><a href="#pitchperfect">PitchPerfect</a></li><li><i class="kb-dot kb-dot--kai" aria-hidden="true"></i><a href="#kai">K-AI</a></li><li><i class="kb-dot kb-dot--chores" aria-hidden="true"></i><a href="#chores">Chore Planner</a></li><li><i class="kb-dot kb-dot--relief" aria-hidden="true"></i><a href="#relief">Hurricane Relief</a></li><li><i class="kb-dot kb-dot--shoplens" aria-hidden="true"></i><a href="#shoplens">ShopLens</a></li><li><i class="kb-dot kb-dot--carematch" aria-hidden="true"></i><a href="#carematch">CareMatch</a></li><li><i class="kb-dot kb-dot--twibridge" aria-hidden="true"></i><a href="#twibridge">Twi Bridge</a></li><li><i class="kb-dot kb-dot--feeline" aria-hidden="true"></i><a href="#feeline">FeeLine</a></li></ul>
+          <ul class="kb-footer__projects"><li><i class="kb-dot kb-dot--stormready" aria-hidden="true"></i><a href="#stormready">StormReady SC</a></li><li><i class="kb-dot kb-dot--pitchperfect" aria-hidden="true"></i><a href="#pitchperfect">PitchPerfect</a></li><li><i class="kb-dot kb-dot--shoplens" aria-hidden="true"></i><a href="#shoplens">ShopLens</a></li><li><i class="kb-dot kb-dot--carematch" aria-hidden="true"></i><a href="#carematch">CareMatch</a></li><li><i class="kb-dot kb-dot--kai" aria-hidden="true"></i><a href="#kai">K-AI</a></li><li><i class="kb-dot kb-dot--feeline" aria-hidden="true"></i><a href="#feeline">FeeLine</a></li><li><i class="kb-dot kb-dot--twibridge" aria-hidden="true"></i><a href="#twibridge">Twi Bridge</a></li><li><i class="kb-dot kb-dot--chores" aria-hidden="true"></i><a href="#chores">Chore Planner</a></li><li><i class="kb-dot kb-dot--relief" aria-hidden="true"></i><a href="#relief">Hurricane Relief</a></li></ul>
         </nav>
         <nav aria-label="Contact">
           <h2>Contact</h2>

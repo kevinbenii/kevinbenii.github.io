@@ -18,6 +18,14 @@ Personal portfolio of Kevin Beni, Computer Information Systems student (minor in
 | Education | Degree, coursework, honors, and links to CSCE 242 and CSCE 190 class work |
 | Contact | Email, resume download (`assets/Kevin-Beni-Resume.pdf`), LinkedIn and GitHub |
 
+## Adding or updating a project
+
+1. Edit `data/projects.json` (one entry per card: name, kind, roles, links, one metric, stack). Set `featured: true` for a full-width card.
+2. Put a 800×500 screenshot at `assets/projects/<img>.webp`.
+3. Run `node scripts/build_index.mjs` and commit `index.html` with it.
+
+The build checks every entry (required fields, known roles, https links, image present). The hero numbers, filter counts, role tracks and footer list all update from the same file. CI fails if `index.html` is out of date.
+
 ## How it's built
 
 - `index.html` is generated. Edit the data in `scripts/build_index.mjs` (projects, experience, skills), then run `node scripts/build_index.mjs`.

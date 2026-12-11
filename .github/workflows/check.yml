@@ -1,0 +1,21 @@
+name: Check site
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Rebuild the home page from data/projects.json
+        run: node scripts/build_index.mjs
+      - name: Fail if index.html is out of date
+        run: git diff --exit-code -- index.html || (echo "::error::index.html is stale. Run node scripts/build_index.mjs and commit it." && exit 1)
+      - name: No scripts or inline styles on the home page
+        run: "! grep -nE '<script|style=|javascript:' index.html"
