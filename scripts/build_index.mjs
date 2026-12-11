@@ -51,22 +51,33 @@ for (const p of projects) if (p.featured) p.flip = featuredSeen++ % 2 === 1
 
 const experience = [
   { when: 'Sep 2026 – Present', role: 'Web Development Intern', org: 'Blue Safe Homecare LLC', where: 'Conway, SC', tag: 'Internship',
-    points: ['Build front-end pages and UI in HTML, CSS and JavaScript for the agency’s website, and test changes before production.',
-      'Work with mobile and web developers on a consistent experience across desktop, iOS and Android.'] },
+    points: ['Design, build and refine front-end pages and UI components in HTML, CSS and JavaScript for a homecare startup’s website, testing changes before production.',
+      'Research and recommend design alternatives, then implement the coding changes to front-end pages and UI elements.',
+      'Work with developers on mobile-responsive layouts that work across phones, tablets and desktops.'] },
   { when: 'Jan 2026 – Present', role: 'Co-Founder and Web Developer', org: 'Webs by Ward', where: 'Raleigh, NC', tag: 'Business',
-    points: ['Launched five Shopify stores for sneaker and resale startups, from requirements and pricing to SEO.',
-      'Turn client requirements into business rules, with code reviews, documentation and CI/CD.'] },
+    points: ['Build fast, custom websites and Shopify stores for small businesses, handling development, design and client relationships.',
+      'Launched 5 Shopify storefronts for sneaker, streetwear and luxury resale startups (including EZ Flips NC and Suave Sneaks), bringing in $1,250+ in project revenue and $40 a month in recurring revenue.',
+      'Own the full client lifecycle, from consultation and tiered pricing to launch, with responsive design, SEO and analytics, plus code reviews, documentation and CI/CD.'] },
   { when: 'Sep 2026 – Present', role: 'Scrum Master and Lead Developer', org: 'Hurricane Relief Management System', where: 'USC', tag: 'Team project', link: '#relief',
-    points: ['Lead a 3-person Agile team; closed 27 major issues and drove approval of the database schema.',
-      'Top contributor (85 of 218 commits): Java logic for hurricane-radius filtering, shelter check-in and password rules, plus JUnit tests and Javadoc.'] },
-  { when: 'Sep 2026 – Present', role: 'Member, voice AI team', org: 'Gamecock AI & Machine Learning Association (GAMA)', where: 'USC', tag: 'AI',
-    points: ['One of 8 builders of a voice AI roleplay tool for marketing students: scenario setup, live voice chat, transcript and scored feedback.',
-      'Turned a grading rubric into weighted criteria that score AI responses for accuracy, performance and clarity.'] },
+    points: ['Lead a 3-person Agile team building a JavaFX app that tracks storms, matches families to shelters with space, and routes volunteers to open requests.',
+      'Top contributor (85 of 218 commits): Java logic for hurricane-radius filtering, shelter check-in and password rules, plus JUnit tests and Javadoc.',
+      'Closed 27 major issues and drove approval of the database schema; the team’s release has 323 JUnit tests.'] },
+  { when: 'Oct 2026 – Present', role: 'Member, voice AI team', org: 'Gamecock AI & Machine Learning Association (GAMA)', where: 'USC', tag: 'AI',
+    points: ['Build an AI voice roleplay platform with an 8-person team so marketing students can practice consultative selling.',
+      'Engineer the full flow (scenario setup, live voice chat, transcript, scored feedback) with speech-to-text, text-to-speech and LLM personas, testing with real users.',
+      'Turned a grading rubric into weighted criteria that return an overall score, evidence from the transcript and an improved answer.'] },
+  { when: 'Jun 2024 – Sep 2024', role: 'Busser', org: 'Rioz Brazilian Steakhouse', where: 'Myrtle Beach, SC', tag: 'Work',
+    points: ['Cleared and reset tables quickly for servers during high-volume service.',
+      'Kept the dining room clean and helped staff across the shift to keep guests happy.'] },
 ]
 
 const leadership = [
-  ['Recruitment Advisor (Rho Alpha)', 'USC Interfraternity Council', 'Mentor 35+ of 1,000+ potential new members; trained in ethical recruitment and conflict resolution.'],
-  ['Diversity, Equity and Inclusion Chair', 'USC Sigma Phi Epsilon', 'Lead chapter-wide training and peer support with the executive board and campus groups.'],
+  ['Recruitment Director', 'USC Interfraternity Council · Dec 2026 – Present', 'Direct fraternity recruitment for the IFC: coordinate the Recruitment Advisor team, manage communication with chapters and potential new members, and help plan and run recruitment events.'],
+  ['Recruitment Advisor (Rho Alpha)', 'USC Interfraternity Council · Jul 2026 – Present', 'Chosen through a competitive selection to mentor 1,000+ potential new members and sponsor 35+ directly; trained in mentorship and conflict resolution.'],
+  ['Diversity, Equity and Inclusion Chair', 'USC Sigma Phi Epsilon · Mar 2026 – Present', 'Lead chapter-wide initiatives and training, and set strategy with the executive board and campus groups.'],
+  ['Recruitment Committee', 'USC Sigma Phi Epsilon · Jul 2026 – Present', 'Plan and promote recruitment events with chapter leadership to grow the chapter and connect with prospective members.'],
+  ['STEM Night Mentor', 'Computer Science Honor Society', 'Mentored students at STEM nights.'],
+  ['Captain, Men’s Soccer', 'Carolina Forest High School', 'Led the team to regional championships.'],
 ]
 
 const skills = [
