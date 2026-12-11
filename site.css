@@ -193,8 +193,8 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--kb-header-h) + 12
 .pf-card[data-kb-project='relief'] .pf-card__media { background: #eef2fd; }
 .pf-edu__main { display: grid; gap: var(--kb-s4); align-content: start; }
 @media (min-width: 900px) {
-  .pf-card--featured + .pf-card ~ .pf-card--featured { flex-direction: row-reverse; }
-  .pf-card--featured + .pf-card ~ .pf-card--featured .pf-card__media { border-right: 0; border-left: 1px solid var(--kb-line); }
+  .pf-card--flip { flex-direction: row-reverse; }
+  .pf-card--flip .pf-card__media { border-right: 0; border-left: 1px solid var(--kb-line); }
 }
 
 /* Results strip */

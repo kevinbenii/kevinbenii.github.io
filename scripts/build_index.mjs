@@ -1,7 +1,7 @@
 // Builds index.html from the data below. Run: node scripts/build_index.mjs
 // Static output: no JavaScript on the page, strict CSP, no external requests.
 // The project filter is CSS only (radio buttons + :has()), so it needs no script.
-import { writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
 // Canonical address (Vercel). GitHub Pages serves the same files at kevinbenii.github.io.
 const SITE = 'https://kevinbeni.vercel.app/'
@@ -23,48 +23,31 @@ const roles = [
   { key: 'swe', label: 'Software engineering', short: 'Software',
     text: 'Tested, deployed web apps with CI, security checks and a shared design system.' },
   { key: 'biz', label: 'Strategy & consulting', short: 'Strategy & consulting',
-    text: 'Problems picked from real operations: sales coaching, small shops, home care and storm planning.' },
+    text: 'Problems picked from real operations: sales coaching, small shops, home care, storm planning and the football transfer market.' },
 ]
 
-const projects = [
-  { id: 'stormready', featured: true, name: 'StormReady SC', kind: 'GIS · Machine learning', img: 'stormready-sc', roles: ['ai', 'data', 'swe'],
-    live: 'https://kevinbenii.github.io/stormready-sc/', repo: `${GH}/stormready-sc`,
-    text: 'County-level hurricane risk map for South Carolina built on 70+ years of NOAA storm tracks and FEMA disaster history, with a risk model and shelter lookup.',
-    metric: ['0.962', 'AUC on leave-states-out validation'], stack: ['Python', 'scikit-learn', 'React', 'Leaflet'] },
-  { id: 'pitchperfect', name: 'PitchPerfect', kind: 'Voice AI · Sales enablement', img: 'pitchperfect', roles: ['ai', 'swe', 'biz'],
-    live: 'https://kevinbenii.github.io/pitchperfect/', repo: `${GH}/pitchperfect`,
-    text: 'Practice sales calls by voice with an AI buyer, then get a weighted scorecard on discovery, objections, listening and closing.',
-    metric: ['0.85', 'rubric correlation on synthetic test calls'], stack: ['React', 'Vite', 'Web Speech API', 'LLMs'] },
-  { id: 'kai', name: 'K-AI', kind: 'AI search · Answer engine', img: 'k-ai', roles: ['ai', 'swe', 'biz'],
-    live: 'https://kevinbenii.github.io/k-ai/', repo: `${GH}/k-ai`,
-    text: 'An answer engine for choosing AI tools: ask a question, get a brief with a decision matrix and a numbered source for every claim. Runs in the browser with no server, with an optional Claude mode. Grew out of a USC course project presented to the CSE department.',
-    metric: ['97.5%', 'top-1 accuracy on a 40-question retrieval benchmark'], stack: ['React', 'BM25 search', 'Claude API', 'Jest'] },
-  { id: 'chores', name: 'Chore Planner', kind: 'Algorithms', img: 'chore-planner', roles: ['swe'],
-    live: 'https://kevinbenii.github.io/Chore-Chart/', repo: `${GH}/Chore-Chart`,
-    text: 'Fair weekly chore plans for a household, built around everyone’s free time and ages. Used by 70+ people.',
-    metric: ['18.3 → 0', 'schedule conflicts a week across 200 test households'], stack: ['JavaScript', 'Local search'] },
-  { id: 'relief', featured: true, short: 'Hurricane Relief', team: 'Team of 3 with Jon Luu (design lead) and Max Vogel (dev lead). My role: Scrum Master.', name: 'Hurricane Relief Management System', kind: 'Team project · Java desktop app', img: 'hurricane-relief.svg',
-    imgAlt: 'Architecture diagram: families, volunteers and shelter staff use 20 JavaFX screens that call one Server facade, which uses hurricane, shelter, request and user managers, JSON storage and the OpenRouteService API', roles: ['swe', 'biz'],
-    live: null, repo: `${GH}/completesystemdesign`, video: 'https://youtu.be/UrnvAgf0Tps', videoLabel: 'Watch walkthrough',
-    text: 'A JavaFX app that coordinates hurricane relief: it tracks storms, matches families to shelters with space, and routes volunteers to open requests with live driving directions. Built in Scrum sprints from requirements and UML through a tested release.',
-    metric: ['323', 'JUnit tests; I wrote 85 of the team’s 218 commits'], stack: ['Java 21', 'JavaFX', 'JUnit', 'Maven', 'OpenRouteService'] },
-  { id: 'shoplens', name: 'ShopLens', kind: 'Analytics engineering', img: 'shoplens', roles: ['data', 'ai', 'biz'],
-    live: '/shoplens/', repo: null,
-    text: 'Store analytics for small online shops: dbt models, a demand forecast, customer segments, an SEO audit and product-copy help.',
-    metric: ['7 of 8', 'weeks the forecast beats a seasonal baseline'], stack: ['Python', 'SQL', 'dbt', 'DuckDB', 'LightGBM'] },
-  { id: 'carematch', name: 'CareMatch', kind: 'Optimization · Operations', img: 'carematch', roles: ['data', 'swe', 'biz'],
-    live: '/carematch/', repo: null,
-    text: 'Weekly caregiver scheduling for home-care agencies, with routing, continuity of care and one-second re-planning when someone calls out.',
-    metric: ['81.5%', 'visit coverage, up from 76.8%, zero rule violations'], stack: ['Python', 'OR-Tools CP-SAT'] },
-  { id: 'twibridge', name: 'Twi Bridge', kind: 'NLP research', img: 'twi-bridge', roles: ['ai', 'data'],
-    live: '/twi-bridge/', repo: null,
-    text: 'An honest English and Twi translation benchmark with confidence intervals, plus an in-browser Twi spelling helper for a low-resource language.',
-    metric: ['1,500', 'test sentences, every system re-scored with confidence intervals'], stack: ['Python', 'sacreBLEU', 'Gradio'] },
-  { id: 'feeline', name: 'FeeLine', kind: 'Sports analytics · Valuation model', img: 'feeline', roles: ['data', 'ai', 'biz'],
-    live: '/feeline/', repo: null,
-    text: 'Tracks football’s 50 most expensive transfers, 130 years of world-record fees and the women’s market, with a model that flags over- and under-priced deals. Openly licensed data only.',
-    metric: ['20.5%', 'lower error than a median baseline, nested leave-one-out'], stack: ['Python', 'NumPy', 'Ridge regression', 'SVG'] },
-]
+// Projects come from one file: data/projects.json. Add a project there and rebuild;
+// the card, filter counts, role tracks, hero numbers and footer list all follow from it.
+const ROLE_KEYS = new Set(roles.map((r) => r.key))
+const { projects } = JSON.parse(readFileSync(new URL('../data/projects.json', import.meta.url), 'utf8'))
+const fail = (id, msg) => { throw new Error(`data/projects.json: ${id}: ${msg}`) }
+const seen = new Set()
+for (const p of projects) {
+  for (const k of ['id', 'name', 'kind', 'img', 'text', 'metric', 'stack', 'roles']) if (p[k] == null) fail(p.id || '?', `missing ${k}`)
+  if (!/^[a-z][a-z0-9-]*$/.test(p.id)) fail(p.id, 'id must be lowercase letters, digits or dashes')
+  if (seen.has(p.id)) fail(p.id, 'duplicate id')
+  seen.add(p.id)
+  if (!p.roles.length || p.roles.some((r) => !ROLE_KEYS.has(r))) fail(p.id, `roles must be some of ${[...ROLE_KEYS].join(', ')}`)
+  if (!Array.isArray(p.metric) || p.metric.length !== 2) fail(p.id, 'metric must be [value, label]')
+  for (const k of ['live', 'repo', 'video']) {
+    if (p[k] && !/^(https:\/\/|\/)/.test(p[k])) fail(p.id, `${k} must be https:// or a /path/`)
+  }
+  const file = p.img.includes('.') ? p.img : `${p.img}.webp`
+  if (!existsSync(new URL(`../assets/projects/${file}`, import.meta.url))) fail(p.id, `image assets/projects/${file} not found`)
+}
+let featuredSeen = 0
+for (const p of projects) if (p.featured) p.flip = featuredSeen++ % 2 === 1
+
 
 const experience = [
   { when: 'Sep 2026 – Present', role: 'Web Development Intern', org: 'Blue Safe Homecare LLC', where: 'Conway, SC', tag: 'Internship',
@@ -114,7 +97,7 @@ const roleLabel = (k) => roles.find((r) => r.key === k).short
 const liveCount = projects.filter((p) => p.live).length
 
 const card = (p) => `
-          <article class="pf-card${p.featured ? ' pf-card--featured' : ''}" id="${p.id}" data-kb-project="${p.id}" data-roles="${p.roles.join(' ')}">
+          <article class="pf-card${p.featured ? ' pf-card--featured' : ''}${p.flip ? ' pf-card--flip' : ''}" id="${p.id}" data-kb-project="${p.id}" data-roles="${p.roles.join(' ')}">
             <div class="pf-card__media">
               <img src="assets/projects/${p.img.includes('.') ? p.img : `${p.img}.webp`}" width="800" height="500" ${p.featured ? '' : 'loading="lazy" '}decoding="async" alt="${esc(p.imgAlt || `Screenshot of the ${p.name} app`)}">
               ${p.live ? '<span class="kb-pill kb-pill--good pf-card__status">Live demo</span>' : p.video ? '<span class="kb-pill kb-pill--neutral pf-card__status">Video demo</span>' : '<span class="kb-pill kb-pill--neutral pf-card__status">Demo coming soon</span>'}

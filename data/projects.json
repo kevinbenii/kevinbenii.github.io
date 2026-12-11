@@ -1,0 +1,217 @@
+{
+  "_about": "Single source for the portfolio project cards. Edit this file, then run: node scripts/build_index.mjs",
+  "projects": [
+    {
+      "id": "stormready",
+      "name": "StormReady SC",
+      "kind": "GIS · Machine learning",
+      "featured": true,
+      "img": "stormready-sc",
+      "roles": [
+        "ai",
+        "data",
+        "swe"
+      ],
+      "live": "https://kevinbenii.github.io/stormready-sc/",
+      "repo": "https://github.com/kevinbenii/stormready-sc",
+      "text": "County-level hurricane risk map for South Carolina built on 70+ years of NOAA storm tracks and FEMA disaster history, with a risk model and shelter lookup.",
+      "metric": [
+        "0.962",
+        "AUC on leave-states-out validation"
+      ],
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "React",
+        "Leaflet"
+      ]
+    },
+    {
+      "id": "pitchperfect",
+      "name": "PitchPerfect",
+      "kind": "Voice AI · Sales enablement",
+      "img": "pitchperfect",
+      "roles": [
+        "ai",
+        "swe",
+        "biz"
+      ],
+      "live": "https://kevinbenii.github.io/pitchperfect/",
+      "repo": "https://github.com/kevinbenii/pitchperfect",
+      "text": "Practice sales calls by voice with an AI buyer, then get a weighted scorecard on discovery, objections, listening and closing.",
+      "metric": [
+        "0.85",
+        "rubric correlation on synthetic test calls"
+      ],
+      "stack": [
+        "React",
+        "Vite",
+        "Web Speech API",
+        "LLMs"
+      ]
+    },
+    {
+      "id": "shoplens",
+      "name": "ShopLens",
+      "kind": "Analytics engineering",
+      "img": "shoplens",
+      "roles": [
+        "data",
+        "ai",
+        "biz"
+      ],
+      "live": "/shoplens/",
+      "text": "Store analytics for small online shops: dbt models, a demand forecast, customer segments, an SEO audit and product-copy help.",
+      "metric": [
+        "7 of 8",
+        "weeks the forecast beats a seasonal baseline"
+      ],
+      "stack": [
+        "Python",
+        "SQL",
+        "dbt",
+        "DuckDB",
+        "LightGBM"
+      ]
+    },
+    {
+      "id": "carematch",
+      "name": "CareMatch",
+      "kind": "Optimization · Operations",
+      "img": "carematch",
+      "roles": [
+        "data",
+        "swe",
+        "biz"
+      ],
+      "live": "/carematch/",
+      "text": "Weekly caregiver scheduling for home-care agencies, with routing, continuity of care and one-second re-planning when someone calls out.",
+      "metric": [
+        "81.5%",
+        "visit coverage, up from 76.8%, zero rule violations"
+      ],
+      "stack": [
+        "Python",
+        "OR-Tools CP-SAT"
+      ]
+    },
+    {
+      "id": "kai",
+      "name": "K-AI",
+      "kind": "AI search · Answer engine",
+      "featured": true,
+      "img": "k-ai",
+      "roles": [
+        "ai",
+        "swe",
+        "biz"
+      ],
+      "live": "https://kevinbenii.github.io/k-ai/",
+      "repo": "https://github.com/kevinbenii/k-ai",
+      "text": "An answer engine for choosing AI tools: ask a question, get a brief with a decision matrix and a numbered source for every claim. Runs in the browser with no server, with an optional Claude mode. Grew out of a USC course project presented to the CSE department.",
+      "metric": [
+        "97.5%",
+        "top-1 accuracy on a 40-question retrieval benchmark"
+      ],
+      "stack": [
+        "React",
+        "Vite",
+        "BM25 search",
+        "Claude API"
+      ]
+    },
+    {
+      "id": "feeline",
+      "name": "FeeLine",
+      "kind": "Sports analytics · Valuation model",
+      "img": "feeline",
+      "roles": [
+        "data",
+        "ai",
+        "biz"
+      ],
+      "live": "/feeline/",
+      "text": "Tracks football’s 50 most expensive transfers, 130 years of world-record fees and the women’s market, with a model that flags over- and under-priced deals. Openly licensed data only.",
+      "metric": [
+        "20.5%",
+        "lower error than a median baseline, nested leave-one-out"
+      ],
+      "stack": [
+        "Python",
+        "NumPy",
+        "Ridge regression",
+        "SVG"
+      ]
+    },
+    {
+      "id": "twibridge",
+      "name": "Twi Bridge",
+      "kind": "NLP research",
+      "img": "twi-bridge",
+      "roles": [
+        "ai",
+        "data"
+      ],
+      "live": "/twi-bridge/",
+      "text": "An honest English and Twi translation benchmark with confidence intervals, plus an in-browser Twi spelling helper for a low-resource language.",
+      "metric": [
+        "1,500",
+        "test sentences, every system re-scored with confidence intervals"
+      ],
+      "stack": [
+        "Python",
+        "sacreBLEU",
+        "Gradio"
+      ]
+    },
+    {
+      "id": "chores",
+      "name": "Chore Planner",
+      "kind": "Algorithms",
+      "img": "chore-planner",
+      "roles": [
+        "swe"
+      ],
+      "live": "https://kevinbenii.github.io/Chore-Chart/",
+      "repo": "https://github.com/kevinbenii/Chore-Chart",
+      "text": "Fair weekly chore plans for a household, built around everyone’s free time and ages. Used by 70+ people.",
+      "metric": [
+        "18.3 → 0",
+        "schedule conflicts a week across 200 test households"
+      ],
+      "stack": [
+        "JavaScript",
+        "Local search"
+      ]
+    },
+    {
+      "id": "relief",
+      "name": "Hurricane Relief Management System",
+      "short": "Hurricane Relief",
+      "kind": "Team project · Java desktop app",
+      "featured": true,
+      "team": "Team of 3 with Jon Luu (design lead) and Max Vogel (dev lead). My role: Scrum Master.",
+      "img": "hurricane-relief.svg",
+      "imgAlt": "Architecture diagram: families, volunteers and shelter staff use 20 JavaFX screens that call one Server facade, which uses hurricane, shelter, request and user managers, JSON storage and the OpenRouteService API",
+      "roles": [
+        "swe",
+        "biz"
+      ],
+      "repo": "https://github.com/kevinbenii/completesystemdesign",
+      "video": "https://youtu.be/UrnvAgf0Tps",
+      "videoLabel": "Watch walkthrough",
+      "text": "A JavaFX app that coordinates hurricane relief: it tracks storms, matches families to shelters with space, and routes volunteers to open requests with live driving directions. Built in Scrum sprints from requirements and UML through a tested release.",
+      "metric": [
+        "323",
+        "JUnit tests; I wrote 85 of the team’s 218 commits"
+      ],
+      "stack": [
+        "Java 21",
+        "JavaFX",
+        "JUnit",
+        "Maven",
+        "OpenRouteService"
+      ]
+    }
+  ]
+}
