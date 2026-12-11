@@ -12,4 +12,5 @@ GitHub Pages may keep its own server logs.
 | Asset | Used for | License |
 |---|---|---|
 | Inter font (self-hosted in `kb/fonts`) | typography | SIL Open Font License 1.1 (`kb/fonts/OFL-Inter.txt`) |
-| GitHub mark icon (Octicons, GitHub Inc.) | GitHub links | MIT |
+| GitHub mark and UI icons (Octicons, GitHub Inc.) | GitHub, arrow and external-link icons | MIT |
+| Project screenshots (`assets/projects/`, `assets/og.png`) | project cards, link preview | © Kevin Beni, taken from his own project demos |

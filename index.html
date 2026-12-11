@@ -5,8 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Kevin Beni · Data, AI and software projects</title>
-  <meta name="description" content="Portfolio of Kevin Beni, Computer Information Systems student at the University of South Carolina: data analytics, machine learning, optimization and AI projects.">
+  <title>Kevin Beni · AI, data and software portfolio</title>
+  <meta name="description" content="Kevin Beni, Computer Information Systems student at the University of South Carolina. Projects in machine learning, data analytics, optimization and voice AI, with live demos and measured results.">
+  <link rel="canonical" href="https://kevinbenii.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kevinbenii.github.io/">
+  <meta property="og:title" content="Kevin Beni · AI, data and software portfolio">
+  <meta property="og:description" content="7 projects in machine learning, data analytics, optimization and voice AI, with live demos and measured results.">
+  <meta property="og:image" content="https://kevinbenii.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0b1220">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="kb/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,153 +24,338 @@
 </head>
 <body class="kb">
   <a class="kb-skip" href="#main">Skip to content</a>
-  <header class="kb-header kb-header--static">
+  <header class="kb-header pf-header">
     <div class="kb-header__inner">
       <a class="kb-brand" href="./"><span class="kb-mark" aria-hidden="true">KB</span><span class="kb-brand__name">Kevin Beni</span></a>
-      <nav class="kb-nav" aria-label="Main">
-        <a href="#projects">Projects</a>
-        <a href="#coursework">Coursework</a>
-        <a class="kb-nav__cta" href="https://github.com/kevinbenii" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>GitHub</a>
+      <nav class="kb-nav pf-nav" aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a class="pf-nav__wide" href="#skills">Skills</a>
+        <a class="pf-nav__wide" href="#education">Education</a>
+        <a class="kb-nav__cta" href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="pf-hero">
-      <div class="kb-container">
-        <p class="kb-eyebrow">Computer Information Systems · University of South Carolina</p>
-        <h1 class="pf-hero__title">I build data and AI products that solve <span>real problems</span>.</h1>
-        <p class="pf-hero__lede">Seven projects across machine learning, analytics engineering, optimization and voice AI. Each one ships with a live demo or a reproducible benchmark, tests, and honest metrics.</p>
-        <div class="pf-hero__actions">
-          <a class="kb-btn kb-btn--primary" href="#projects">See the projects</a>
-          <a class="kb-btn kb-btn--secondary" href="https://github.com/kevinbenii" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>GitHub profile</a>
+    <section class="pf-hero" aria-labelledby="hero-title">
+      <div class="kb-container pf-hero__grid">
+        <div>
+          <p class="pf-hero__eyebrow"><span class="pf-hero__dot" aria-hidden="true"></span>Open to internships</p>
+          <h1 class="pf-hero__title" id="hero-title">Kevin Beni</h1>
+          <p class="pf-hero__tagline">I build data and AI products that solve <span>real problems</span>.</p>
+          <p class="pf-hero__lede">Computer Information Systems student at the University of South Carolina, aiming at AI strategy, technology consulting, data analytics and software engineering. Every project below ships with a live demo or a reproducible benchmark, tests, and honest metrics.</p>
+          <div class="pf-hero__actions">
+            <a class="kb-btn kb-btn--primary" href="#work">See my work <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg></a>
+            <a class="kb-btn kb-btn--secondary" href="https://www.linkedin.com/in/kevinbeni" rel="noopener noreferrer">LinkedIn <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2Zm6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1Z"/></svg></a>
+            <a class="kb-btn kb-btn--secondary" href="https://github.com/kevinbenii" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>GitHub</a>
+          </div>
         </div>
-        <dl class="pf-facts">
-          <div><dt>Projects</dt><dd>7</dd></div>
-          <div><dt>Live demos</dt><dd>4</dd></div>
-          <div><dt>Looking for</dt><dd>Internships</dd></div>
-        </dl>
+        <aside class="pf-snapshot" aria-label="At a glance">
+          <dl class="pf-facts">
+            <div><dt>Projects</dt><dd>7</dd></div>
+            <div><dt>Live demos</dt><dd>4</dd></div>
+            <div><dt>GPA</dt><dd>3.5</dd></div>
+            <div><dt>Graduating</dt><dd>May 2029</dd></div>
+          </dl>
+          <ul class="pf-snapshot__list">
+            <li><strong>Now</strong> Web Development Intern, Blue Safe Homecare</li>
+            <li><strong>Founder</strong> Webs by Ward, 5 Shopify stores launched</li>
+            <li><strong>Award</strong> ArcGIS Online Competition, Top 4 in SC</li>
+            <li><strong>Certified</strong> Google AI Professional</li>
+          </ul>
+        </aside>
       </div>
     </section>
 
-    <section class="kb-container pf-section" id="projects" aria-labelledby="projects-title">
-      <p class="kb-eyebrow">Selected work</p>
-      <h2 class="pf-section__title" id="projects-title">Projects</h2>
-      <p class="pf-section__lede">Interested in AI strategy, technology consulting, data analytics and software engineering.</p>
-      <div class="pf-grid">
-        <article class="pf-card" id="stormready" data-kb-project="stormready">
-          <div class="pf-card__top">
-            <span class="pf-card__kind">GIS · Machine learning</span>
-            <span class="kb-pill kb-pill--good">Live</span>
+    <section class="kb-container pf-section" id="focus" aria-labelledby="focus-title">
+      <p class="kb-eyebrow">What I bring</p>
+      <h2 class="pf-section__title" id="focus-title">Four ways I can help a team</h2>
+      <ul class="pf-roles">
+          <li class="pf-role" data-role="ai">
+            <h3>AI &amp; machine learning</h3>
+            <p>Trained and evaluated models with honest validation, plus LLM and speech products with guardrails.</p>
+            <p class="pf-role__projects"><a href="#stormready">StormReady SC</a><a href="#pitchperfect">PitchPerfect</a><a href="#kai">K-AI</a><a href="#shoplens">ShopLens</a><a href="#twibridge">Twi Bridge</a></p>
+          </li>
+          <li class="pf-role" data-role="data">
+            <h3>Data &amp; analytics</h3>
+            <p>Pipelines, dbt models, forecasts and dashboards that turn raw data into decisions.</p>
+            <p class="pf-role__projects"><a href="#stormready">StormReady SC</a><a href="#shoplens">ShopLens</a><a href="#carematch">CareMatch</a><a href="#twibridge">Twi Bridge</a></p>
+          </li>
+          <li class="pf-role" data-role="swe">
+            <h3>Software engineering</h3>
+            <p>Tested, deployed web apps with CI, security checks and a shared design system.</p>
+            <p class="pf-role__projects"><a href="#stormready">StormReady SC</a><a href="#pitchperfect">PitchPerfect</a><a href="#kai">K-AI</a><a href="#chores">Chore Planner</a><a href="#carematch">CareMatch</a></p>
+          </li>
+          <li class="pf-role" data-role="biz">
+            <h3>Strategy &amp; consulting</h3>
+            <p>Problems picked from real operations: sales coaching, small shops, home care and storm planning.</p>
+            <p class="pf-role__projects"><a href="#pitchperfect">PitchPerfect</a><a href="#shoplens">ShopLens</a><a href="#carematch">CareMatch</a></p>
+          </li>
+      </ul>
+    </section>
+
+    <section class="pf-band" id="work" aria-labelledby="work-title">
+      <div class="kb-container pf-section">
+        <div class="pf-section__head">
+          <div>
+            <p class="kb-eyebrow">Selected work</p>
+            <h2 class="pf-section__title" id="work-title">Projects</h2>
+            <p class="pf-section__lede">Each project has a measured result. Filter by the kind of role you are hiring for.</p>
           </div>
-          <h3 class="pf-card__title">StormReady SC</h3>
-          <p class="pf-card__text">County-level hurricane risk map for South Carolina, with storm tracks, a risk model and shelter lookup.</p>
-          <p class="pf-metric"><strong>0.962</strong> <span>AUC on leave-states-out validation</span></p>
-          <ul class="pf-stack" aria-label="Built with"><li>Python</li><li>scikit-learn</li><li>React</li><li>Leaflet</li></ul>
-          <div class="pf-card__actions">
-            <a class="kb-btn kb-btn--primary kb-btn--sm" href="https://kevinbenii.github.io/stormready-sc/">Open demo</a>
-            <a class="kb-btn kb-btn--secondary kb-btn--sm" href="https://github.com/kevinbenii/stormready-sc" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Code</a>
+        </div>
+        <div class="pf-work">
+          <fieldset class="pf-filter">
+            <legend class="pf-visually-hidden">Filter projects by focus</legend>
+          <input type="radio" name="pf-filter" id="f-all" value="all" checked>
+          <label for="f-all">All projects<span class="pf-count">7</span></label>
+          <input type="radio" name="pf-filter" id="f-ai" value="ai">
+          <label for="f-ai">AI &amp; ML<span class="pf-count">5</span></label>
+          <input type="radio" name="pf-filter" id="f-data" value="data">
+          <label for="f-data">Data &amp; analytics<span class="pf-count">4</span></label>
+          <input type="radio" name="pf-filter" id="f-swe" value="swe">
+          <label for="f-swe">Software<span class="pf-count">5</span></label>
+          <input type="radio" name="pf-filter" id="f-biz" value="biz">
+          <label for="f-biz">Strategy &amp; consulting<span class="pf-count">3</span></label>
+          </fieldset>
+          <div class="pf-grid">
+          <article class="pf-card pf-card--featured" id="stormready" data-kb-project="stormready" data-roles="ai data swe">
+            <div class="pf-card__media">
+              <img src="assets/projects/stormready-sc.webp" width="800" height="500" decoding="async" alt="Screenshot of the StormReady SC app">
+              <span class="kb-pill kb-pill--good pf-card__status">Live demo</span>
+            </div>
+            <div class="pf-card__body">
+              <span class="pf-card__kind">Featured · GIS · Machine learning</span>
+              <h3 class="pf-card__title">StormReady SC</h3>
+              <p class="pf-card__text">County-level hurricane risk map for South Carolina built on 70+ years of NOAA storm tracks and FEMA disaster history, with a risk model and shelter lookup.</p>
+              <p class="pf-metric"><strong>0.962</strong> <span>AUC on leave-states-out validation</span></p>
+              <ul class="pf-stack" aria-label="Built with"><li>Python</li><li>scikit-learn</li><li>React</li><li>Leaflet</li></ul>
+              <p class="pf-card__roles"><span class="pf-visually-hidden">Fits: </span><span>AI &amp; ML</span><span>Data &amp; analytics</span><span>Software</span></p>
+              <div class="pf-card__actions">
+                <a class="kb-btn kb-btn--primary kb-btn--sm" href="https://kevinbenii.github.io/stormready-sc/">Open demo <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg></a>
+                <a class="kb-btn kb-btn--secondary kb-btn--sm" href="https://github.com/kevinbenii/stormready-sc" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Code</a>
+              </div>
+            </div>
+          </article>
+          <article class="pf-card" id="pitchperfect" data-kb-project="pitchperfect" data-roles="ai swe biz">
+            <div class="pf-card__media">
+              <img src="assets/projects/pitchperfect.webp" width="800" height="500" loading="lazy" decoding="async" alt="Screenshot of the PitchPerfect app">
+              <span class="kb-pill kb-pill--good pf-card__status">Live demo</span>
+            </div>
+            <div class="pf-card__body">
+              <span class="pf-card__kind">Voice AI · Sales enablement</span>
+              <h3 class="pf-card__title">PitchPerfect</h3>
+              <p class="pf-card__text">Practice sales calls by voice with an AI buyer, then get a weighted scorecard on discovery, objections, listening and closing.</p>
+              <p class="pf-metric"><strong>0.85</strong> <span>rubric correlation on synthetic test calls</span></p>
+              <ul class="pf-stack" aria-label="Built with"><li>React</li><li>Vite</li><li>Web Speech API</li><li>LLMs</li></ul>
+              <p class="pf-card__roles"><span class="pf-visually-hidden">Fits: </span><span>AI &amp; ML</span><span>Software</span><span>Strategy &amp; consulting</span></p>
+              <div class="pf-card__actions">
+                <a class="kb-btn kb-btn--primary kb-btn--sm" href="https://kevinbenii.github.io/pitchperfect/">Open demo <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg></a>
+                <a class="kb-btn kb-btn--secondary kb-btn--sm" href="https://github.com/kevinbenii/pitchperfect" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Code</a>
+              </div>
+            </div>
+          </article>
+          <article class="pf-card" id="kai" data-kb-project="kai" data-roles="swe ai">
+            <div class="pf-card__media">
+              <img src="assets/projects/k-ai.webp" width="800" height="500" loading="lazy" decoding="async" alt="Screenshot of the K-AI app">
+              <span class="kb-pill kb-pill--good pf-card__status">Live demo</span>
+            </div>
+            <div class="pf-card__body">
+              <span class="pf-card__kind">Full-stack web</span>
+              <h3 class="pf-card__title">K-AI</h3>
+              <p class="pf-card__text">One hub for AI tools: a searchable directory by category with a full add, edit and delete workflow. Presented to the USC CSE department.</p>
+              <p class="pf-metric"><strong>12</strong> <span>pages, React front end with an Express and MongoDB API</span></p>
+              <ul class="pf-stack" aria-label="Built with"><li>React</li><li>React Router</li><li>Express</li><li>MongoDB</li></ul>
+              <p class="pf-card__roles"><span class="pf-visually-hidden">Fits: </span><span>Software</span><span>AI &amp; ML</span></p>
+              <div class="pf-card__actions">
+                <a class="kb-btn kb-btn--primary kb-btn--sm" href="https://kevinbenii.github.io/k-ai/">Open demo <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg></a>
+                <a class="kb-btn kb-btn--secondary kb-btn--sm" href="https://github.com/kevinbenii/k-ai" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Code</a>
+              </div>
+            </div>
+          </article>
+          <article class="pf-card" id="chores" data-kb-project="chores" data-roles="swe">
+            <div class="pf-card__media">
+              <img src="assets/projects/chore-planner.webp" width="800" height="500" loading="lazy" decoding="async" alt="Screenshot of the Chore Planner app">
+              <span class="kb-pill kb-pill--good pf-card__status">Live demo</span>
+            </div>
+            <div class="pf-card__body">
+              <span class="pf-card__kind">Algorithms</span>
+              <h3 class="pf-card__title">Chore Planner</h3>
+              <p class="pf-card__text">Fair weekly chore plans for a household, built around everyone’s free time and ages. Used by 70+ people.</p>
+              <p class="pf-metric"><strong>18.3 → 0</strong> <span>schedule conflicts a week across 200 test households</span></p>
+              <ul class="pf-stack" aria-label="Built with"><li>JavaScript</li><li>Local search</li></ul>
+              <p class="pf-card__roles"><span class="pf-visually-hidden">Fits: </span><span>Software</span></p>
+              <div class="pf-card__actions">
+                <a class="kb-btn kb-btn--primary kb-btn--sm" href="https://kevinbenii.github.io/Chore-Chart/">Open demo <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg></a>
+                <a class="kb-btn kb-btn--secondary kb-btn--sm" href="https://github.com/kevinbenii/Chore-Chart" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Code</a>
+              </div>
+            </div>
+          </article>
+          <article class="pf-card" id="shoplens" data-kb-project="shoplens" data-roles="data ai biz">
+            <div class="pf-card__media">
+              <img src="assets/projects/shoplens.webp" width="800" height="500" loading="lazy" decoding="async" alt="Screenshot of the ShopLens app">
+              <span class="kb-pill kb-pill--neutral pf-card__status">Demo coming soon</span>
+            </div>
+            <div class="pf-card__body">
+              <span class="pf-card__kind">Analytics engineering</span>
+              <h3 class="pf-card__title">ShopLens</h3>
+              <p class="pf-card__text">Store analytics for small online shops: dbt models, a demand forecast, customer segments, an SEO audit and product-copy help.</p>
+              <p class="pf-metric"><strong>7 of 8</strong> <span>weeks the forecast beats a seasonal baseline</span></p>
+              <ul class="pf-stack" aria-label="Built with"><li>Python</li><li>SQL</li><li>dbt</li><li>DuckDB</li><li>LightGBM</li></ul>
+              <p class="pf-card__roles"><span class="pf-visually-hidden">Fits: </span><span>Data &amp; analytics</span><span>AI &amp; ML</span><span>Strategy &amp; consulting</span></p>
+              <div class="pf-card__actions">
+              </div>
+            </div>
+          </article>
+          <article class="pf-card" id="carematch" data-kb-project="carematch" data-roles="data swe biz">
+            <div class="pf-card__media">
+              <img src="assets/projects/carematch.webp" width="800" height="500" loading="lazy" decoding="async" alt="Screenshot of the CareMatch app">
+              <span class="kb-pill kb-pill--neutral pf-card__status">Demo coming soon</span>
+            </div>
+            <div class="pf-card__body">
+              <span class="pf-card__kind">Optimization · Operations</span>
+              <h3 class="pf-card__title">CareMatch</h3>
+              <p class="pf-card__text">Weekly caregiver scheduling for home-care agencies, with routing, continuity of care and one-second re-planning when someone calls out.</p>
+              <p class="pf-metric"><strong>81.5%</strong> <span>visit coverage, up from 76.8%, zero rule violations</span></p>
+              <ul class="pf-stack" aria-label="Built with"><li>Python</li><li>OR-Tools CP-SAT</li></ul>
+              <p class="pf-card__roles"><span class="pf-visually-hidden">Fits: </span><span>Data &amp; analytics</span><span>Software</span><span>Strategy &amp; consulting</span></p>
+              <div class="pf-card__actions">
+              </div>
+            </div>
+          </article>
+          <article class="pf-card" id="twibridge" data-kb-project="twibridge" data-roles="ai data">
+            <div class="pf-card__media">
+              <img src="assets/projects/twi-bridge.webp" width="800" height="500" loading="lazy" decoding="async" alt="Screenshot of the Twi Bridge app">
+              <span class="kb-pill kb-pill--neutral pf-card__status">Demo coming soon</span>
+            </div>
+            <div class="pf-card__body">
+              <span class="pf-card__kind">NLP research</span>
+              <h3 class="pf-card__title">Twi Bridge</h3>
+              <p class="pf-card__text">An honest English and Twi translation benchmark plus a translation and speech demo for a low-resource language.</p>
+              <p class="pf-metric"><strong>1,500</strong> <span>test sentences, every system re-scored with confidence intervals</span></p>
+              <ul class="pf-stack" aria-label="Built with"><li>Python</li><li>sacreBLEU</li><li>Gradio</li></ul>
+              <p class="pf-card__roles"><span class="pf-visually-hidden">Fits: </span><span>AI &amp; ML</span><span>Data &amp; analytics</span></p>
+              <div class="pf-card__actions">
+              </div>
+            </div>
+          </article>
           </div>
-        </article>
-        <article class="pf-card" id="pitchperfect" data-kb-project="pitchperfect">
-          <div class="pf-card__top">
-            <span class="pf-card__kind">Voice AI</span>
-            <span class="kb-pill kb-pill--good">Live</span>
-          </div>
-          <h3 class="pf-card__title">PitchPerfect</h3>
-          <p class="pf-card__text">Practice sales calls by voice with an AI buyer, then get a scorecard on discovery, objections, listening and closing.</p>
-          <p class="pf-metric"><strong>0.85</strong> <span>rubric correlation on synthetic test calls</span></p>
-          <ul class="pf-stack" aria-label="Built with"><li>React</li><li>Vite</li><li>Web Speech API</li><li>LLMs</li></ul>
-          <div class="pf-card__actions">
-            <a class="kb-btn kb-btn--primary kb-btn--sm" href="https://kevinbenii.github.io/pitchperfect/">Open demo</a>
-            <a class="kb-btn kb-btn--secondary kb-btn--sm" href="https://github.com/kevinbenii/pitchperfect" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Code</a>
-          </div>
-        </article>
-        <article class="pf-card" id="shoplens" data-kb-project="shoplens">
-          <div class="pf-card__top">
-            <span class="pf-card__kind">Analytics engineering</span>
-            <span class="kb-pill kb-pill--neutral">Demo coming soon</span>
-          </div>
-          <h3 class="pf-card__title">ShopLens</h3>
-          <p class="pf-card__text">Store analytics for small online shops: dbt models, a demand forecast, an SEO audit and product-copy help.</p>
-          <p class="pf-metric"><strong>7 of 8</strong> <span>weeks the forecast beats a seasonal baseline</span></p>
-          <ul class="pf-stack" aria-label="Built with"><li>Python</li><li>dbt</li><li>DuckDB</li><li>LightGBM</li></ul>
-          <div class="pf-card__actions">
-            
-            
-          </div>
-        </article>
-        <article class="pf-card" id="carematch" data-kb-project="carematch">
-          <div class="pf-card__top">
-            <span class="pf-card__kind">Optimization</span>
-            <span class="kb-pill kb-pill--neutral">Demo coming soon</span>
-          </div>
-          <h3 class="pf-card__title">CareMatch</h3>
-          <p class="pf-card__text">Weekly caregiver scheduling for home-care agencies, with routing, continuity of care and call-out recovery.</p>
-          <p class="pf-metric"><strong>81.5%</strong> <span>visit coverage, up from 76.8%, zero rule violations</span></p>
-          <ul class="pf-stack" aria-label="Built with"><li>Python</li><li>OR-Tools CP-SAT</li></ul>
-          <div class="pf-card__actions">
-            
-            
-          </div>
-        </article>
-        <article class="pf-card" id="twibridge" data-kb-project="twibridge">
-          <div class="pf-card__top">
-            <span class="pf-card__kind">NLP research</span>
-            <span class="kb-pill kb-pill--neutral">Demo coming soon</span>
-          </div>
-          <h3 class="pf-card__title">Twi Bridge</h3>
-          <p class="pf-card__text">An honest English and Twi translation benchmark plus a translation and speech demo for a low-resource language.</p>
-          <p class="pf-metric"><strong>1,500</strong> <span>test sentences, every system re-scored with confidence intervals</span></p>
-          <ul class="pf-stack" aria-label="Built with"><li>Python</li><li>sacreBLEU</li><li>Gradio</li></ul>
-          <div class="pf-card__actions">
-            
-            
-          </div>
-        </article>
-        <article class="pf-card" id="kai" data-kb-project="kai">
-          <div class="pf-card__top">
-            <span class="pf-card__kind">Full-stack web</span>
-            <span class="kb-pill kb-pill--good">Live</span>
-          </div>
-          <h3 class="pf-card__title">K-AI</h3>
-          <p class="pf-card__text">One hub for AI tools: a searchable directory by category with a full add, edit and delete workflow.</p>
-          <p class="pf-metric"><strong>12</strong> <span>pages, React front end with an Express and MongoDB API</span></p>
-          <ul class="pf-stack" aria-label="Built with"><li>React</li><li>Express</li><li>MongoDB</li></ul>
-          <div class="pf-card__actions">
-            <a class="kb-btn kb-btn--primary kb-btn--sm" href="https://kevinbenii.github.io/k-ai/">Open demo</a>
-            <a class="kb-btn kb-btn--secondary kb-btn--sm" href="https://github.com/kevinbenii/k-ai" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Code</a>
-          </div>
-        </article>
-        <article class="pf-card" id="chores" data-kb-project="chores">
-          <div class="pf-card__top">
-            <span class="pf-card__kind">Algorithms</span>
-            <span class="kb-pill kb-pill--good">Live</span>
-          </div>
-          <h3 class="pf-card__title">Chore Planner</h3>
-          <p class="pf-card__text">Fair weekly chore plans for a household, built around everyone’s free time and ages.</p>
-          <p class="pf-metric"><strong>18.3 → 0</strong> <span>schedule conflicts a week across 200 test households</span></p>
-          <ul class="pf-stack" aria-label="Built with"><li>JavaScript</li><li>Local search</li></ul>
-          <div class="pf-card__actions">
-            <a class="kb-btn kb-btn--primary kb-btn--sm" href="https://kevinbenii.github.io/Chore-Chart/">Open demo</a>
-            <a class="kb-btn kb-btn--secondary kb-btn--sm" href="https://github.com/kevinbenii/Chore-Chart" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Code</a>
-          </div>
-        </article>
+        </div>
       </div>
     </section>
 
-    <section class="kb-container pf-section" id="coursework" aria-labelledby="coursework-title">
-      <p class="kb-eyebrow">Classes</p>
-      <h2 class="pf-section__title" id="coursework-title">Coursework</h2>
-      <div class="pf-course">
-        <a class="kb-card pf-course__item" href="csce242/">
-          <strong>CSCE 242 · Web Development</strong>
-          <span>HTML, CSS, Flexbox and JavaScript assignments, exercises, and the K-AI semester project from wireframes to build.</span>
-        </a>
-        <a class="kb-card pf-course__item" href="csce190/">
-          <strong>CSCE 190 · User-centered design</strong>
-          <span>User-centered design: problem statement, affinity diagram, app concept sketches and a resume page.</span>
-        </a>
+    <section class="kb-container pf-section" id="experience" aria-labelledby="experience-title">
+      <p class="kb-eyebrow">Experience</p>
+      <h2 class="pf-section__title" id="experience-title">Work, teams and leadership</h2>
+      <ol class="pf-timeline">
+          <li class="pf-exp">
+            <div class="pf-exp__when"><span>Sep 2026 – Present</span><span class="kb-pill kb-pill--neutral">Internship</span></div>
+            <div class="pf-exp__body">
+              <h3>Web Development Intern</h3>
+              <p class="pf-exp__org">Blue Safe Homecare LLC · Conway, SC</p>
+              <ul><li>Build front-end pages and UI in HTML, CSS and JavaScript for the agency’s website, and test changes before production.</li><li>Work with mobile and web developers on a consistent experience across desktop, iOS and Android.</li></ul>
+            </div>
+          </li>
+          <li class="pf-exp">
+            <div class="pf-exp__when"><span>Jan 2026 – Present</span><span class="kb-pill kb-pill--neutral">Business</span></div>
+            <div class="pf-exp__body">
+              <h3>Co-Founder and Web Developer</h3>
+              <p class="pf-exp__org">Webs by Ward · Raleigh, NC</p>
+              <ul><li>Launched five Shopify stores for sneaker and resale startups, from requirements and pricing to SEO.</li><li>Turn client requirements into business rules, with code reviews, documentation and CI/CD.</li></ul>
+            </div>
+          </li>
+          <li class="pf-exp">
+            <div class="pf-exp__when"><span>Sep 2026 – Present</span><span class="kb-pill kb-pill--neutral">Team project</span></div>
+            <div class="pf-exp__body">
+              <h3>Scrum Master and Lead Developer</h3>
+              <p class="pf-exp__org">Hurricane Relief Management System · USC</p>
+              <ul><li>Lead a 3-person Agile team; closed 27 major issues and drove approval of the database schema.</li><li>Top contributor (50 commits): Java server logic for hurricane-radius filtering and nearest-shelter search, with Javadoc for every public class.</li></ul>
+            </div>
+          </li>
+          <li class="pf-exp">
+            <div class="pf-exp__when"><span>Sep 2026 – Present</span><span class="kb-pill kb-pill--neutral">AI</span></div>
+            <div class="pf-exp__body">
+              <h3>Member, voice AI team</h3>
+              <p class="pf-exp__org">Gamecock AI &amp; Machine Learning Association (GAMA) · USC</p>
+              <ul><li>One of 8 builders of a voice AI roleplay tool for marketing students: scenario setup, live voice chat, transcript and scored feedback.</li><li>Turned a grading rubric into weighted criteria that score AI responses for accuracy, performance and clarity.</li></ul>
+            </div>
+          </li>
+      </ol>
+      <h3 class="pf-subhead">Leadership</h3>
+      <ul class="pf-lead">
+        <li class="kb-card kb-card--flat"><strong>Recruitment Advisor (Rho Alpha)</strong><span class="pf-lead__org">USC Interfraternity Council</span><span>Mentor 35+ of 1,000+ potential new members; trained in ethical recruitment and conflict resolution.</span></li>
+        <li class="kb-card kb-card--flat"><strong>Diversity, Equity and Inclusion Chair</strong><span class="pf-lead__org">USC Sigma Phi Epsilon</span><span>Lead chapter-wide training and peer support with the executive board and campus groups.</span></li>
+      </ul>
+    </section>
+
+    <section class="pf-band" id="skills" aria-labelledby="skills-title">
+      <div class="kb-container pf-section">
+        <p class="kb-eyebrow">Toolkit</p>
+        <h2 class="pf-section__title" id="skills-title">Skills</h2>
+        <div class="pf-skills">
+          <div class="pf-skills__group">
+            <h3>Languages</h3>
+            <ul class="pf-stack"><li>Python</li><li>Java</li><li>JavaScript</li><li>TypeScript</li><li>SQL</li><li>HTML/CSS</li><li>Shell</li></ul>
+          </div>
+          <div class="pf-skills__group">
+            <h3>Data &amp; ML</h3>
+            <ul class="pf-stack"><li>scikit-learn</li><li>LightGBM</li><li>dbt</li><li>DuckDB</li><li>OR-Tools</li><li>ArcGIS Online</li><li>Data visualization</li><li>Model evaluation</li></ul>
+          </div>
+          <div class="pf-skills__group">
+            <h3>AI</h3>
+            <ul class="pf-stack"><li>LLM APIs</li><li>Prompt design</li><li>Speech-to-text</li><li>Text-to-speech</li><li>Claude</li><li>ChatGPT</li><li>GitHub Copilot</li></ul>
+          </div>
+          <div class="pf-skills__group">
+            <h3>Web</h3>
+            <ul class="pf-stack"><li>React</li><li>React Router</li><li>Vite</li><li>Express</li><li>MongoDB</li><li>Leaflet</li><li>Shopify</li><li>SEO</li></ul>
+          </div>
+          <div class="pf-skills__group">
+            <h3>Practices</h3>
+            <ul class="pf-stack"><li>Agile/Scrum</li><li>Git &amp; GitHub</li><li>GitHub Actions CI</li><li>Automated testing</li><li>GitHub Pages</li><li>Render</li><li>Figma</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kb-container pf-section" id="education" aria-labelledby="education-title">
+      <p class="kb-eyebrow">Education</p>
+      <h2 class="pf-section__title" id="education-title">Education and honors</h2>
+      <div class="pf-edu">
+        <div class="kb-card pf-edu__school">
+          <h3>University of South Carolina</h3>
+          <p class="pf-exp__org">Molinaroli College of Engineering and Computing · Columbia, SC</p>
+          <p><strong>B.S. Computer Information Systems</strong>, minor in Business Information Management</p>
+          <p class="pf-edu__meta"><span>Expected May 2029</span><span>GPA 3.5 / 4.0</span></p>
+          <h4>Relevant coursework</h4>
+          <ul class="pf-stack"><li>Data Analytics</li><li>Software Design</li><li>Linear Algebra</li><li>Numerical Methods</li><li>Scientific Computing</li><li>Networking</li><li>Embedded Systems</li><li>Real-Time Software</li></ul>
+        </div>
+        <div class="pf-edu__side">
+          <div class="kb-card">
+            <h3>Honors and certifications</h3>
+            <ul class="pf-honors"><li><span>2026</span>Google AI Professional Certificate</li><li><span>2025–2026</span>South Carolina LIFE Scholarship (merit)</li><li><span>2024</span>ArcGIS Online Competition, Top 4 in South Carolina</li></ul>
+          </div>
+          <div class="pf-course">
+            <a class="kb-card pf-course__item" href="csce242/">
+              <strong>CSCE 242 · Web Development <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg></strong>
+              <span>Assignments, exercises and the K-AI semester project, from wireframes to build.</span>
+            </a>
+            <a class="kb-card pf-course__item" href="csce190/">
+              <strong>CSCE 190 · User-centered design <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg></strong>
+              <span>Problem statement, affinity diagram and app concept sketches.</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pf-contact" id="contact" aria-labelledby="contact-title">
+      <div class="kb-container">
+        <h2 id="contact-title">Hiring for an internship?</h2>
+        <p>I am looking for roles in AI strategy, technology consulting, data analytics and software engineering. The fastest way to reach me is LinkedIn.</p>
+        <div class="pf-hero__actions">
+          <a class="kb-btn kb-btn--primary" href="https://www.linkedin.com/in/kevinbeni" rel="noopener noreferrer">Message me on LinkedIn <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2Zm6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1Z"/></svg></a>
+          <a class="kb-btn kb-btn--secondary" href="https://github.com/kevinbenii" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>See the code</a>
+        </div>
       </div>
     </section>
   </main>
@@ -171,8 +365,9 @@
       <div>
         <span>© 2026 Kevin Beni</span>
         <nav aria-label="Footer">
+          <a href="#work">Projects</a>
+          <a href="https://www.linkedin.com/in/kevinbeni" rel="noopener noreferrer">LinkedIn</a>
           <a href="https://github.com/kevinbenii" rel="noopener noreferrer">GitHub</a>
-          <a href="#projects">Projects</a>
           <a href="https://github.com/kevinbenii/kevinbenii.github.io/blob/main/LEGAL.md" rel="noopener noreferrer">Licenses</a>
         </nav>
       </div>
