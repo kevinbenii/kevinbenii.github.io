@@ -271,6 +271,6 @@
 /* Project colour dots as classes (for pages whose CSP forbids inline styles) */
 .kb-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .kb-dot--stormready { background: #0369a1; } .kb-dot--pitchperfect { background: #6d28d9; } .kb-dot--shoplens { background: #047857; }
-.kb-dot--carematch { background: #be123c; } .kb-dot--twibridge { background: #b45309; } .kb-dot--kai { background: #4338ca; } .kb-dot--chores { background: #0f766e; }
+.kb-dot--carematch { background: #be123c; } .kb-dot--twibridge { background: #b45309; } .kb-dot--kai { background: #4338ca; } .kb-dot--chores { background: #0f766e; } .kb-dot--feeline { background: #a21caf; }
 .kb-footer .kb-dot { filter: saturate(1.2) brightness(1.35); }
 .kb-header--static { position: relative; }

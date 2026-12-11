@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kevinbenii.github.io/">
   <meta property="og:title" content="Kevin Beni · AI, data and software portfolio">
-  <meta property="og:description" content="8 projects in machine learning, data analytics, optimization and voice AI, with live demos and measured results.">
+  <meta property="og:description" content="9 projects in machine learning, data analytics, optimization and voice AI, with live demos and measured results.">
   <meta property="og:image" content="https://kevinbenii.github.io/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -63,8 +63,8 @@
             </div>
           </div>
           <dl class="pf-facts">
-            <div><dt>Projects</dt><dd>8</dd></div>
-            <div><dt>Live demos</dt><dd>7</dd></div>
+            <div><dt>Projects</dt><dd>9</dd></div>
+            <div><dt>Live demos</dt><dd>8</dd></div>
             <div><dt>GPA</dt><dd>3.5</dd></div>
             <div><dt>Graduating</dt><dd>May 2029</dd></div>
           </dl>
@@ -96,12 +96,12 @@
           <li class="pf-role" data-role="ai">
             <h3>AI &amp; machine learning</h3>
             <p>Trained and evaluated models with honest validation, plus LLM and speech products with guardrails.</p>
-            <p class="pf-role__projects"><a href="#stormready">StormReady SC</a><a href="#pitchperfect">PitchPerfect</a><a href="#kai">K-AI</a><a href="#shoplens">ShopLens</a><a href="#twibridge">Twi Bridge</a></p>
+            <p class="pf-role__projects"><a href="#stormready">StormReady SC</a><a href="#pitchperfect">PitchPerfect</a><a href="#kai">K-AI</a><a href="#shoplens">ShopLens</a><a href="#twibridge">Twi Bridge</a><a href="#feeline">FeeLine</a></p>
           </li>
           <li class="pf-role" data-role="data">
             <h3>Data &amp; analytics</h3>
             <p>Pipelines, dbt models, forecasts and dashboards that turn raw data into decisions.</p>
-            <p class="pf-role__projects"><a href="#stormready">StormReady SC</a><a href="#shoplens">ShopLens</a><a href="#carematch">CareMatch</a><a href="#twibridge">Twi Bridge</a></p>
+            <p class="pf-role__projects"><a href="#stormready">StormReady SC</a><a href="#shoplens">ShopLens</a><a href="#carematch">CareMatch</a><a href="#twibridge">Twi Bridge</a><a href="#feeline">FeeLine</a></p>
           </li>
           <li class="pf-role" data-role="swe">
             <h3>Software engineering</h3>
@@ -111,7 +111,7 @@
           <li class="pf-role" data-role="biz">
             <h3>Strategy &amp; consulting</h3>
             <p>Problems picked from real operations: sales coaching, small shops, home care and storm planning.</p>
-            <p class="pf-role__projects"><a href="#pitchperfect">PitchPerfect</a><a href="#relief">Hurricane Relief</a><a href="#shoplens">ShopLens</a><a href="#carematch">CareMatch</a></p>
+            <p class="pf-role__projects"><a href="#pitchperfect">PitchPerfect</a><a href="#relief">Hurricane Relief</a><a href="#shoplens">ShopLens</a><a href="#carematch">CareMatch</a><a href="#feeline">FeeLine</a></p>
           </li>
       </ul>
     </section>
@@ -129,15 +129,15 @@
           <fieldset class="pf-filter">
             <legend class="pf-visually-hidden">Filter projects by focus</legend>
           <input type="radio" name="pf-filter" id="f-all" value="all" checked>
-          <label for="f-all">All projects<span class="pf-count">8</span></label>
+          <label for="f-all">All projects<span class="pf-count">9</span></label>
           <input type="radio" name="pf-filter" id="f-ai" value="ai">
-          <label for="f-ai">AI &amp; ML<span class="pf-count">5</span></label>
+          <label for="f-ai">AI &amp; ML<span class="pf-count">6</span></label>
           <input type="radio" name="pf-filter" id="f-data" value="data">
-          <label for="f-data">Data &amp; analytics<span class="pf-count">4</span></label>
+          <label for="f-data">Data &amp; analytics<span class="pf-count">5</span></label>
           <input type="radio" name="pf-filter" id="f-swe" value="swe">
           <label for="f-swe">Software<span class="pf-count">6</span></label>
           <input type="radio" name="pf-filter" id="f-biz" value="biz">
-          <label for="f-biz">Strategy &amp; consulting<span class="pf-count">4</span></label>
+          <label for="f-biz">Strategy &amp; consulting<span class="pf-count">5</span></label>
           </fieldset>
           <div class="pf-grid">
           <article class="pf-card pf-card--featured" id="stormready" data-kb-project="stormready" data-roles="ai data swe">
@@ -282,6 +282,23 @@
               </div>
             </div>
           </article>
+          <article class="pf-card" id="feeline" data-kb-project="feeline" data-roles="data ai biz">
+            <div class="pf-card__media">
+              <img src="assets/projects/feeline.webp" width="800" height="500" loading="lazy" decoding="async" alt="Screenshot of the FeeLine app">
+              <span class="kb-pill kb-pill--good pf-card__status">Live demo</span>
+            </div>
+            <div class="pf-card__body">
+              <span class="pf-card__kind">Sports analytics · Valuation model</span>
+              <h3 class="pf-card__title">FeeLine</h3>
+              <p class="pf-card__text">Tracks football’s 50 most expensive transfers, 130 years of world-record fees and the women’s market, with a model that flags over- and under-priced deals. Openly licensed data only.</p>
+              <p class="pf-metric"><strong>20.5%</strong> <span>lower error than a median baseline, nested leave-one-out</span></p>
+              <ul class="pf-stack" aria-label="Built with"><li>Python</li><li>NumPy</li><li>Ridge regression</li><li>SVG</li></ul>
+              <p class="pf-card__roles"><span class="pf-visually-hidden">Fits: </span><span>Data &amp; analytics</span><span>AI &amp; ML</span><span>Strategy &amp; consulting</span></p>
+              <div class="pf-card__actions">
+                <a class="kb-btn kb-btn--primary kb-btn--sm" href="https://kevinbenii.github.io/feeline/">Open demo <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg></a>
+              </div>
+            </div>
+          </article>
           </div>
         </div>
       </div>
@@ -419,7 +436,7 @@
       <div class="pf-footer__cols">
         <nav aria-label="Projects">
           <h2>Projects</h2>
-          <ul class="kb-footer__projects"><li><i class="kb-dot kb-dot--stormready" aria-hidden="true"></i><a href="#stormready">StormReady SC</a></li><li><i class="kb-dot kb-dot--pitchperfect" aria-hidden="true"></i><a href="#pitchperfect">PitchPerfect</a></li><li><i class="kb-dot kb-dot--kai" aria-hidden="true"></i><a href="#kai">K-AI</a></li><li><i class="kb-dot kb-dot--chores" aria-hidden="true"></i><a href="#chores">Chore Planner</a></li><li><i class="kb-dot kb-dot--relief" aria-hidden="true"></i><a href="#relief">Hurricane Relief</a></li><li><i class="kb-dot kb-dot--shoplens" aria-hidden="true"></i><a href="#shoplens">ShopLens</a></li><li><i class="kb-dot kb-dot--carematch" aria-hidden="true"></i><a href="#carematch">CareMatch</a></li><li><i class="kb-dot kb-dot--twibridge" aria-hidden="true"></i><a href="#twibridge">Twi Bridge</a></li></ul>
+          <ul class="kb-footer__projects"><li><i class="kb-dot kb-dot--stormready" aria-hidden="true"></i><a href="#stormready">StormReady SC</a></li><li><i class="kb-dot kb-dot--pitchperfect" aria-hidden="true"></i><a href="#pitchperfect">PitchPerfect</a></li><li><i class="kb-dot kb-dot--kai" aria-hidden="true"></i><a href="#kai">K-AI</a></li><li><i class="kb-dot kb-dot--chores" aria-hidden="true"></i><a href="#chores">Chore Planner</a></li><li><i class="kb-dot kb-dot--relief" aria-hidden="true"></i><a href="#relief">Hurricane Relief</a></li><li><i class="kb-dot kb-dot--shoplens" aria-hidden="true"></i><a href="#shoplens">ShopLens</a></li><li><i class="kb-dot kb-dot--carematch" aria-hidden="true"></i><a href="#carematch">CareMatch</a></li><li><i class="kb-dot kb-dot--twibridge" aria-hidden="true"></i><a href="#twibridge">Twi Bridge</a></li><li><i class="kb-dot kb-dot--feeline" aria-hidden="true"></i><a href="#feeline">FeeLine</a></li></ul>
         </nav>
         <nav aria-label="Contact">
           <h2>Contact</h2>
