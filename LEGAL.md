@@ -15,6 +15,7 @@ GitHub Pages and Vercel, which host it, may keep their own server logs.
 | Asset | Used for | License |
 |---|---|---|
 | Inter font (self-hosted in `kb/fonts`) | typography | SIL Open Font License 1.1 (`kb/fonts/OFL-Inter.txt`) |
+| Space Grotesk and JetBrains Mono fonts (self-hosted in `assets/fonts`) | home page headings and labels | SIL Open Font License 1.1 (`assets/fonts/OFL-SpaceGrotesk.txt`, `assets/fonts/OFL-JetBrainsMono.txt`) |
 | GitHub mark and UI icons (Octicons, GitHub Inc.) | GitHub, arrow and external-link icons | MIT |
 | Project screenshots (`assets/projects/`, `assets/og.png`) | project cards, link preview | © Kevin Beni, taken from his own project demos |
 | Headshot (`assets/kevin-beni.webp`) | profile photo | © Kevin Beni, used with his permission; not for reuse |

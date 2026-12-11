@@ -157,7 +157,7 @@ const html = `<!doctype html>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0b1220">
+  <meta name="theme-color" content="#050506">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="kb/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="kb/kb.css">
