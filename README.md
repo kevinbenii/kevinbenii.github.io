@@ -2,7 +2,7 @@
 
 **Live site: [kevinbenii.github.io](https://kevinbenii.github.io/)**
 
-Personal portfolio of Kevin Beni, Computer Information Systems student (minor in Business Information Management) at the University of South Carolina. It brings together seven projects in machine learning, data analytics, optimization, voice AI and full-stack web, plus experience, skills, education and coursework.
+Personal portfolio of Kevin Beni, Computer Information Systems student (minor in Business Information Management) at the University of South Carolina. It brings together eight projects, including a team project, in machine learning, data analytics, optimization, voice AI and full-stack web, plus experience, skills, education and coursework.
 
 ![Portfolio home page](docs/landing.png)
 
@@ -12,7 +12,7 @@ Personal portfolio of Kevin Beni, Computer Information Systems student (minor in
 |---|---|
 | Hero | Who I am, what I'm looking for, quick facts |
 | What I bring | Four role tracks (AI & ML, data & analytics, software engineering, strategy & consulting), each linked to the projects that show it |
-| Projects | Seven project cards with screenshots, one measured result each, stack, live demo and code links. A filter (pure CSS, no JavaScript) narrows them by role |
+| Projects | Eight project cards with screenshots, one measured result each, stack, live demo and code links. A filter (pure CSS, no JavaScript) narrows them by role |
 | Experience | Internship, business, team project and AI club work, plus leadership |
 | Skills | Languages, data & ML, AI, web and practices |
 | Education | Degree, coursework, honors, and links to CSCE 242 and CSCE 190 class work |

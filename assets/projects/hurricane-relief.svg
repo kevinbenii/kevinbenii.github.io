@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="t">
+  <title id="t">Architecture of the Hurricane Relief Management System</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f6fd"/><stop offset="1" stop-color="#e8eefc"/></linearGradient>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#64748b"/></marker>
+    <style>
+      text { font-family: Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .lbl { font-size: 11px; font-weight: 700; letter-spacing: .08em; fill: #1e40af; }
+      .h { font-size: 15px; font-weight: 700; }
+      .s { font-size: 12px; fill: #475569; }
+      .box { fill: #fff; stroke: #c7d2fe; stroke-width: 1.5; }
+      .key { fill: #1e40af; }
+      .keyt { fill: #fff; font-size: 15px; font-weight: 700; }
+      .keys { fill: #dbe4ff; font-size: 12px; }
+      .ln { stroke: #64748b; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+      .ext { fill: #fff7ed; stroke: #fdba74; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="800" height="500" fill="#eef2fd"/>
+
+  <text x="40" y="44" class="lbl">USERS</text>
+  <rect class="box" x="40" y="56" width="225" height="58" rx="10"/><text x="58" y="81" class="h">Families in need</text><text x="58" y="100" class="s">request shelter and supplies</text>
+  <rect class="box" x="288" y="56" width="225" height="58" rx="10"/><text x="306" y="81" class="h">Volunteers</text><text x="306" y="100" class="s">pick up tasks, get directions</text>
+  <rect class="box" x="536" y="56" width="225" height="58" rx="10"/><text x="554" y="81" class="h">Shelter staff</text><text x="554" y="100" class="s">check families in, track space</text>
+
+  <path class="ln" d="M400 116 V140"/>
+  <text x="40" y="158" class="lbl">JAVAFX INTERFACE</text>
+  <rect class="box" x="40" y="168" width="721" height="54" rx="10"/>
+  <text x="58" y="200" class="h">20 screens · 21 controllers</text>
+  <text x="290" y="200" class="s">login · storm cards · shelter finder · live map · requests · messages</text>
+
+  <path class="ln" d="M400 224 V248"/>
+  <rect class="key" x="250" y="250" width="300" height="58" rx="10"/>
+  <text x="400" y="276" text-anchor="middle" class="keyt">Server (facade)</text>
+  <text x="400" y="295" text-anchor="middle" class="keys">one entry point for every use case</text>
+
+  <path class="ln" d="M330 310 L130 340"/><path class="ln" d="M370 310 L310 340"/><path class="ln" d="M430 310 L490 340"/><path class="ln" d="M470 310 L670 340"/>
+  <text x="40" y="336" class="lbl">DOMAIN</text>
+  <rect class="box" x="40" y="344" width="170" height="56" rx="10"/><text x="56" y="368" class="h">HurricaneTracker</text><text x="56" y="387" class="s">radius filtering</text>
+  <rect class="box" x="224" y="344" width="170" height="56" rx="10"/><text x="240" y="368" class="h">ShelterManager</text><text x="240" y="387" class="s">capacity, check-in</text>
+  <rect class="box" x="408" y="344" width="170" height="56" rx="10"/><text x="424" y="368" class="h">RequestManager</text><text x="424" y="387" class="s">relief requests</text>
+  <rect class="box" x="592" y="344" width="169" height="56" rx="10"/><text x="608" y="368" class="h">UserManager</text><text x="608" y="387" class="s">accounts, password rules</text>
+
+  <path class="ln" d="M220 402 L220 428"/><path class="ln" d="M580 402 L580 428"/>
+  <rect class="box" x="40" y="430" width="350" height="50" rx="10"/><text x="58" y="452" class="h">JSON storage</text><text x="58" y="470" class="s">DataLoader / DataWriter, saved across restarts</text>
+  <rect class="ext" x="410" y="430" width="351" height="50" rx="10"/><text x="428" y="452" class="h">OpenRouteService API</text><text x="428" y="470" class="s">geocoding and driving directions (MapTools)</text>
+</svg>
