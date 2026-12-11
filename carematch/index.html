@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-kb-project="carematch">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>CareMatch: caregiver scheduling optimizer</title>
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="CareMatch: caregiver shift matching for homecare agencies with OR-Tools CP-SAT, compared against a greedy dispatcher. Synthetic data.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="kb/kb.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="kb">
+<a class="kb-skip" href="#main">Skip to content</a>
+  <header class="kb-header kb-header--static">
+    <div class="kb-header__inner">
+      <a class="kb-brand" href="https://kevinbenii.github.io/" aria-label="Kevin Beni, portfolio home"><span class="kb-mark" aria-hidden="true">KB</span><span class="kb-brand__name">Kevin Beni</span></a>
+      <span class="kb-crumb" aria-hidden="true">/</span>
+      <span class="kb-project-name">CareMatch</span>
+      <nav class="kb-nav" aria-label="Portfolio">
+        <a href="https://kevinbenii.github.io/#projects"><span>Projects</span></a>
+        <a class="kb-nav__cta" href="https://kevinbenii.github.io/#contact"><span>Contact</span></a>
+      </nav>
+    </div>
+  </header>
+
+<section class="cm-hero">
+  <div class="kb-container">
+    <span class="kb-eyebrow">Constraint optimization · Homecare operations</span>
+    <h1 class="kb-title">Match every home visit to the right caregiver</h1>
+    <p class="kb-lede">CareMatch plans a week of homecare visits with OR-Tools CP-SAT and re-plans in about a second when someone calls out sick, compared side by side with a greedy dispatcher. <span class="kb-pill">All people and places are synthetic</span></p>
+  </div>
+</section>
+
+<main id="main" class="kb-container">
+  <section id="kpis" class="kpis" aria-label="Weekly results" aria-live="polite">
+    <div class="kpi" aria-hidden="true"><div class="kb-skeleton sk-l"></div><div class="kb-skeleton sk-v"></div></div>
+    <div class="kpi" aria-hidden="true"><div class="kb-skeleton sk-l"></div><div class="kb-skeleton sk-v"></div></div>
+    <div class="kpi" aria-hidden="true"><div class="kb-skeleton sk-l"></div><div class="kb-skeleton sk-v"></div></div>
+    <div class="kpi" aria-hidden="true"><div class="kb-skeleton sk-l"></div><div class="kb-skeleton sk-v"></div></div>
+    <div class="kpi" aria-hidden="true"><div class="kb-skeleton sk-l"></div><div class="kb-skeleton sk-v"></div></div>
+  </section>
+
+  <section class="controls" aria-label="View controls">
+    <div class="seg" id="method" role="group" aria-label="Plan">
+      <button data-m="cpsat" class="on">CP-SAT plan</button>
+      <button data-m="greedy">Greedy plan</button>
+    </div>
+    <div class="seg" id="days" role="group" aria-label="Day"></div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Routes <span class="muted" id="route-note"></span></h2>
+      <svg id="map" viewBox="0 0 520 420" role="img" aria-label="Map of the day's caregiver routes"></svg>
+      <p class="muted small">Dots are synthetic client homes in a box around Columbia, SC. Squares are caregiver homes. Each color is one caregiver's route.</p>
+    </div>
+    <div class="card">
+      <h2>Callout drill</h2>
+      <p class="small">Pick a caregiver who is working today and call them out sick. Both methods re-plan the day; every other day stays locked.</p>
+      <div class="row">
+        <label for="callout-k">Caregiver</label>
+        <select id="callout-k" class="kb-select"></select>
+        <button id="callout-go" class="kb-btn kb-btn--primary">Call out sick</button>
+        <button id="callout-reset" class="kb-btn kb-btn--secondary">Reset</button>
+      </div>
+      <div id="callout-result"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Day timeline <span class="muted" id="tl-note"></span></h2>
+    <div id="timeline" class="timeline"></div>
+    <p class="legend small"><span class="sw moved"></span> moved by the re-plan <span class="sw unfilled"></span> unfilled <span class="sw orphan"></span> lost to the callout</p>
+  </section>
+
+  <section class="card">
+    <h2>Benchmark across synthetic agencies</h2>
+    <div id="bench"></div>
+  </section>
+</main>
+  <footer class="kb-footer">
+    <div class="kb-footer__inner">
+      <div>
+        <h2>CareMatch</h2>
+        <p>Caregiver scheduling with OR-Tools CP-SAT versus a greedy dispatcher. Synthetic data only: no real client or caregiver information is used.</p>
+        <p>Built by <a href="https://kevinbenii.github.io/">Kevin Beni</a>, Computer Information Systems, University of South Carolina.</p>
+      </div>
+      <div>
+        <h2>More projects</h2>
+        <ul class="kb-footer__projects">
+            <li><span class="kb-dot kb-dot--stormready" aria-hidden="true"></span><a href="https://kevinbenii.github.io/stormready-sc/">StormReady SC</a></li>
+            <li><span class="kb-dot kb-dot--pitchperfect" aria-hidden="true"></span><a href="https://kevinbenii.github.io/pitchperfect/">PitchPerfect</a></li>
+            <li><span class="kb-dot kb-dot--shoplens" aria-hidden="true"></span><a href="https://kevinbenii.github.io/shoplens/">ShopLens</a></li>
+            <li class="is-current"><span class="kb-dot kb-dot--carematch" aria-hidden="true"></span><a href="https://kevinbenii.github.io/carematch/" aria-current="page">CareMatch</a></li>
+            <li><span class="kb-dot kb-dot--twibridge" aria-hidden="true"></span><a href="https://kevinbenii.github.io/twi-bridge/">Twi Bridge</a></li>
+            <li><span class="kb-dot kb-dot--kai" aria-hidden="true"></span><a href="https://kevinbenii.github.io/k-ai/">K-AI</a></li>
+            <li><span class="kb-dot kb-dot--chores" aria-hidden="true"></span><a href="https://kevinbenii.github.io/Chore-Chart/">Chore Planner</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="kb-footer__bar">
+      <div>
+        <span>© 2026 Kevin Beni.</span>
+        <nav aria-label="Footer">
+          <a href="https://github.com/kevinbenii" rel="noopener noreferrer">GitHub</a>
+          <a href="legal.html" rel="noopener noreferrer">Terms &amp; licenses</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+<script src="app.js"></script>
+</body>
+</html>

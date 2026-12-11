@@ -30,8 +30,21 @@ Personal portfolio of Kevin Beni, Computer Information Systems student (minor in
 |---|---|
 | `index.html`, `site.css`, `kb/`, `assets/` | Portfolio home page, design system, images |
 | `scripts/` | Page generator |
+| `shoplens/`, `carematch/`, `twi-bridge/` | Static live demos for three projects (precomputed results, no backend). Each folder is self-contained, with its own `legal.html` |
 | `csce242/` | Web Development: assignments, exercises and the K-AI semester project |
 | `csce190/` | User-centered design: problem statement, affinity diagram, app concept sketches |
+
+## Live demos hosted here
+
+ShopLens, CareMatch and Twi Bridge run as static pages from this repository until each gets its own repository:
+
+| Demo | What it shows |
+|---|---|
+| [ShopLens](https://kevinbenii.github.io/shoplens/) | Store analytics, demand forecast, customer segments, SEO audit and product copy, precomputed from the UCI Online Retail dataset (CC BY 4.0) |
+| [CareMatch](https://kevinbenii.github.io/carematch/) | A week of caregiver schedules from OR-Tools CP-SAT vs a greedy dispatcher, plus a callout re-planning drill. All data is synthetic |
+| [Twi Bridge](https://kevinbenii.github.io/twi-bridge/) | English and Twi translation benchmark with 95% confidence intervals, and an in-browser Twi spelling helper |
+
+When a project gets its own repository with GitHub Pages, it is served at the same address, so links keep working; the folder here can then be deleted.
 
 ## Legal
 

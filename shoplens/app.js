@@ -1,0 +1,265 @@
+// ShopLens dashboard. Static: reads data/shoplens.json produced by `python -m shoplens.pipeline`.
+// All text goes into the page through textContent only, so data cannot inject markup.
+"use strict";
+
+const $ = (id) => document.getElementById(id);
+const gbp = (v, d = 0) => "£" + Number(v).toLocaleString("en-GB", { maximumFractionDigits: d, minimumFractionDigits: d });
+const num = (v, d = 0) => Number(v).toLocaleString("en-GB", { maximumFractionDigits: d, minimumFractionDigits: d });
+const pct = (v, d = 0) => (100 * v).toFixed(d) + "%";
+const BLUE = "#059669", GREY = "#a3adbd", GREEN = "#047857", ORANGE = "#d97706";
+
+// Shared portfolio chart style (kb design system): Inter, quiet grid, rounded bars
+if (window.Chart) {
+  Chart.defaults.font.family = "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
+  Chart.defaults.font.size = 12;
+  Chart.defaults.color = "#556070";
+  Chart.defaults.borderColor = "#e9edf3";
+  Chart.defaults.elements.bar.borderRadius = 4;
+  Chart.defaults.elements.line.tension = 0.3;
+  Chart.defaults.elements.point.radius = 2;
+  Chart.defaults.plugins.legend.labels.usePointStyle = true;
+  Chart.defaults.plugins.legend.labels.boxWidth = 8;
+  Chart.defaults.plugins.tooltip.backgroundColor = "#0b1220";
+  Chart.defaults.plugins.tooltip.padding = 10;
+  Chart.defaults.plugins.tooltip.cornerRadius = 8;
+}
+
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text !== undefined && text !== null) e.textContent = String(text);
+  if (cls) e.className = cls;
+  return e;
+}
+
+function table(id, cols, rows, rowClass) {
+  const t = $(id);
+  t.replaceChildren();
+  const tr = el("tr");
+  cols.forEach((c) => tr.appendChild(el("th", c.label, c.num ? "n" : "")));
+  t.appendChild(tr);
+  rows.forEach((r) => {
+    const row = el("tr", null, rowClass ? rowClass(r) : "");
+    cols.forEach((c) => row.appendChild(el("td", c.fmt ? c.fmt(r[c.key], r) : r[c.key], c.num ? "n" : "")));
+    t.appendChild(row);
+  });
+}
+
+function kpis(id, items) {
+  const box = $(id);
+  box.replaceChildren();
+  items.forEach(([v, l]) => {
+    const k = el("div", null, "kpi");
+    k.appendChild(el("div", v, "v"));
+    k.appendChild(el("div", l, "l"));
+    box.appendChild(k);
+  });
+}
+
+const charts = {};
+function chart(id, cfg) {
+  if (charts[id]) charts[id].destroy();
+  cfg.options = Object.assign({ responsive: true, animation: false, plugins: { legend: { position: "bottom" } } }, cfg.options || {});
+  charts[id] = new Chart($(id), cfg);
+}
+
+const MODEL_LABEL = { seasonal_naive: "Seasonal naive (same weekday last week)", seasonal_mean4: "Mean of last 4 same weekdays", lightgbm: "LightGBM global model" };
+
+function render(D) {
+  const A = D.analytics, K = A.kpis, F = D.forecast, S = D.seo;
+
+  // Overview
+  kpis("kpis", [
+    [gbp(K.revenue), "Net merchandise revenue"], [num(K.orders), "Orders"], [gbp(K.aov, 2), "Average order value"],
+    [num(K.customers), "Identified customers"], [pct(K.repeat_customer_rate), "Customers who ordered again"],
+    [pct(K.return_rate_units, 1), "Units returned"],
+  ]);
+  const months = A.monthly.map((m) => m.month.slice(0, 7));
+  chart("ch-monthly", {
+    data: { labels: months, datasets: [
+      { type: "bar", label: "Revenue (£)", data: A.monthly.map((m) => m.revenue), backgroundColor: BLUE, yAxisID: "y" },
+      { type: "line", label: "Orders", data: A.monthly.map((m) => m.orders), borderColor: ORANGE, backgroundColor: ORANGE, yAxisID: "y1" },
+    ] },
+    options: { scales: { y: { position: "left" }, y1: { position: "right", grid: { drawOnChartArea: false } } } },
+  });
+  const lgb = F.summary.find((s) => s.model === "lightgbm"), sn = F.summary.find((s) => s.model === "seasonal_naive");
+  const ins = $("insights");
+  ins.replaceChildren();
+  [
+    `${pct(K.champions_customer_share)} of customers (the "Champions" RFM segment) bring in ${pct(K.champions_revenue_share)} of revenue.`,
+    `${pct(K.a_class_sku_share)} of products make 80% of revenue (A class). Those are the SKUs to never run out of.`,
+    (() => {
+      const full = A.monthly.slice(0, -1); // the last month is partial (data ends on the 9th)
+      const hi = full.reduce((a, b) => (a.revenue > b.revenue ? a : b)), lo = full.reduce((a, b) => (a.revenue < b.revenue ? a : b));
+      const name = (m) => new Date(m.month + "T00:00:00").toLocaleString("en-GB", { month: "long", year: "numeric" });
+      return `Revenue peaks in ${name(hi)} at ${gbp(hi.revenue)}, ${num(hi.revenue / lo.revenue, 1)}x the quietest month (${name(lo)}). Build stock from September.`;
+    })(),
+    `The next-week SKU forecast cuts error from ${pct(sn.sku_week_wape)} to ${pct(lgb.sku_week_wape)} WAPE vs the seasonal-naive baseline (${F.folds} weekly backtests).`,
+    `Product pages scored ${S.store.before.avg_score}/100 on the SEO audit before the copy assistant and ${S.store.after.avg_score}/100 after.`,
+  ].forEach((t) => ins.appendChild(el("li", t)));
+  chart("ch-cats", {
+    type: "bar",
+    data: { labels: A.categories.map((c) => c.category), datasets: [{ label: "Revenue (£)", data: A.categories.map((c) => c.revenue), backgroundColor: BLUE }] },
+    options: { indexAxis: "y", plugins: { legend: { display: false } } },
+  });
+
+  // Forecast
+  $("fc-note").textContent = `Top ${F.skus} SKUs by revenue, daily units, forecast 7 days ahead from each Monday. ` +
+    `${F.folds} rolling weekly origins; every model only sees data before the origin. WAPE = total absolute error ÷ total units.`;
+  const best = F.summary.reduce((a, b) => (a.sku_week_wape < b.sku_week_wape ? a : b)).model;
+  table("fc-summary", [
+    { label: "Model", key: "model", fmt: (v) => MODEL_LABEL[v] || v },
+    { label: "SKU-week WAPE", key: "sku_week_wape", num: 1, fmt: (v) => pct(v, 1) },
+    { label: "SKU-day WAPE", key: "wape", num: 1, fmt: (v) => pct(v, 1) },
+    { label: "Store-week WAPE", key: "weekly_total_wape", num: 1, fmt: (v) => pct(v, 1) },
+    { label: "Bias", key: "bias", num: 1, fmt: (v) => (v > 0 ? "+" : "") + pct(v, 1) },
+    { label: "Weeks won", key: "folds_won", num: 1 },
+  ], F.summary, (r) => (r.model === best ? "best" : ""));
+  const wk = F.weekly_totals.map((w) => "w/c " + w.origin);
+  chart("ch-fc", {
+    type: "line",
+    data: { labels: wk, datasets: [
+      { label: "Actual", data: F.weekly_totals.map((w) => w.actual), borderColor: "#0f172a", backgroundColor: "#0f172a", borderWidth: 3 },
+      { label: "LightGBM", data: F.weekly_totals.map((w) => w.lightgbm), borderColor: GREEN, backgroundColor: GREEN },
+      { label: "Seasonal naive", data: F.weekly_totals.map((w) => w.seasonal_naive), borderColor: GREY, backgroundColor: GREY, borderDash: [5, 4] },
+    ] },
+  });
+  chart("ch-folds", {
+    type: "bar",
+    data: { labels: F.per_fold.map((f) => f.origin), datasets: [
+      { label: "Seasonal naive", data: F.per_fold.map((f) => f.seasonal_naive), backgroundColor: GREY },
+      { label: "Mean of 4 weeks", data: F.per_fold.map((f) => f.seasonal_mean4), backgroundColor: ORANGE },
+      { label: "LightGBM", data: F.per_fold.map((f) => f.lightgbm), backgroundColor: GREEN },
+    ] },
+  });
+  table("fc-next", [
+    { label: "SKU", key: "stock_code" }, { label: "Product", key: "description" },
+    { label: "Forecast units, w/c " + (F.next_week[0] || {}).week_start, key: "forecast_units", num: 1, fmt: (v) => num(v) },
+    { label: "Last week (actual)", key: "last_week_units", num: 1, fmt: (v) => num(v) },
+  ], F.next_week.slice(0, 12));
+
+  // Customers
+  chart("ch-seg", {
+    type: "bar",
+    data: { labels: A.segments.map((s) => s.rfm_segment), datasets: [
+      { label: "Customers", data: A.segments.map((s) => s.customers), backgroundColor: GREY, yAxisID: "y" },
+      { label: "Revenue (£)", data: A.segments.map((s) => s.revenue), backgroundColor: BLUE, yAxisID: "y1" },
+    ] },
+    options: { scales: { y: { position: "left" }, y1: { position: "right", grid: { drawOnChartArea: false } } } },
+  });
+  table("seg-table", [
+    { label: "Segment", key: "rfm_segment" }, { label: "Customers", key: "customers", num: 1, fmt: (v) => num(v) },
+    { label: "Revenue share", key: "revenue_share", num: 1, fmt: (v) => pct(v, 1) },
+    { label: "Avg orders", key: "avg_orders", num: 1 }, { label: "Days since last order", key: "avg_recency_days", num: 1 },
+  ], A.segments);
+  const cohorts = [...new Set(A.cohorts.map((c) => c.cohort_month))];
+  const maxM = Math.max(...A.cohorts.map((c) => c.months_since));
+  const ct = $("cohort");
+  ct.replaceChildren();
+  const head = el("tr");
+  ["Cohort", "Size", ...Array.from({ length: maxM }, (_, i) => "+" + (i + 1))].forEach((h) => head.appendChild(el("th", h)));
+  ct.appendChild(head);
+  cohorts.forEach((cm) => {
+    const r = el("tr");
+    const cells = A.cohorts.filter((c) => c.cohort_month === cm);
+    r.appendChild(el("td", cm.slice(0, 7)));
+    r.appendChild(el("td", cells[0].cohort_size));
+    for (let m = 1; m <= maxM; m++) {
+      const c = cells.find((x) => x.months_since === m);
+      const td = el("td", c ? pct(c.retention) : "");
+      if (c) td.style.background = `rgba(5,150,105,${Math.min(1, c.retention * 1.6).toFixed(2)})`;
+      if (c && c.retention > 0.35) td.style.color = "#fff";
+      r.appendChild(td);
+    }
+    ct.appendChild(r);
+  });
+
+  // Products
+  table("top-products", [
+    { label: "#", key: "_i" }, { label: "Product", key: "description" }, { label: "Category", key: "category" },
+    { label: "Revenue", key: "revenue", num: 1, fmt: (v) => gbp(v) }, { label: "Units", key: "units", num: 1, fmt: (v) => num(v) },
+  ], A.top_products.map((p, i) => Object.assign({ _i: i + 1 }, p)));
+  table("pairs", [
+    { label: "If they buy", key: "description_a" }, { label: "they also buy", key: "description_b" },
+    { label: "Orders", key: "orders_together", num: 1, fmt: (v) => num(v) }, { label: "Lift", key: "lift", num: 1, fmt: (v) => num(v, 1) + "x" },
+  ], A.basket_pairs);
+  const totRev = A.abc.reduce((s, r) => s + r.revenue, 0), totSku = A.abc.reduce((s, r) => s + r.skus, 0);
+  table("abc", [
+    { label: "Class", key: "abc_class" }, { label: "SKUs", key: "skus", num: 1, fmt: (v) => `${num(v)} (${pct(v / totSku)})` },
+    { label: "Revenue", key: "revenue", num: 1, fmt: (v) => `${gbp(v)} (${pct(v / totRev)})` },
+  ], A.abc);
+  table("returns", [
+    { label: "Product", key: "description" }, { label: "Sold", key: "units", num: 1, fmt: (v) => num(v) },
+    { label: "Returned", key: "units_returned", num: 1, fmt: (v) => num(v) }, { label: "Rate", key: "return_rate", num: 1, fmt: (v) => pct(v, 1) },
+  ], A.returns);
+
+  // SEO & copy
+  const ev = S.store.evals.pass_rates;
+  kpis("seo-kpis", [
+    [S.store.before.avg_score + " → " + S.store.after.avg_score, "Avg SEO score, before → after"],
+    [S.store.before.products, "Product pages audited"],
+    [pct(ev.all_pass), "Generated copy passing every check"],
+    [pct(Math.min(ev.faithful_colors, ev.faithful_materials, ev.faithful_numbers)), "Faithfulness (no invented facts)"],
+  ]);
+  const ic = S.store.before.issue_counts, ia = S.store.after.issue_counts;
+  const keys = Object.keys(ic);
+  chart("ch-issues", {
+    type: "bar",
+    data: { labels: keys, datasets: [
+      { label: "Before", data: keys.map((k) => ic[k]), backgroundColor: "#b42318" },
+      { label: "After", data: keys.map((k) => ia[k] || 0), backgroundColor: GREEN },
+    ] },
+    options: { indexAxis: "y" },
+  });
+  table("evals", [{ label: "Check", key: "k" }, { label: "Pass rate", key: "v", num: 1, fmt: (v) => pct(v) }],
+    Object.entries(ev).map(([k, v]) => ({ k: k.replaceAll("_", " "), v })));
+  const pick = $("product-pick");
+  pick.replaceChildren();
+  S.store.copies.forEach((c, i) => { const o = el("option", c.raw_title); o.value = String(i); pick.appendChild(o); });
+  const audits = Object.fromEntries(S.store.before.audits.map((a) => [a.handle, a]));
+  const showProduct = () => {
+    const c = S.store.copies[Number(pick.value)];
+    const b = audits[c.handle];
+    $("b-score").textContent = b.score + "/100";
+    $("a-score").textContent = S.store.after_scores[c.handle] + "/100";
+    $("provider").textContent = "written by: " + c.provider;
+    const field = (box, label, value) => {
+      const f = el("div", null, "field");
+      f.appendChild(el("b", label));
+      f.appendChild(value ? el("div", value) : el("div", "(empty)", "empty"));
+      box.appendChild(f);
+    };
+    const bx = $("before"), ax = $("after");
+    bx.replaceChildren(); ax.replaceChildren();
+    field(bx, "Title", c.raw_title); field(bx, "SEO title", ""); field(bx, "Meta description", ""); field(bx, "Description", ""); field(bx, "Image alt text", "");
+    const iss = el("ul");
+    b.issues.forEach((i) => iss.appendChild(el("li", `${i.severity}: ${i.message}`)));
+    bx.appendChild(iss);
+    field(ax, "Title", c.title); field(ax, "SEO title", c.seo_title); field(ax, "Meta description", c.meta_description);
+    field(ax, "Description", c.body); field(ax, "Image alt text", c.alt_text); field(ax, "Tags", c.tags.join(", "));
+  };
+  pick.addEventListener("change", showProduct);
+  showProduct();
+  table("boutique", [
+    { label: "Product", key: "title" }, { label: "Score", key: "score", num: 1 },
+    { label: "Issues", key: "issues", fmt: (v) => v.map((i) => i.check.replaceAll("_", " ")).join(", ") || "none" },
+  ], S.demo_boutique.audits);
+}
+
+document.querySelectorAll("#tabs button").forEach((b) =>
+  b.addEventListener("click", () => {
+    document.querySelectorAll("#tabs button, .tab").forEach((x) => x.classList.remove("active"));
+    b.classList.add("active");
+    $(b.dataset.tab).classList.add("active");
+    history.replaceState(null, "", "#" + b.dataset.tab);
+    b.scrollIntoView({ block: "nearest", inline: "center" });
+  }));
+
+fetch("data/shoplens.json")
+  .then((r) => { if (!r.ok) throw new Error("data/shoplens.json: HTTP " + r.status); return r.json(); })
+  .then((D) => {
+    render(D);
+    const tab = location.hash.slice(1);
+    const btn = document.querySelector(`#tabs button[data-tab="${CSS.escape(tab)}"]`);
+    if (btn) btn.click();
+  })
+  .catch((e) => { $("kpis").replaceChildren(); document.querySelector("main").prepend(el("p", "Could not load the dashboard data (" + e.message + "). Refresh to try again.", "kb-callout kb-callout--bad")); });

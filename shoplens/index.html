@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-kb-project="shoplens">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ShopLens: analytics, forecasting and SEO for a small online store</title>
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="ShopLens: analytics, demand forecasting and an SEO and product-copy assistant for a small online store.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="kb/kb.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="kb">
+<a class="kb-skip" href="#main">Skip to content</a>
+  <header class="kb-header kb-header--static">
+    <div class="kb-header__inner">
+      <a class="kb-brand" href="https://kevinbenii.github.io/" aria-label="Kevin Beni, portfolio home"><span class="kb-mark" aria-hidden="true">KB</span><span class="kb-brand__name">Kevin Beni</span></a>
+      <span class="kb-crumb" aria-hidden="true">/</span>
+      <span class="kb-project-name">ShopLens</span>
+      <nav class="kb-nav" aria-label="Portfolio">
+        <a href="https://kevinbenii.github.io/#projects"><span>Projects</span></a>
+        <a class="kb-nav__cta" href="https://kevinbenii.github.io/#contact"><span>Contact</span></a>
+      </nav>
+    </div>
+  </header>
+<section class="sl-hero">
+  <div class="kb-container">
+    <span class="kb-eyebrow">Analytics engineering · Forecasting · SEO</span>
+    <h1 class="kb-title">See what sells, what's next, and what to fix</h1>
+    <p class="kb-lede">Analytics, demand forecasting and an SEO + product-copy assistant for a small online store.
+      Demo store: <b id="store-name">Sample Gift Shop</b>, built on a year of real orders from the
+      <a href="https://archive.ics.uci.edu/dataset/352/online+retail">UCI Online Retail</a> dataset (CC BY 4.0).</p>
+  </div>
+</section>
+<div class="sl-tabs-wrap">
+  <nav id="tabs" class="kb-tabs kb-container sl-tabs" aria-label="Dashboard sections">
+    <button data-tab="overview" class="active">Overview</button>
+    <button data-tab="forecast">Forecast</button>
+    <button data-tab="customers">Customers</button>
+    <button data-tab="products">Products</button>
+    <button data-tab="seo">SEO &amp; copy</button>
+  </nav>
+</div>
+<main id="main" class="kb-container">
+  <section id="overview" class="tab active">
+    <div class="kpis" id="kpis" aria-live="polite">
+      <div class="kpi" aria-hidden="true"><div class="kb-skeleton sk-v"></div><div class="kb-skeleton sk-l"></div></div>
+      <div class="kpi" aria-hidden="true"><div class="kb-skeleton sk-v"></div><div class="kb-skeleton sk-l"></div></div>
+      <div class="kpi" aria-hidden="true"><div class="kb-skeleton sk-v"></div><div class="kb-skeleton sk-l"></div></div>
+      <div class="kpi" aria-hidden="true"><div class="kb-skeleton sk-v"></div><div class="kb-skeleton sk-l"></div></div>
+      <div class="kpi" aria-hidden="true"><div class="kb-skeleton sk-v"></div><div class="kb-skeleton sk-l"></div></div>
+      <div class="kpi" aria-hidden="true"><div class="kb-skeleton sk-v"></div><div class="kb-skeleton sk-l"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Monthly revenue and orders <span class="muted">(Dec 2011 is partial: data ends on the 9th)</span></h3><canvas id="ch-monthly"></canvas></div>
+      <div class="card"><h3>What the numbers say</h3><ul id="insights" class="insights"></ul></div>
+    </div>
+    <div class="card"><h3>Revenue by category</h3><canvas id="ch-cats" height="90"></canvas></div>
+  </section>
+
+  <section id="forecast" class="tab">
+    <div class="card">
+      <h3>Next-week demand forecast, backtested</h3>
+      <p class="muted" id="fc-note"></p>
+      <table id="fc-summary"></table>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Weekly units, top SKUs: actual vs forecast</h3><canvas id="ch-fc"></canvas></div>
+      <div class="card"><h3>SKU-day WAPE by backtest week (lower is better)</h3><canvas id="ch-folds"></canvas></div>
+    </div>
+    <div class="card"><h3>Forecast for the week after the data ends</h3><table id="fc-next"></table></div>
+  </section>
+
+  <section id="customers" class="tab">
+    <div class="grid2">
+      <div class="card"><h3>RFM segments</h3><canvas id="ch-seg"></canvas></div>
+      <div class="card"><h3>Segment detail</h3><table id="seg-table"></table></div>
+    </div>
+    <div class="card"><h3>Cohort retention (share of each first-order month that ordered again)</h3>
+      <div class="scroll"><table id="cohort" class="heat"></table></div></div>
+  </section>
+
+  <section id="products" class="tab">
+    <div class="grid2">
+      <div class="card"><h3>Top 25 products by revenue</h3><div class="scroll tall"><table id="top-products"></table></div></div>
+      <div class="card"><h3>Bought together (lift = how much more often than chance)</h3><div class="scroll tall"><table id="pairs"></table></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>ABC classes</h3><table id="abc"></table></div>
+      <div class="card"><h3>Highest return rates (SKUs with 1,000+ units sold)</h3><table id="returns"></table></div>
+    </div>
+  </section>
+
+  <section id="seo" class="tab">
+    <div class="kpis" id="seo-kpis"></div>
+    <div class="grid2">
+      <div class="card"><h3>Issues found in the store's product pages</h3><canvas id="ch-issues"></canvas></div>
+      <div class="card"><h3>Generated copy: automatic checks (pass rate)</h3><table id="evals"></table>
+        <p class="muted">Faithfulness checks fail if the copy mentions any colour, material or number that is not in the product record.</p></div>
+    </div>
+    <div class="card"><h3>Before and after</h3>
+      <label class="sl-pick">Product <select id="product-pick" class="kb-select"></select></label>
+      <div class="grid2 ba">
+        <div><h4>Before <span class="pill bad" id="b-score"></span></h4><div id="before"></div></div>
+        <div><h4>After <span class="pill good" id="a-score"></span> <span class="muted" id="provider"></span></h4><div id="after"></div></div>
+      </div>
+    </div>
+    <div class="card"><h3>Second catalog: a hand-written demo boutique</h3><table id="boutique"></table></div>
+  </section>
+</main>
+<p class="sl-credit kb-container">Data: Daqing Chen, Sai Liang Sain, Kun Guo (2012), <i>Online Retail</i>, UCI Machine Learning Repository,
+    <a href="https://doi.org/10.24432/C5BW33">doi:10.24432/C5BW33</a>, licensed CC BY 4.0. The store name "Sample Gift Shop",
+    the product pages and the copy are generated for this demo.</p>
+  <footer class="kb-footer">
+    <div class="kb-footer__inner">
+      <div>
+        <h2>ShopLens</h2>
+        <p>Store analytics with dbt and DuckDB, a LightGBM demand forecast and an SEO and product-copy assistant.</p>
+        <p>Built by <a href="https://kevinbenii.github.io/">Kevin Beni</a>, Computer Information Systems, University of South Carolina.</p>
+      </div>
+      <div>
+        <h2>More projects</h2>
+        <ul class="kb-footer__projects">
+            <li><span class="kb-dot kb-dot--stormready" aria-hidden="true"></span><a href="https://kevinbenii.github.io/stormready-sc/">StormReady SC</a></li>
+            <li><span class="kb-dot kb-dot--pitchperfect" aria-hidden="true"></span><a href="https://kevinbenii.github.io/pitchperfect/">PitchPerfect</a></li>
+            <li class="is-current"><span class="kb-dot kb-dot--shoplens" aria-hidden="true"></span><a href="https://kevinbenii.github.io/shoplens/" aria-current="page">ShopLens</a></li>
+            <li><span class="kb-dot kb-dot--carematch" aria-hidden="true"></span><a href="https://kevinbenii.github.io/carematch/">CareMatch</a></li>
+            <li><span class="kb-dot kb-dot--twibridge" aria-hidden="true"></span><a href="https://kevinbenii.github.io/twi-bridge/">Twi Bridge</a></li>
+            <li><span class="kb-dot kb-dot--kai" aria-hidden="true"></span><a href="https://kevinbenii.github.io/k-ai/">K-AI</a></li>
+            <li><span class="kb-dot kb-dot--chores" aria-hidden="true"></span><a href="https://kevinbenii.github.io/Chore-Chart/">Chore Planner</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="kb-footer__bar">
+      <div>
+        <span>© 2026 Kevin Beni.</span>
+        <nav aria-label="Footer">
+          <a href="https://github.com/kevinbenii" rel="noopener noreferrer">GitHub</a>
+          <a href="legal.html" rel="noopener noreferrer">Terms &amp; licenses</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+<script src="vendor/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
