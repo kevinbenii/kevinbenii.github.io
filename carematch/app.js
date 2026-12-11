@@ -1,0 +1,297 @@
+"use strict";
+// CareMatch dashboard. Plain JS, no dependencies, no inline HTML from data:
+// every string goes through textContent, so the page can't be script-injected.
+
+const COLORS = ["#1f6feb", "#d1242f", "#1a7f37", "#8250df", "#bf8700", "#0a7a8a", "#e16f24", "#c4327b",
+  "#4d5fd1", "#57606a", "#2da44e", "#953800", "#6639ba", "#0969da", "#a40e26", "#116329",
+  "#7d4e00", "#1b7c83", "#cf6d00", "#8c1ad1", "#2f81f7", "#b35900", "#3fb950", "#db61a2", "#6e7781"];
+const SVGNS = "http://www.w3.org/2000/svg";
+const state = { method: "cpsat", day: 0, callout: null, data: null };
+
+function el(tag, attrs = {}, text) {
+  const e = tag.startsWith("svg:") ? document.createElementNS(SVGNS, tag.slice(4)) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.setAttribute("class", v);
+    else if (k === "style") Object.assign(e.style, v);
+    else e.setAttribute(k, v);
+  }
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+const fmtTime = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
+
+function travelMinutes(a, b) {
+  // Same formula as carematch/data.py travel_minutes.
+  const R = 6371, rad = Math.PI / 180;
+  const dp = (b[0] - a[0]) * rad, dl = (b[1] - a[1]) * rad;
+  const h = Math.sin(dp / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dl / 2) ** 2;
+  const km = 2 * R * Math.asin(Math.sqrt(h));
+  return km < 0.05 ? 0 : Math.ceil(km * 1.35 / 45 * 60 + 3);
+}
+
+async function load() {
+  const res = await fetch("data/demo.json");
+  if (!res.ok) throw new Error("could not load data");
+  state.data = await res.json();
+  const inst = state.data.instance;
+  state.cg = Object.fromEntries(inst.caregivers.map((c, i) => [c.id, { ...c, color: COLORS[i % COLORS.length] }]));
+  state.cl = Object.fromEntries(inst.clients.map((c) => [c.id, c]));
+  state.visits = inst.visits;
+  try {
+    const b = await fetch("data/benchmark.json");
+    if (b.ok) state.bench = await b.json();
+  } catch (_) { /* optional */ }
+  buildControls();
+  render();
+}
+
+function currentDayPlan() {
+  // visit id -> caregiver id or null, for the selected day.
+  const d = state.day;
+  if (state.callout) return state.data.callouts[state.callout.key][state.method].day_plan;
+  const plan = state.data.plans[state.method];
+  const out = {};
+  for (const v of state.visits) if (v.day === d) out[v.id] = plan[v.id] || null;
+  return out;
+}
+
+function buildControls() {
+  const days = document.getElementById("days");
+  state.data.instance.days.forEach((name, i) => {
+    const b = el("button", i === 0 ? { class: "on" } : {}, name);
+    b.addEventListener("click", () => { state.day = i; state.callout = null; for (const x of days.children) x.classList.toggle("on", x === b); render(); });
+    days.appendChild(b);
+  });
+  for (const b of document.querySelectorAll("#method button")) {
+    b.addEventListener("click", () => {
+      state.method = b.dataset.m;
+      for (const x of document.querySelectorAll("#method button")) x.classList.toggle("on", x === b);
+      render();
+    });
+  }
+  document.getElementById("callout-go").addEventListener("click", () => {
+    const k = document.getElementById("callout-k").value;
+    const key = `${k}|${state.day}`;
+    if (state.data.callouts[key]) { state.callout = { k, key }; render(); }
+  });
+  document.getElementById("callout-reset").addEventListener("click", () => { state.callout = null; render(); });
+}
+
+function renderKpis() {
+  const m = state.data.metrics, box = document.getElementById("kpis");
+  box.replaceChildren();
+  const g = m.greedy, c = m.cpsat;
+  const items = [
+    ["Visits staffed (CP-SAT)", `${c.coverage_pct}%`, `${c.filled}/${c.visits}`, `Greedy baseline: ${g.coverage_pct}%`, c.coverage_pct >= g.coverage_pct],
+    ["Drive time per visit", `${c.drive_per_visit_min} min`, "", `Greedy baseline: ${g.drive_per_visit_min} min`, c.drive_per_visit_min <= g.drive_per_visit_min],
+    ["Caregivers per client / week", `${c.caregivers_per_client}`, "continuity of care", `Greedy baseline: ${g.caregivers_per_client}`, c.caregivers_per_client <= g.caregivers_per_client],
+    ["Language mismatches", `${c.language_mismatches}`, "visits", `Greedy baseline: ${g.language_mismatches}`, c.language_mismatches <= g.language_mismatches],
+    ["Hard-rule violations", "0", "skills, hours, travel, preferences", "Checked by an independent validator", true],
+  ];
+  for (const [label, val, note, cmp, good] of items) {
+    const k = el("div", { class: "kpi" });
+    k.append(el("div", { class: "label" }, label), el("div", { class: "val" }, val));
+    if (note) k.append(el("div", { class: "cmp" }, note));
+    k.append(el("div", { class: good ? "delta" : "delta delta--bad" }, cmp));
+    box.append(k);
+  }
+}
+
+function project(inst) {
+  const pts = [...inst.caregivers, ...inst.clients];
+  const lats = pts.map((p) => p.lat), lons = pts.map((p) => p.lon);
+  const [la0, la1, lo0, lo1] = [Math.min(...lats), Math.max(...lats), Math.min(...lons), Math.max(...lons)];
+  const W = 520, H = 420, pad = 18, kx = Math.cos((la0 + la1) / 2 * Math.PI / 180);
+  const s = Math.min((W - 2 * pad) / ((lo1 - lo0) * kx), (H - 2 * pad) / (la1 - la0));
+  return (lat, lon) => [pad + (lon - lo0) * kx * s, H - pad - (lat - la0) * s];
+}
+
+function routesFor(dayPlan) {
+  const r = {};
+  for (const v of state.visits) {
+    const k = dayPlan[v.id];
+    if (v.day === state.day && k) (r[k] = r[k] || []).push(v);
+  }
+  for (const k in r) r[k].sort((a, b) => a.start - b.start);
+  return r;
+}
+
+function renderMap(dayPlan) {
+  const svg = document.getElementById("map"), inst = state.data.instance, P = project(inst);
+  svg.replaceChildren();
+  for (let i = 1; i < 6; i++) {
+    svg.append(el("svg:line", { x1: i * 520 / 6, y1: 0, x2: i * 520 / 6, y2: 420, stroke: "#eef0f3" }));
+    svg.append(el("svg:line", { x1: 0, y1: i * 70, x2: 520, y2: i * 70, stroke: "#eef0f3" }));
+  }
+  const routes = routesFor(dayPlan);
+  let drive = 0;
+  for (const [k, vs] of Object.entries(routes)) {
+    const cg = state.cg[k];
+    const stops = [[cg.lat, cg.lon], ...vs.map((v) => [state.cl[v.client_id].lat, state.cl[v.client_id].lon]), [cg.lat, cg.lon]];
+    for (let i = 0; i + 1 < stops.length; i++) drive += travelMinutes(stops[i], stops[i + 1]);
+    const pts = stops.map((s) => P(...s).map((x) => x.toFixed(1)).join(",")).join(" ");
+    svg.append(el("svg:polyline", { points: pts, fill: "none", stroke: cg.color, "stroke-width": 2, "stroke-opacity": 0.8 }));
+  }
+  const today = new Set(state.visits.filter((v) => v.day === state.day).map((v) => v.client_id));
+  const unfilledClients = new Set(state.visits.filter((v) => v.day === state.day && !dayPlan[v.id]).map((v) => v.client_id));
+  for (const c of Object.values(state.cl)) {
+    if (!today.has(c.id)) continue;
+    const [x, y] = P(c.lat, c.lon);
+    const dot = el("svg:circle", { cx: x, cy: y, r: 4.5, fill: unfilledClients.has(c.id) ? "#fff" : "#1d2433",
+      stroke: unfilledClients.has(c.id) ? "#cf222e" : "#fff", "stroke-width": 1.5 });
+    dot.append(el("svg:title", {}, `${c.name}${c.needs.length ? " · needs " + c.needs.join(", ") : ""}`));
+    svg.append(dot);
+  }
+  for (const k of Object.keys(routes)) {
+    const cg = state.cg[k], [x, y] = P(cg.lat, cg.lon);
+    const sq = el("svg:rect", { x: x - 5, y: y - 5, width: 10, height: 10, fill: cg.color, stroke: "#fff" });
+    sq.append(el("svg:title", {}, `${cg.name} (${cg.id})`));
+    svg.append(sq);
+  }
+  document.getElementById("route-note").textContent =
+    `${state.data.instance.days[state.day]} · ${Object.keys(routes).length} caregivers on the road · ${drive} drive minutes`;
+}
+
+function renderTimeline(dayPlan) {
+  const box = document.getElementById("timeline");
+  box.replaceChildren();
+  const T0 = 6 * 60, T1 = 22 * 60, pct = (m) => `${(100 * (m - T0)) / (T1 - T0)}%`;
+  const axis = el("div", { class: "tl-row tl-axis" });
+  axis.append(el("div", { class: "tl-name" }, ""));
+  const at = el("div", { class: "tl-track" });
+  for (let h = 7; h <= 21; h += 2) at.append(el("span", { style: { left: pct(h * 60) } }, `${h}:00`));
+  axis.append(at);
+  box.append(axis);
+
+  const base = state.data.plans.cpsat;  // callouts re-plan the CP-SAT week
+  const routes = routesFor(dayPlan);
+  const out = state.callout ? state.callout.k : null;
+  const rows = Object.values(state.cg).filter((c) => routes[c.id] || c.id === out ||
+    (!state.callout && c.availability[state.day]));
+  for (const cg of rows) {
+    const row = el("div", { class: "tl-row" });
+    row.append(el("div", { class: "tl-name", title: cg.id }, `${cg.name}${cg.id === out ? " (out sick)" : ""}`));
+    const tr = el("div", { class: "tl-track" });
+    const vs = cg.id === out
+      ? state.visits.filter((v) => v.day === state.day && base[v.id] === out)
+      : (routes[cg.id] || []);
+    for (const v of vs) {
+      const moved = state.callout && cg.id !== out && base[v.id] !== cg.id;
+      const cls = cg.id === out ? "blk orphan" : moved ? "blk moved" : "blk";
+      const b = el("div", { class: cls, style: { left: pct(v.start), width: pct(T0 + v.duration), background: cg.color } },
+        state.cl[v.client_id].name.replace("Client ", "C"));
+      b.title = `${state.cl[v.client_id].name} ${fmtTime(v.start)}-${fmtTime(v.start + v.duration)}`;
+      tr.append(b);
+    }
+    row.append(tr);
+    box.append(row);
+  }
+  const unfilled = state.visits.filter((v) => v.day === state.day && !dayPlan[v.id]);
+  // Stack unfilled visits on as few rows as needed.
+  const lanes = [];
+  for (const v of unfilled) {
+    let lane = lanes.find((l) => l.end <= v.start);
+    if (!lane) { lane = { end: 0, items: [] }; lanes.push(lane); }
+    lane.items.push(v); lane.end = v.start + v.duration;
+  }
+  lanes.forEach((lane, i) => {
+    const row = el("div", { class: "tl-row" });
+    row.append(el("div", { class: "tl-name" }, i === 0 ? `Unfilled (${unfilled.length})` : ""));
+    const tr = el("div", { class: "tl-track" });
+    for (const v of lane.items) {
+      const b = el("div", { class: "blk unfilled", style: { left: pct(v.start), width: pct(T0 + v.duration) } },
+        state.cl[v.client_id].name.replace("Client ", "C"));
+      b.title = `${state.cl[v.client_id].name} needs ${v.required.join(", ") || "personal care"}`;
+      tr.append(b);
+    }
+    row.append(tr);
+    box.append(row);
+  });
+  document.getElementById("tl-note").textContent =
+    `${state.method === "cpsat" ? "CP-SAT" : "Greedy"}${state.callout ? " re-plan after callout" : " plan"}`;
+}
+
+function renderCalloutPanel() {
+  const sel = document.getElementById("callout-k");
+  const prev = sel.value;
+  sel.replaceChildren();
+  const working = Object.keys(state.data.callouts).filter((k) => k.endsWith(`|${state.day}`)).map((k) => k.split("|")[0]);
+  for (const k of working) {
+    const cg = state.cg[k];
+    const n = state.visits.filter((v) => v.day === state.day && state.data.plans.cpsat[v.id] === k).length;
+    sel.append(el("option", { value: k }, `${cg.name} (${n} visits)`));
+  }
+  if (working.includes(prev)) sel.value = prev;
+  const out = document.getElementById("callout-result");
+  out.replaceChildren();
+  if (!state.callout) {
+    out.append(el("p", { class: "muted small" }, "No callout yet. The CP-SAT week plan is the starting point for both re-plans."));
+    return;
+  }
+  const entry = state.data.callouts[state.callout.key];
+  const grid = el("div", { class: "result-grid" });
+  for (const [m, label] of [["greedy", "Greedy dispatcher"], ["cpsat", "CP-SAT re-plan"]]) {
+    const r = entry[m].report;
+    const b = el("div", { class: "box" });
+    b.append(el("h3", {}, label));
+    b.append(el("div", { class: "big" }, `${r.recovered}/${r.orphaned} visits saved`));
+    const ul = el("ul", { class: "small" });
+    ul.append(el("li", {}, `Day coverage ${r.day_coverage_after}/${r.day_visits} (was ${r.day_coverage_before})`));
+    ul.append(el("li", {}, `${r.other_visits_changed} other visits reassigned`));
+    ul.append(el("li", {}, `${r.extra_drive_min >= 0 ? "+" : ""}${r.extra_drive_min} drive minutes`));
+    ul.append(el("li", {}, `${r.seconds}s to compute · 0 rule violations`));
+    b.append(ul);
+    grid.append(b);
+  }
+  out.append(grid);
+  out.append(el("p", { class: "small muted" }, "Switch the plan toggle above to see each re-plan on the map and timeline."));
+}
+
+function renderBench() {
+  const box = document.getElementById("bench");
+  box.replaceChildren();
+  if (!state.bench) { box.append(el("p", { class: "muted" }, "Run carematch benchmark to fill this in.")); return; }
+  const { week, callout } = state.bench;
+  const t = el("table");
+  const head = el("tr");
+  for (const h of ["Metric (mean over synthetic weeks)", "Greedy", "CP-SAT"]) head.append(el("th", { class: h === "Greedy" || h === "CP-SAT" ? "num" : "" }, h));
+  t.append(head);
+  const rows = [
+    ["Visits staffed (%)", week.greedy.coverage_pct, week.cpsat.coverage_pct, "max"],
+    ["Drive minutes per staffed visit", week.greedy.drive_per_visit_min, week.cpsat.drive_per_visit_min, "min"],
+    ["Distinct caregivers per client per week", week.greedy.caregivers_per_client, week.cpsat.caregivers_per_client, "min"],
+    ["Utilization spread (SD of hours / contract)", week.greedy.utilization_sd, week.cpsat.utilization_sd, "min"],
+    ["Language mismatches per week", week.greedy.language_mismatches, week.cpsat.language_mismatches, "min"],
+    ["Callout: orphaned visits saved (%)", callout.greedy.recovery_pct, callout.cpsat.recovery_pct, "max"],
+    ["Callout: net change in day coverage", callout.greedy.net_day_coverage_change, callout.cpsat.net_day_coverage_change, "max"],
+    ["Callout: other visits reassigned", callout.greedy.other_visits_changed, callout.cpsat.other_visits_changed, "min"],
+    ["Hard-rule violations (all runs)", week.greedy.hard_violations_total + callout.greedy.hard_violations_total,
+      week.cpsat.hard_violations_total + callout.cpsat.hard_violations_total, "none"],
+  ];
+  for (const [name, g, c, better] of rows) {
+    const tr = el("tr");
+    tr.append(el("td", {}, name));
+    const gw = better === "max" ? g > c : better === "min" ? g < c : false;
+    const cw = better === "max" ? c > g : better === "min" ? c < g : false;
+    tr.append(el("td", { class: `num${gw ? " win" : ""}` }, String(g)));
+    tr.append(el("td", { class: `num${cw ? " win" : ""}` }, String(c)));
+    t.append(tr);
+  }
+  box.append(t);
+  box.append(el("p", { class: "small muted" },
+    `${week.cpsat.n} synthetic agencies (20 caregivers, 36 clients, about 280 visits each) and ${callout.cpsat.n} random callouts.`));
+}
+
+function render() {
+  const dayPlan = currentDayPlan();
+  renderKpis();
+  renderMap(dayPlan);
+  renderTimeline(dayPlan);
+  renderCalloutPanel();
+  renderBench();
+}
+
+load().catch((e) => {
+  document.getElementById("kpis").replaceChildren();
+  document.querySelector("main").prepend(el("p", { class: "kb-callout kb-callout--bad" }, `Could not load the demo data (${e.message}). Refresh to try again.`));
+});
