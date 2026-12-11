@@ -120,8 +120,8 @@ function renderMap(dayPlan) {
   const svg = document.getElementById("map"), inst = state.data.instance, P = project(inst);
   svg.replaceChildren();
   for (let i = 1; i < 6; i++) {
-    svg.append(el("svg:line", { x1: i * 520 / 6, y1: 0, x2: i * 520 / 6, y2: 420, stroke: "rgba(255,255,255,0.06)" }));
-    svg.append(el("svg:line", { x1: 0, y1: i * 70, x2: 520, y2: i * 70, stroke: "rgba(255,255,255,0.06)" }));
+    svg.append(el("svg:line", { x1: i * 520 / 6, y1: 0, x2: i * 520 / 6, y2: 420, stroke: "#eef0f3" }));
+    svg.append(el("svg:line", { x1: 0, y1: i * 70, x2: 520, y2: i * 70, stroke: "#eef0f3" }));
   }
   const routes = routesFor(dayPlan);
   let drive = 0;
@@ -137,14 +137,14 @@ function renderMap(dayPlan) {
   for (const c of Object.values(state.cl)) {
     if (!today.has(c.id)) continue;
     const [x, y] = P(c.lat, c.lon);
-    const dot = el("svg:circle", { cx: x, cy: y, r: 4.5, fill: unfilledClients.has(c.id) ? "#0d0d0f" : "#d4d4d8",
-      stroke: unfilledClients.has(c.id) ? "#f87171" : "#0d0d0f", "stroke-width": 1.5 });
+    const dot = el("svg:circle", { cx: x, cy: y, r: 4.5, fill: unfilledClients.has(c.id) ? "#fff" : "#1d2433",
+      stroke: unfilledClients.has(c.id) ? "#cf222e" : "#fff", "stroke-width": 1.5 });
     dot.append(el("svg:title", {}, `${c.name}${c.needs.length ? " · needs " + c.needs.join(", ") : ""}`));
     svg.append(dot);
   }
   for (const k of Object.keys(routes)) {
     const cg = state.cg[k], [x, y] = P(cg.lat, cg.lon);
-    const sq = el("svg:rect", { x: x - 5, y: y - 5, width: 10, height: 10, fill: cg.color, stroke: "#050505" });
+    const sq = el("svg:rect", { x: x - 5, y: y - 5, width: 10, height: 10, fill: cg.color, stroke: "#fff" });
     sq.append(el("svg:title", {}, `${cg.name} (${cg.id})`));
     svg.append(sq);
   }
