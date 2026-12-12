@@ -55,17 +55,26 @@ function currentDayPlan() {
   return out;
 }
 
+// Segmented controls are toggle buttons: the chosen one is styled "on" and announced as pressed.
+function choose(group, picked) {
+  for (const x of group.querySelectorAll("button")) {
+    x.classList.toggle("on", x === picked);
+    x.setAttribute("aria-pressed", String(x === picked));
+  }
+}
+
 function buildControls() {
   const days = document.getElementById("days");
   state.data.instance.days.forEach((name, i) => {
-    const b = el("button", i === 0 ? { class: "on" } : {}, name);
-    b.addEventListener("click", () => { state.day = i; state.callout = null; for (const x of days.children) x.classList.toggle("on", x === b); render(); });
+    const b = el("button", { type: "button", "aria-pressed": String(i === 0), ...(i === 0 ? { class: "on" } : {}) }, name);
+    b.addEventListener("click", () => { state.day = i; state.callout = null; choose(days, b); render(); });
     days.appendChild(b);
   });
-  for (const b of document.querySelectorAll("#method button")) {
+  const method = document.getElementById("method");
+  for (const b of method.querySelectorAll("button")) {
     b.addEventListener("click", () => {
       state.method = b.dataset.m;
-      for (const x of document.querySelectorAll("#method button")) x.classList.toggle("on", x === b);
+      choose(method, b);
       render();
     });
   }
@@ -148,8 +157,14 @@ function renderMap(dayPlan) {
     sq.append(el("svg:title", {}, `${cg.name} (${cg.id})`));
     svg.append(sq);
   }
+  const dayName = state.data.instance.days[state.day];
   document.getElementById("route-note").textContent =
-    `${state.data.instance.days[state.day]} · ${Object.keys(routes).length} caregivers on the road · ${drive} drive minutes`;
+    `${dayName} · ${Object.keys(routes).length} caregivers on the road · ${drive} drive minutes`;
+  // Screen readers get the map as one summary sentence instead of hundreds of shapes.
+  const visitsToday = state.visits.filter((v) => v.day === state.day);
+  const staffed = visitsToday.filter((v) => dayPlan[v.id]).length;
+  const plan = state.callout ? "callout re-plan" : state.method === "cpsat" ? "CP-SAT plan" : "greedy plan";
+  svg.setAttribute("aria-label", `Route map, ${dayName}, ${plan}: ${Object.keys(routes).length} caregivers visit ${staffed} of ${visitsToday.length} scheduled client visits, ${drive} drive minutes in total${staffed < visitsToday.length ? `, ${visitsToday.length - staffed} unfilled` : ""}.`);
 }
 
 function renderTimeline(dayPlan) {
@@ -181,6 +196,8 @@ function renderTimeline(dayPlan) {
       const b = el("div", { class: cls, style: { left: pct(v.start), width: pct(T0 + v.duration), background: cg.color } },
         state.cl[v.client_id].name.replace("Client ", "C"));
       b.title = `${state.cl[v.client_id].name} ${fmtTime(v.start)}-${fmtTime(v.start + v.duration)}`;
+      b.setAttribute("role", "img");
+      b.setAttribute("aria-label", `${cg.name}: ${b.title}${cg.id === out ? ", lost to the callout" : moved ? ", moved by the re-plan" : ""}`);
       tr.append(b);
     }
     row.append(tr);

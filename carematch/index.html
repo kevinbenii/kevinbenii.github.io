@@ -45,8 +45,8 @@
 
   <section class="controls" aria-label="View controls">
     <div class="seg" id="method" role="group" aria-label="Plan">
-      <button data-m="cpsat" class="on">CP-SAT plan</button>
-      <button data-m="greedy">Greedy plan</button>
+      <button type="button" data-m="cpsat" class="on" aria-pressed="true">CP-SAT plan</button>
+      <button type="button" data-m="greedy" aria-pressed="false">Greedy plan</button>
     </div>
     <div class="seg" id="days" role="group" aria-label="Day"></div>
   </section>
@@ -63,16 +63,16 @@
       <div class="row">
         <label for="callout-k">Caregiver</label>
         <select id="callout-k" class="kb-select"></select>
-        <button id="callout-go" class="kb-btn kb-btn--primary">Call out sick</button>
-        <button id="callout-reset" class="kb-btn kb-btn--secondary">Reset</button>
+        <button type="button" id="callout-go" class="kb-btn kb-btn--primary">Call out sick</button>
+        <button type="button" id="callout-reset" class="kb-btn kb-btn--secondary">Reset</button>
       </div>
-      <div id="callout-result"></div>
+      <div id="callout-result" aria-live="polite"></div>
     </div>
   </section>
 
   <section class="card">
     <h2>Day timeline <span class="muted" id="tl-note"></span></h2>
-    <div id="timeline" class="timeline"></div>
+    <div id="timeline" class="timeline" role="group" aria-label="Visit timeline by caregiver, 6:00 to 22:00"></div>
     <p class="legend small"><span class="sw moved"></span> moved by the re-plan <span class="sw unfilled"></span> unfilled <span class="sw orphan"></span> lost to the callout</p>
   </section>
 

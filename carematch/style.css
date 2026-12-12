@@ -25,6 +25,7 @@ h2 { font-size: var(--kb-text-md); font-weight: 650; margin: 0 0 var(--kb-s3); l
 .seg { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--kb-line); border-radius: var(--kb-r); background: var(--kb-surface-2); overflow-x: auto; max-width: 100%; scrollbar-width: none; }
 .seg button { border: 0; background: none; min-height: 34px; padding: 0 12px; border-radius: 7px; cursor: pointer; font: 600 var(--kb-text-sm) var(--kb-font); color: var(--kb-muted); white-space: nowrap; }
 .seg button:hover { color: var(--kb-ink); }
+.seg button:focus-visible { outline: 2px solid var(--kb-accent-strong); outline-offset: 2px; }
 .seg button.on { background: var(--kb-surface); color: var(--kb-accent-strong); box-shadow: var(--kb-shadow-sm), 0 0 0 1px var(--kb-line); }
 
 .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--kb-s4); }
