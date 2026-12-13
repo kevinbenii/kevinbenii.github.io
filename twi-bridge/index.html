@@ -37,7 +37,7 @@ Every system is re-scored with one protocol: sacreBLEU 2.x defaults and a 1,000-
 <div class="sp-row"><button type="button" class="kb-btn kb-btn--primary kb-btn--sm" id="sp-fix">Fix look-alike letters</button>
 <button type="button" class="kb-btn kb-btn--secondary kb-btn--sm" id="sp-fold">Show keyboard form (ɛ→e, ɔ→o)</button>
 <button type="button" class="kb-btn kb-btn--secondary kb-btn--sm" id="sp-ex">Load another example</button></div>
-<div class="sp-out" aria-live="polite"><p class="sp-label">Result</p><p id="sp-res" class="sp-res"></p><p id="sp-note" class="small"></p></div>
+<div class="sp-out"><div class="sp-head"><p class="sp-label">Result</p><button type="button" class="kb-btn kb-btn--secondary kb-btn--sm" id="sp-copy">Copy result</button></div><div aria-live="polite"><p id="sp-res" class="sp-res"></p><p id="sp-note" class="small"></p></div><p id="sp-copied" class="small sp-copied" role="status"></p></div>
 </section>
 <section class="card"><h2>Notes</h2><p class="small">Data: MAFAND-MT (Adelani et al., NAACL 2022), CC-BY-NC-4.0, downloaded at build time and
 not redistributed. Published outputs are scored as released (some are tokenized), so BLEU can differ from the paper.

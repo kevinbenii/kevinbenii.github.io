@@ -22,7 +22,11 @@
   const input = $('sp-in'), res = $('sp-res'), note = $('sp-note');
   if (!input) return;
   let ex = 0;
+  const copied = $('sp-copied');
+  let lastOut = '';
   function show(out, mode) {
+    lastOut = out || '';
+    copied.textContent = '';
     res.textContent = out || '(empty)';
     const changed = Array.from(clean(input.value).normalize('NFC')).filter((c) => CONFUSABLES[c]).length;
     const r = rate(normalize(input.value));
@@ -35,5 +39,20 @@
   $('sp-fix').addEventListener('click', () => show(normalize(input.value), 'fix'));
   $('sp-fold').addEventListener('click', () => show(fold(input.value), 'fold'));
   $('sp-ex').addEventListener('click', () => { ex = (ex + 1) % EXAMPLES.length; input.value = EXAMPLES[ex]; show(normalize(input.value), 'fix'); });
+  // Copy only the result text (no note). Falls back to selecting it when the clipboard is unavailable.
+  $('sp-copy').addEventListener('click', async () => {
+    if (!lastOut) { copied.textContent = 'Nothing to copy yet.'; return; }
+    try {
+      await navigator.clipboard.writeText(lastOut);
+      copied.textContent = 'Copied to your clipboard.';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(res);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      copied.textContent = 'Selected. Press Ctrl+C (or Cmd+C) to copy.';
+    }
+  });
   show(normalize(input.value), 'fix');
 })();

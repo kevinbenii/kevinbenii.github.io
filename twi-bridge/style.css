@@ -31,3 +31,6 @@ tr.ours td{background:var(--kb-accent-soft)}
 .sp-res{font-size:1.15rem;margin:0 0 6px;color:var(--kb-ink);word-break:break-word}
 .sp-out .small{margin:0}
 .tb-cta{margin:var(--kb-s4) 0 0}
+.sp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.sp-head .sp-label{margin:0}
+.sp-copied{margin:6px 0 0;min-height:1.2em}
