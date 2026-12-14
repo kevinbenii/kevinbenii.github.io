@@ -31,9 +31,54 @@ function el(tag, text, cls) {
   return e;
 }
 
+const CSV_SOURCE = "Source: ShopLens demo, https://kevinbenii.github.io/shoplens/ . Sales data: Online Retail (Chen, Sain, Guo 2012), UCI Machine Learning Repository, CC BY 4.0, doi:10.24432/C5BW33.";
+// CSV export. Numbers stay numbers; text cells that a spreadsheet could run as a formula get a leading quote.
+function csvCell(v) {
+  if (v === undefined || v === null || (typeof v === "number" && !Number.isFinite(v))) return "";
+  if (typeof v === "number") return String(v);
+  let s = String(v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return '"' + s.replaceAll('"', '""') + '"';
+}
+function tableCsv(cols, rows) {
+  const cell = (c, r) => (c.num && typeof r[c.key] === "number" ? r[c.key] : c.fmt ? c.fmt(r[c.key], r) : r[c.key]);
+  return [cols.map((c) => csvCell(c.label)), ...rows.map((r) => cols.map((c) => csvCell(cell(c, r))))]
+    .map((line) => line.join(",")).join("\r\n") + "\r\n\r\n" + csvCell(CSV_SOURCE) + "\r\n";
+}
+function downloadText(name, text) {
+  const url = URL.createObjectURL(new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" }));
+  const a = el("a");
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+const tableData = {};
+function addCsvButton(id) {
+  const t = $(id);
+  const card = t.closest(".card");
+  if (!card || card.querySelector(`[data-csv="${id}"]`)) return;
+  const title = card.querySelector("h3")?.firstChild?.textContent.trim() || id;
+  const b = el("button", "Download CSV", "kb-btn csv-btn");
+  b.type = "button";
+  b.dataset.csv = id;
+  b.setAttribute("aria-label", "Download CSV: " + title);
+  b.addEventListener("click", () => {
+    const d = tableData[id];
+    if (d) downloadText("shoplens-" + id + ".csv", tableCsv(d.cols, d.rows));
+  });
+  const bar = el("div", null, "csv-bar");
+  bar.appendChild(b);
+  card.appendChild(bar);
+}
+
 function table(id, cols, rows, rowClass) {
   const t = $(id);
   t.replaceChildren();
+  tableData[id] = { cols, rows };
+  addCsvButton(id);
   const tr = el("tr");
   cols.forEach((c) => tr.appendChild(el("th", c.label, c.num ? "n" : "")));
   t.appendChild(tr);
