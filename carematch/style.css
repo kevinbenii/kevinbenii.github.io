@@ -75,3 +75,7 @@ td.win { color: var(--kb-good); font-weight: 700; }
   .tl-name { width: 86px; }
   .result-grid { grid-template-columns: 1fr; }
 }
+
+.csv-bar { display: flex; justify-content: flex-end; margin-top: 10px; }
+.csv-btn { min-height: 32px; padding: 0 12px; font-size: 13px; }
+@media print { .csv-bar { display: none; } }

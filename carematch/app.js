@@ -20,6 +20,40 @@ function el(tag, attrs = {}, text) {
 }
 const fmtTime = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
 
+// CSV export of the shown day: numbers raw, text quoted, formula-like text prefixed with '.
+function csvCell(v) {
+  if (v === undefined || v === null || (typeof v === "number" && !Number.isFinite(v))) return "";
+  if (typeof v === "number") return String(v);
+  let s = String(v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return '"' + s.replaceAll('"', '""') + '"';
+}
+
+function dayScheduleCsv() {
+  const dayPlan = currentDayPlan(), base = state.data.plans.cpsat, out = state.callout ? state.callout.k : null;
+  const dayName = state.data.instance.days[state.day];
+  const plan = `${state.method === "cpsat" ? "CP-SAT" : "Greedy"}${state.callout ? " re-plan after callout" : ""}`;
+  const rows = state.visits.filter((v) => v.day === state.day).sort((a, b) => a.start - b.start || (a.id < b.id ? -1 : 1)).map((v) => {
+    const k = dayPlan[v.id];
+    const status = !k ? (out && base[v.id] === out ? "lost to callout" : "unfilled")
+      : state.callout && base[v.id] !== k ? "moved by re-plan" : "assigned";
+    return [dayName, fmtTime(v.start), fmtTime(v.start + v.duration), v.duration, state.cl[v.client_id].name,
+      k ? state.cg[k].name : "", (v.required || []).join("; "), status];
+  });
+  const head = ["Day", "Start", "End", "Minutes", "Client", "Caregiver", "Required skills", "Status"];
+  return [head, ...rows].map((r) => r.map(csvCell).join(",")).join("\r\n") +
+    "\r\n\r\n" + csvCell(`CareMatch demo, ${plan}. Synthetic data only; no real people.`) + "\r\n";
+}
+
+function downloadText(name, text) {
+  const url = URL.createObjectURL(new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" }));
+  const a = el("a", { href: url, download: name });
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function travelMinutes(a, b) {
   // Same formula as carematch/data.py travel_minutes.
   const R = 6371, rad = Math.PI / 180;
@@ -84,6 +118,10 @@ function buildControls() {
     if (state.data.callouts[key]) { state.callout = { k, key }; render(); }
   });
   document.getElementById("callout-reset").addEventListener("click", () => { state.callout = null; render(); });
+  document.getElementById("day-csv").addEventListener("click", () => {
+    const day = state.data.instance.days[state.day].toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    downloadText(`carematch-${day}-${state.method}${state.callout ? "-callout" : ""}.csv`, dayScheduleCsv());
+  });
 }
 
 function renderKpis() {
