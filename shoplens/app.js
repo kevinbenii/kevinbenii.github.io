@@ -217,6 +217,18 @@ function render(D) {
     }
     ct.appendChild(r);
   });
+  // CSV: one row per cohort, retention as a 0-1 share per month after the first order.
+  tableData.cohort = {
+    cols: [{ label: "Cohort month", key: "cohort" }, { label: "Cohort size", key: "size", num: 1 },
+      ...Array.from({ length: maxM }, (_, i) => ({ label: "Retention +" + (i + 1) + " mo", key: "m" + (i + 1), num: 1 }))],
+    rows: cohorts.map((cm) => {
+      const cells = A.cohorts.filter((c) => c.cohort_month === cm);
+      const row = { cohort: cm.slice(0, 7), size: cells[0].cohort_size };
+      for (let m = 1; m <= maxM; m++) row["m" + m] = cells.find((x) => x.months_since === m)?.retention;
+      return row;
+    }),
+  };
+  addCsvButton("cohort");
 
   // Products
   table("top-products", [
