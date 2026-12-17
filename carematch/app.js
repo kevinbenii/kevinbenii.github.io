@@ -45,6 +45,51 @@ function dayScheduleCsv() {
     "\r\n\r\n" + csvCell(`CareMatch demo, ${plan}. Synthetic data only; no real people.`) + "\r\n";
 }
 
+// Printable run sheets: one block per caregiver for the shown day (and plan or callout),
+// in visit order with drive time from the previous stop, plus any unfilled visits.
+function buildRunSheets() {
+  const box = document.getElementById("run-sheets");
+  const dayPlan = currentDayPlan(), routes = routesFor(dayPlan);
+  const dayName = state.data.instance.days[state.day];
+  const plan = state.callout ? `re-plan after ${state.cg[state.callout.k].name} called out` : state.method === "cpsat" ? "CP-SAT plan" : "greedy plan";
+  box.replaceChildren(el("h1", {}, `CareMatch run sheets: ${dayName}, ${plan}`),
+    el("p", { class: "rs-note" }, "Demo with synthetic data only. No real clients or caregivers."));
+  const ids = Object.keys(routes).sort((a, b) => (state.cg[a].name < state.cg[b].name ? -1 : 1));
+  for (const k of ids) {
+    const cg = state.cg[k], vs = routes[k];
+    let prev = [cg.lat, cg.lon], drive = 0, care = 0;
+    const body = el("tbody");
+    for (const v of vs) {
+      const c = state.cl[v.client_id], here = [c.lat, c.lon], d = travelMinutes(prev, here);
+      drive += d; care += v.duration; prev = here;
+      const tr = el("tr");
+      [`${fmtTime(v.start)}\u2013${fmtTime(v.start + v.duration)}`, c.name, (v.required || []).join(", ") || "\u2014", `${d} min`].forEach((t) => tr.append(el("td", {}, t)));
+      body.append(tr);
+    }
+    drive += travelMinutes(prev, [cg.lat, cg.lon]);
+    const head = el("thead"), hr = el("tr");
+    ["Time", "Client", "Needs", "Drive before"].forEach((t) => hr.append(el("th", { scope: "col" }, t)));
+    head.append(hr);
+    const table = el("table"); table.append(head, body);
+    const sheet = el("section", { class: "rs-sheet" });
+    sheet.append(el("h2", {}, cg.name),
+      el("p", { class: "rs-meta" }, `${vs.length} visit${vs.length === 1 ? "" : "s"} \u00b7 ${care} min of care \u00b7 about ${drive} min driving (round trip from home)`),
+      table);
+    box.append(sheet);
+  }
+  const unfilled = state.visits.filter((v) => v.day === state.day && !dayPlan[v.id]).sort((a, b) => a.start - b.start);
+  const sec = el("section", { class: "rs-sheet" });
+  sec.append(el("h2", {}, "Unfilled visits"));
+  if (!unfilled.length) sec.append(el("p", {}, "None: every visit has a caregiver."));
+  else {
+    const ul = el("ul");
+    for (const v of unfilled) ul.append(el("li", {}, `${fmtTime(v.start)} ${state.cl[v.client_id].name} (${v.duration} min)`));
+    sec.append(ul);
+  }
+  box.append(sec);
+  return ids.length;
+}
+
 function downloadText(name, text) {
   const url = URL.createObjectURL(new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" }));
   const a = el("a", { href: url, download: name });
@@ -118,6 +163,12 @@ function buildControls() {
     if (state.data.callouts[key]) { state.callout = { k, key }; render(); }
   });
   document.getElementById("callout-reset").addEventListener("click", () => { state.callout = null; render(); });
+  document.getElementById("day-print").addEventListener("click", () => {
+    buildRunSheets();
+    document.body.classList.add("print-sheets");
+    window.print();
+  });
+  window.addEventListener("afterprint", () => document.body.classList.remove("print-sheets"));
   document.getElementById("day-csv").addEventListener("click", () => {
     const day = state.data.instance.days[state.day].toLowerCase().replace(/[^a-z0-9]+/g, "-");
     downloadText(`carematch-${day}-${state.method}${state.callout ? "-callout" : ""}.csv`, dayScheduleCsv());

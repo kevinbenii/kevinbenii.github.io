@@ -79,3 +79,18 @@ td.win { color: var(--kb-good); font-weight: 700; }
 .csv-bar { display: flex; justify-content: flex-end; margin-top: 10px; }
 .csv-btn { min-height: 32px; padding: 0 12px; font-size: 13px; }
 @media print { .csv-bar { display: none; } }
+
+/* Printable caregiver run sheets: only printed after "Print caregiver run sheets" */
+.csv-bar { gap: 8px; flex-wrap: wrap; }
+.run-sheets { display: none; }
+@media print {
+  body.print-sheets > *:not(.run-sheets) { display: none !important; }
+  body.print-sheets .run-sheets { display: block; color: #000; font-size: 11pt; }
+  .run-sheets h1 { font-size: 16pt; margin: 0 0 4pt; }
+  .run-sheets .rs-note { margin: 0 0 12pt; font-size: 9pt; }
+  .rs-sheet { break-inside: avoid; margin-bottom: 14pt; }
+  .rs-sheet h2 { font-size: 13pt; margin: 0 0 2pt; }
+  .rs-meta { margin: 0 0 4pt; font-size: 9.5pt; }
+  .rs-sheet table { width: 100%; border-collapse: collapse; }
+  .rs-sheet th, .rs-sheet td { text-align: left; border-bottom: 0.5pt solid #999; padding: 2pt 4pt; }
+}
