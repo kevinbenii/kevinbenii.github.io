@@ -54,5 +54,39 @@
       copied.textContent = 'Selected. Press Ctrl+C (or Cmd+C) to copy.';
     }
   });
-  show(normalize(input.value), 'fix');
+  // Share link: the text travels in the #fragment, which browsers never send to the server.
+  const HASH_KEY = '#text=';
+  const MAX_LINK = 6000;
+  function textFromHash(hash) {
+    if (typeof hash !== 'string' || !hash.startsWith(HASH_KEY) || hash.length > MAX_LINK) return null;
+    try {
+      const t = clean(decodeURIComponent(hash.slice(HASH_KEY.length)));
+      return t.trim() ? t : null;
+    } catch {
+      return null;
+    }
+  }
+  $('sp-share').addEventListener('click', async () => {
+    const text = clean(input.value).trim();
+    if (!text) { copied.textContent = 'Type some Twi first.'; return; }
+    const hash = HASH_KEY + encodeURIComponent(text);
+    if (hash.length > MAX_LINK) { copied.textContent = 'This text is too long for a link. Copy the result instead.'; return; }
+    history.replaceState(null, '', hash);
+    const url = location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      copied.textContent = 'Link copied. Anyone who opens it sees this text in the helper.';
+    } catch {
+      copied.textContent = 'Link is in the address bar. Copy it from there.';
+    }
+  });
+  function loadFromHash() {
+    const t = textFromHash(location.hash);
+    if (t === null) return false;
+    input.value = t;
+    show(normalize(t), 'fix');
+    return true;
+  }
+  window.addEventListener('hashchange', loadFromHash);
+  if (!loadFromHash()) show(normalize(input.value), 'fix');
 })();
