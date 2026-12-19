@@ -141,6 +141,7 @@ function render(D) {
     `The next-week SKU forecast cuts error from ${pct(sn.sku_week_wape)} to ${pct(lgb.sku_week_wape)} WAPE vs the seasonal-naive baseline (${F.folds} weekly backtests).`,
     `Product pages scored ${S.store.before.avg_score}/100 on the SEO audit before the copy assistant and ${S.store.after.avg_score}/100 after.`,
   ].forEach((t) => ins.appendChild(el("li", t)));
+  buildPrintSummary(D, [...ins.children].map((li) => li.textContent));
   chart("ch-cats", {
     type: "bar",
     data: { labels: A.categories.map((c) => c.category), datasets: [{ label: "Revenue (USD)", data: A.categories.map((c) => c.revenue), backgroundColor: BLUE }] },
@@ -301,6 +302,61 @@ function render(D) {
     { label: "Issues", key: "issues", fmt: (v) => v.map((i) => i.check.replaceAll("_", " ")).join(", ") || "none" },
   ], S.demo_boutique.audits);
 }
+
+// One-page printable store summary (Overview > Print summary). Hidden on screen; built with
+// textContent only. body.print-summary makes the print stylesheet show only this page.
+function buildPrintSummary(D, insights) {
+  const A = D.analytics, K = A.kpis, F = D.forecast;
+  const range = (D.meta && D.meta.data_range) || [];
+  const day = (iso) => new Date(iso + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  const page = el("article", null, "sl-print");
+  page.id = "print-summary";
+  page.setAttribute("aria-hidden", "true");
+  const head = el("header", null, "sl-print__head");
+  const titles = el("div");
+  titles.append(el("p", "ShopLens · Store performance summary", "sl-print__kicker"), el("h1", $("store-name").textContent || "Sample Gift Shop"));
+  head.append(titles, el("p", range.length === 2 ? `Orders ${day(range[0])} to ${day(range[1])}` : "", "sl-print__range"));
+  const k = el("section", null, "sl-print__kpis");
+  [[usd(K.revenue), "Net revenue"], [num(K.orders), "Orders"], [usd(K.aov, 2), "Average order value"],
+    [num(K.customers), "Customers"], [pct(K.repeat_customer_rate), "Ordered again"], [pct(K.return_rate_units, 1), "Units returned"]]
+    .forEach(([v, l]) => { const d = el("div"); d.append(el("b", v), el("span", l)); k.appendChild(d); });
+  const list = el("ul");
+  insights.forEach((t) => list.appendChild(el("li", t)));
+  const mini = (cols, rows) => {
+    const t = el("table");
+    const hr = el("tr");
+    cols.forEach(([label, , n]) => hr.appendChild(el("th", label, n ? "n" : "")));
+    t.appendChild(hr);
+    rows.forEach((r) => { const tr = el("tr"); cols.forEach(([, f, n]) => tr.appendChild(el("td", f(r), n ? "n" : ""))); t.appendChild(tr); });
+    return t;
+  };
+  const grid = el("div", null, "sl-print__grid");
+  const left = el("section"), right = el("section");
+  left.append(el("h2", "Top 5 products by revenue"), mini([["Product", (p) => p.description], ["Revenue", (p) => usd(p.revenue), 1], ["Units", (p) => num(p.units), 1]], A.top_products.slice(0, 5)));
+  right.append(el("h2", "Customer segments (RFM)"), mini([["Segment", (s) => s.rfm_segment], ["Customers", (s) => num(s.customers), 1], ["Revenue share", (s) => pct(s.revenue_share, 1), 1]], A.segments));
+  grid.append(left, right);
+  const lgb = F.summary.find((s) => s.model === "lightgbm"), sn = F.summary.find((s) => s.model === "seasonal_naive");
+  const next = el("section");
+  next.append(el("h2", "Next steps"));
+  const steps = el("ol");
+  [
+    `Keep the ${pct(K.a_class_sku_share)} of products in A class in stock: they make 80% of revenue.`,
+    `Order stock from the weekly forecast: ${pct(lgb.sku_week_wape)} error vs ${pct(sn.sku_week_wape)} for the seasonal-naive baseline.`,
+    (() => { const r = A.segments.find((x) => x.rfm_segment === "At risk"); return r ? `Win back the ${num(r.customers)} "At risk" customers before the autumn peak.` : "Win back lapsed customers before the autumn peak."; })(),
+    `Publish the rewritten product pages: SEO score ${D.seo.store.before.avg_score} → ${D.seo.store.after.avg_score} out of 100.`,
+  ].forEach((t) => steps.appendChild(el("li", t)));
+  next.appendChild(steps);
+  page.append(head, k, el("h2", "What the numbers say"), list, grid, next,
+    el("p", "Data: Online Retail (Chen, Sain, Guo 2012), UCI Machine Learning Repository, CC BY 4.0, doi:10.24432/C5BW33; prices converted to US dollars at monthly Federal Reserve H.10 rates. Demo store and copy generated for this demo. kevinbenii.github.io/shoplens", "sl-print__foot"));
+  $("print-summary")?.remove();
+  document.body.appendChild(page);
+  $("print-btn").disabled = false;
+}
+$("print-btn").addEventListener("click", () => {
+  document.body.classList.add("print-summary");
+  window.print();
+});
+window.addEventListener("afterprint", () => document.body.classList.remove("print-summary"));
 
 // Dashboard tabs: ARIA tab pattern (roles, aria-selected, roving tabindex, arrow/Home/End keys).
 const tabButtons = [...document.querySelectorAll("#tabs button")];
