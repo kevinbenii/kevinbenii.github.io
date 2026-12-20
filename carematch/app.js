@@ -90,6 +90,60 @@ function buildRunSheets() {
   return ids.length;
 }
 
+// Printable weekly summary for an agency manager: KPIs for both plans, coverage by day and
+// each caregiver's scheduled hours against their target, for the plan shown (CP-SAT or greedy).
+function weekSummaryStats(method) {
+  const inst = state.data.instance, plan = state.data.plans[method] || {};
+  const days = inst.days.map((name, d) => {
+    const vs = state.visits.filter((v) => v.day === d);
+    const staffed = vs.filter((v) => plan[v.id]);
+    return { name, visits: vs.length, staffed: staffed.length, unfilled: vs.length - staffed.length,
+      careMin: staffed.reduce((s, v) => s + v.duration, 0) };
+  });
+  const minutes = {};
+  for (const v of state.visits) { const k = plan[v.id]; if (k) minutes[k] = (minutes[k] || 0) + v.duration; }
+  const caregivers = inst.caregivers.map((c) => {
+    const m = minutes[c.id] || 0;
+    return { name: c.name, hours: Math.round(m / 6) / 10, target: Math.round(c.target_minutes / 6) / 10,
+      pct: c.target_minutes ? Math.round((m / c.target_minutes) * 100) : 0 };
+  }).sort((a, b) => b.pct - a.pct || (a.name < b.name ? -1 : 1));
+  return { days, caregivers };
+}
+
+function buildWeekSummary() {
+  const box = document.getElementById("run-sheets");
+  const method = state.method, m = state.data.metrics, label = method === "cpsat" ? "CP-SAT plan" : "greedy plan";
+  const { days, caregivers } = weekSummaryStats(method);
+  const table = (head, rows) => {
+    const t = el("table"), th = el("thead"), hr = el("tr"), tb = el("tbody");
+    head.forEach((h) => hr.append(el("th", { scope: "col" }, h)));
+    th.append(hr);
+    for (const r of rows) { const tr = el("tr"); r.forEach((x) => tr.append(el("td", {}, String(x)))); tb.append(tr); }
+    t.append(th, tb);
+    return t;
+  };
+  const kpi = [
+    ["Visits staffed", `${m.greedy.coverage_pct}% (${m.greedy.filled}/${m.greedy.visits})`, `${m.cpsat.coverage_pct}% (${m.cpsat.filled}/${m.cpsat.visits})`],
+    ["Care hours covered", `${m.greedy.hours_covered_pct}%`, `${m.cpsat.hours_covered_pct}%`],
+    ["Drive minutes per staffed visit", m.greedy.drive_per_visit_min, m.cpsat.drive_per_visit_min],
+    ["Caregivers per client in the week", m.greedy.caregivers_per_client, m.cpsat.caregivers_per_client],
+    ["Caregivers under half their target hours", m.greedy.under_half_target, m.cpsat.under_half_target],
+    ["Language mismatches", m.greedy.language_mismatches, m.cpsat.language_mismatches],
+    ["Hard-rule violations", m.greedy.hard_violations, m.cpsat.hard_violations],
+  ];
+  const sec = (title, ...kids) => { const s = el("section", { class: "rs-sheet" }); s.append(el("h2", {}, title), ...kids); return s; };
+  box.replaceChildren(
+    el("h1", {}, `CareMatch weekly summary: ${label}`),
+    el("p", { class: "rs-note" }, `${state.visits.length} visits, ${caregivers.length} caregivers, ${Object.keys(state.cl).length} clients. Demo with synthetic data only. No real clients or caregivers.`),
+    sec("Plan quality: greedy baseline vs CP-SAT", table(["Measure", "Greedy", "CP-SAT"], kpi)),
+    sec(`Coverage by day (${label})`, table(["Day", "Visits", "Staffed", "Unfilled", "Care hours"],
+      days.map((d) => [d.name, d.visits, d.staffed, d.unfilled, Math.round(d.careMin / 6) / 10]))),
+    sec(`Caregiver hours vs target (${label})`, table(["Caregiver", "Scheduled hours", "Target hours", "Of target"],
+      caregivers.map((c) => [c.name, c.hours, c.target, `${c.pct}%`]))),
+  );
+  return days.length;
+}
+
 function downloadText(name, text) {
   const url = URL.createObjectURL(new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" }));
   const a = el("a", { href: url, download: name });
@@ -165,6 +219,11 @@ function buildControls() {
   document.getElementById("callout-reset").addEventListener("click", () => { state.callout = null; render(); });
   document.getElementById("day-print").addEventListener("click", () => {
     buildRunSheets();
+    document.body.classList.add("print-sheets");
+    window.print();
+  });
+  document.getElementById("week-print").addEventListener("click", () => {
+    buildWeekSummary();
     document.body.classList.add("print-sheets");
     window.print();
   });
