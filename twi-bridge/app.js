@@ -80,6 +80,40 @@
       copied.textContent = 'Link is in the address bar. Copy it from there.';
     }
   });
+  // Printable practice sheet: the text as typed, with ɛ/ɔ, and in keyboard form, plus lines to copy it out by hand.
+  // Built with textContent only and appended to <body> just for printing; removed again after printing.
+  function buildSheet() {
+    const typed = clean(input.value).trim();
+    const sheet = document.createElement('section');
+    sheet.className = 'sp-sheet';
+    sheet.id = 'sp-sheet';
+    const add = (tag, text, cls) => { const n = document.createElement(tag); n.textContent = text; if (cls) n.className = cls; sheet.append(n); return n; };
+    add('h1', 'Twi spelling practice');
+    add('p', 'Twi Bridge spelling helper \u00b7 kevinbenii.github.io/twi-bridge', 'sp-sheet-note');
+    add('h2', 'As typed');
+    add('p', typed, 'sp-sheet-text');
+    add('h2', 'With Twi letters (\u025b, \u0254)');
+    add('p', normalize(typed), 'sp-sheet-text');
+    add('h2', 'Keyboard form (\u025b\u2192e, \u0254\u2192o)');
+    add('p', fold(typed), 'sp-sheet-text');
+    add('h2', 'Copy it out with \u025b and \u0254');
+    for (let i = 0; i < 4; i++) add('div', '', 'sp-sheet-line');
+    add('p', 'Letters: \u025b sounds like the e in "bed"; \u0254 sounds like the aw in "law". Capitals: \u0190, \u0186.', 'sp-sheet-note');
+    return sheet;
+  }
+  function cleanupPrint() {
+    document.body.classList.remove('print-sheet');
+    $('sp-sheet')?.remove();
+  }
+  $('sp-print').addEventListener('click', () => {
+    if (!clean(input.value).trim()) { copied.textContent = 'Type some Twi first.'; return; }
+    cleanupPrint();
+    document.body.append(buildSheet());
+    document.body.classList.add('print-sheet');
+    copied.textContent = '';
+    window.print();
+  });
+  window.addEventListener('afterprint', cleanupPrint);
   function loadFromHash() {
     const t = textFromHash(location.hash);
     if (t === null) return false;

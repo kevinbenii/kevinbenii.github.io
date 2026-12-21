@@ -34,3 +34,15 @@ tr.ours td{background:var(--kb-accent-soft)}
 .sp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .sp-head .sp-label{margin:0}
 .sp-copied{margin:6px 0 0;min-height:1.2em}
+
+/* Printable practice sheet: only in print, after "Print practice sheet" */
+.sp-sheet{display:none}
+@media print{
+body.print-sheet>*:not(.sp-sheet){display:none!important}
+body.print-sheet .sp-sheet{display:block;color:#000;background:#fff;font-size:12pt}
+.sp-sheet h1{font-size:18pt;margin:0 0 4pt}
+.sp-sheet h2{font-size:12pt;margin:14pt 0 4pt}
+.sp-sheet-text{font-size:15pt;line-height:1.5;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.sp-sheet-note{font-size:9pt;margin:0 0 8pt}
+.sp-sheet-line{border-bottom:1px solid #666;height:26pt}
+}
