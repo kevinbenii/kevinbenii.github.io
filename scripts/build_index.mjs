@@ -50,10 +50,13 @@ for (const p of projects) if (p.featured) p.flip = featuredSeen++ % 2 === 1
 
 
 const experience = [
-  { when: 'Sep 2026 – Present', role: 'Web Development Intern', org: 'Blue Safe Homecare LLC', where: 'Conway, SC', tag: 'Internship',
-    points: ['Design, build and refine front-end pages and UI components in HTML, CSS and JavaScript for a homecare startup’s website, testing changes before production.',
-      'Research and recommend design alternatives, then implement the coding changes to front-end pages and UI elements.',
-      'Work with developers on mobile-responsive layouts that work across phones, tablets and desktops.'] },
+  { when: 'Dec 2026 – Present', role: 'AI Strategy Intern', org: 'Blue Safe Homecare', where: 'Conway, SC · Remote', tag: 'Internship',
+    points: ['Helped design the strategy for our AI product while leading design on the demo website.',
+      'Designed the landing page and led the full product demo, including the demo script and video.',
+      'Helped design the product dashboard that guides users through the AI call process.'] },
+  { when: 'Sep 2026 – Dec 2026', role: 'Web Developer', org: 'Blue Safe Homecare', where: 'Conway, SC · Remote', tag: 'Internship',
+    points: ['Built and maintained the company website’s front end using HTML, CSS and JavaScript.',
+      'Made the site mobile-friendly so clients can use it on any device.'] },
   { when: 'Jan 2026 – Present', role: 'Co-Founder and Web Developer', org: 'Webs by Ward', where: 'Raleigh, NC', tag: 'Founder',
     points: ['Build fast, custom websites and Shopify stores for small businesses, handling development, design and client relationships.',
       'Launched 5 Shopify storefronts for sneaker, streetwear and luxury resale startups (including EZ Flips NC and Suave Sneaks), bringing in $1,250+ in project revenue and $40 a month in recurring revenue.',
@@ -211,11 +214,11 @@ const html = `<!doctype html>
           <dl class="pf-facts">
             <div><dt>Projects</dt><dd>${projects.length}</dd></div>
             <div><dt>Live demos</dt><dd>${liveCount}</dd></div>
-            <div><dt>GPA</dt><dd>3.5</dd></div>
+            <div><dt>GPA</dt><dd>3.6</dd></div>
             <div><dt>Graduating</dt><dd>May 2029</dd></div>
           </dl>
           <ul class="pf-snapshot__list">
-            <li><strong>Now</strong> Web Development Intern, Blue Safe Homecare</li>
+            <li><strong>Now</strong> AI Strategy Intern, Blue Safe Homecare</li>
             <li><strong>Founder</strong> Webs by Ward, 5 Shopify stores launched</li>
             <li><strong>Award</strong> ArcGIS Online Competition, Top 4 in SC</li>
             <li><strong>Certified</strong> Google AI Professional · Anthropic AI Fluency</li>
@@ -294,7 +297,7 @@ const html = `<!doctype html>
           <h3>University of South Carolina</h3>
           <p class="pf-exp__org">Molinaroli College of Engineering and Computing · Columbia, SC</p>
           <p><strong>B.S. Computer Information Systems</strong>, minor in Business Information Management</p>
-          <p class="pf-edu__meta"><span>Expected May 2029</span><span>GPA 3.5 / 4.0</span></p>
+          <p class="pf-edu__meta"><span>Expected May 2029</span><span>GPA 3.6 / 4.0</span></p>
           <h4>Relevant coursework</h4>
           <ul class="pf-stack">${coursework.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
         </div>
