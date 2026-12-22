@@ -326,7 +326,6 @@ const html = `<!doctype html>
     <section class="pf-contact" id="contact" aria-labelledby="contact-title">
       <div class="kb-container">
         <h2 id="contact-title">Hiring for an internship?</h2>
-        <p>I am seeking internships in AI strategy, technology consulting, data analytics and software engineering. Email me or message me on LinkedIn.</p>
         <div class="pf-hero__actions">
           <a class="kb-btn kb-btn--primary" href="mailto:kevinbeni326@gmail.com">Email me</a>
           <a class="kb-btn kb-btn--secondary" href="${RESUME}" download type="application/pdf">${DL}Download resume</a>
