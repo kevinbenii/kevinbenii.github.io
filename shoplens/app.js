@@ -182,6 +182,7 @@ function render(D) {
     { label: "Forecast units, w/c " + (F.next_week[0] || {}).week_start, key: "forecast_units", num: 1, fmt: (v) => num(v) },
     { label: "Last week (actual)", key: "last_week_units", num: 1, fmt: (v) => num(v) },
   ], F.next_week.slice(0, 12));
+  buildReorder(F, lgb);
 
   // Customers
   chart("ch-seg", {
@@ -301,6 +302,69 @@ function render(D) {
     { label: "Product", key: "title" }, { label: "Score", key: "score", num: 1 },
     { label: "Issues", key: "issues", fmt: (v) => v.map((i) => i.check.replaceAll("_", " ")).join(", ") || "none" },
   ], S.demo_boutique.audits);
+}
+
+// Reorder planner: units to order = forecast plus safety stock, minus what is on hand, rounded up.
+// Stock counts are typed by the visitor, kept in this page only and never saved or sent.
+const MAX_STOCK = 1e6;
+function parseStock(v) {
+  const s = String(v ?? "").trim();
+  if (!s) return 0;
+  return /^\d{1,7}$/.test(s) && Number(s) <= MAX_STOCK ? Number(s) : null;
+}
+function orderUnits(forecast, buffer, stock) {
+  return Math.max(0, Math.ceil(Number((forecast * (1 + buffer) - stock).toFixed(6))));
+}
+function buildReorder(F, model) {
+  const items = F.next_week.slice(0, 12);
+  if (!items.length) return;
+  $("ro-note").textContent = `Type the units you have on hand to see what to order for the week of ${items[0].week_start}. Blank counts as zero. ` +
+    `In backtests the forecast was off by ${pct(model.sku_week_wape)} per product and week and ran ${pct(Math.abs(model.bias))} ${model.bias < 0 ? "low" : "high"} overall, so keep some safety stock.`;
+  const t = $("reorder"), buffer = $("ro-buffer");
+  t.replaceChildren();
+  const head = el("tr");
+  [["Product"], ["Forecast units", 1], ["On hand", 1], ["Order", 1]].forEach(([label, n]) => {
+    const th = el("th", label, n ? "n" : "");
+    th.scope = "col";
+    head.appendChild(th);
+  });
+  t.appendChild(head);
+  const rows = items.map((p) => {
+    const input = el("input", null, "ro-input");
+    input.type = "text";
+    input.inputMode = "numeric";
+    input.maxLength = 7;
+    input.placeholder = "0";
+    input.autocomplete = "off";
+    input.setAttribute("aria-label", "Units on hand: " + p.description);
+    const out = el("td", "", "n ro-order"), cell = el("td", null, "n"), tr = el("tr");
+    cell.appendChild(input);
+    tr.append(el("td", p.description), el("td", num(p.forecast_units), "n"), cell, out);
+    t.appendChild(tr);
+    return { p, input, out };
+  });
+  const update = () => {
+    const b = Number(buffer.value);
+    let total = 0, bad = 0;
+    const data = rows.map(({ p, input, out }) => {
+      const stock = parseStock(input.value);
+      input.setAttribute("aria-invalid", String(stock === null));
+      const order = stock === null ? null : orderUnits(p.forecast_units, b, stock);
+      if (order === null) bad += 1; else total += order;
+      out.textContent = order === null ? "–" : num(order);
+      return { sku: p.stock_code, product: p.description, forecast: Math.round(p.forecast_units), buffer: b, stock, order };
+    });
+    $("ro-total").textContent = `Order ${num(total)} units in total.` + (bad ? ` ${bad} ${bad === 1 ? "row needs" : "rows need"} a whole number from 0 to ${num(MAX_STOCK)}.` : "");
+    tableData.reorder = {
+      cols: [{ label: "SKU", key: "sku" }, { label: "Product", key: "product" }, { label: "Forecast units", key: "forecast", num: 1 },
+        { label: "Safety stock share", key: "buffer", num: 1 }, { label: "On hand", key: "stock", num: 1 }, { label: "Order units", key: "order", num: 1 }],
+      rows: data,
+    };
+  };
+  rows.forEach(({ input }) => input.addEventListener("input", update));
+  buffer.addEventListener("change", update);
+  update();
+  addCsvButton("reorder");
 }
 
 // One-page printable store summary (Overview > Print summary). Hidden on screen; built with

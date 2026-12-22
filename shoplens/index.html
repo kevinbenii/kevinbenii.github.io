@@ -66,19 +66,27 @@
     <div class="card">
       <h3>Next-week demand forecast, backtested</h3>
       <p class="muted" id="fc-note"></p>
-      <table id="fc-summary"></table>
+      <div class="scroll"><table id="fc-summary"></table></div>
     </div>
     <div class="grid2">
       <div class="card"><h3>Weekly units, top SKUs: actual vs forecast</h3><canvas id="ch-fc"></canvas></div>
       <div class="card"><h3>SKU-day WAPE by backtest week (lower is better)</h3><canvas id="ch-folds"></canvas></div>
     </div>
-    <div class="card"><h3>Forecast for the week after the data ends</h3><table id="fc-next"></table></div>
+    <div class="card"><h3>Forecast for the week after the data ends</h3><div class="scroll"><table id="fc-next"></table></div></div>
+    <div class="card"><h3>Reorder planner</h3>
+      <p class="muted" id="ro-note"></p>
+      <label class="sl-pick" for="ro-buffer">Safety stock
+        <select id="ro-buffer" class="kb-select"><option value="0">None</option><option value="0.2" selected>20% on top of the forecast</option><option value="0.5">50% on top of the forecast</option><option value="1">100% on top of the forecast</option></select>
+      </label>
+      <div class="scroll"><table id="reorder"></table></div>
+      <p id="ro-total" class="ro-total" role="status"></p>
+    </div>
   </section>
 
   <section id="customers" class="tab">
     <div class="grid2">
       <div class="card"><h3>RFM segments</h3><canvas id="ch-seg"></canvas></div>
-      <div class="card"><h3>Segment detail</h3><table id="seg-table"></table></div>
+      <div class="card"><h3>Segment detail</h3><div class="scroll"><table id="seg-table"></table></div></div>
     </div>
     <div class="card"><h3>Cohort retention (share of each first-order month that ordered again)</h3>
       <div class="scroll"><table id="cohort" class="heat"></table></div></div>

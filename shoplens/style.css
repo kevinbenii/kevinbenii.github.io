@@ -78,3 +78,11 @@ canvas { max-width: 100%; }
   .sl-print th, .sl-print td { padding: 3px 6px; }
   .sl-print__foot { margin-top: 12px; border-top: 1px solid #bbb; padding-top: 6px; }
 }
+
+/* Reorder planner */
+.ro-input { width: 92px; min-height: 36px; padding: 4px 8px; border: 1px solid var(--kb-line); border-radius: var(--kb-r-sm); background: var(--kb-surface); color: inherit; font: inherit; text-align: right; font-variant-numeric: tabular-nums; }
+.ro-input:focus-visible { outline: 2px solid var(--kb-accent); outline-offset: 1px; }
+.ro-input[aria-invalid="true"] { border-color: var(--kb-bad); }
+.ro-order { font-weight: 700; }
+.ro-total { margin: var(--kb-s3) 0 0; font-weight: 600; }
+#reorder td { vertical-align: middle; }

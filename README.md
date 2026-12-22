@@ -58,7 +58,7 @@ ShopLens, CareMatch, Twi Bridge and FeeLine run as static pages from this reposi
 
 | Demo | What it shows |
 |---|---|
-| [ShopLens](https://kevinbeni.vercel.app/shoplens/) | Store analytics, demand forecast, customer segments, SEO audit and product copy, precomputed from the UCI Online Retail dataset (CC BY 4.0) |
+| [ShopLens](https://kevinbeni.vercel.app/shoplens/) | Store analytics, demand forecast with a reorder planner, customer segments, SEO audit and product copy, precomputed from the UCI Online Retail dataset (CC BY 4.0) |
 | [CareMatch](https://kevinbeni.vercel.app/carematch/) | A week of caregiver schedules from OR-Tools CP-SAT vs a greedy dispatcher, plus a callout re-planning drill. All data is synthetic |
 | [Twi Bridge](https://kevinbeni.vercel.app/twi-bridge/) | English and Twi translation benchmark with 95% confidence intervals, and an in-browser Twi spelling helper |
 | [FeeLine](https://kevinbeni.vercel.app/feeline/) | Football transfer fee tracker: the 50 biggest fees, world-record history since 1893, the women's market and a leave-one-out tested fee model. Data adapted from Wikipedia (CC BY-SA 4.0) |
