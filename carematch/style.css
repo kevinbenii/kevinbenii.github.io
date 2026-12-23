@@ -94,3 +94,9 @@ td.win { color: var(--kb-good); font-weight: 700; }
   .rs-sheet table { width: 100%; border-collapse: collapse; }
   .rs-sheet th, .rs-sheet td { text-align: left; border-bottom: 0.5pt solid #999; padding: 2pt 4pt; }
 }
+
+.why:not(:empty) { margin-top: var(--kb-s4); }
+.why h3 { margin: 0 0 4px; font-size: var(--kb-text-base, 1rem); }
+.why p { margin: 0 0 8px; }
+.why ul { margin: 0; padding-left: 1.2rem; font-size: var(--kb-text-sm); }
+.why li { margin-bottom: 4px; }

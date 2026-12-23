@@ -376,6 +376,61 @@ function renderTimeline(dayPlan) {
     `${state.method === "cpsat" ? "CP-SAT" : "Greedy"}${state.callout ? " re-plan after callout" : " plan"}`;
 }
 
+// Why a visit has no caregiver: each caregiver is counted once, under the first hard rule that
+// stops them in the plan shown. "free" means they could take it as the plan stands.
+const WHY = [
+  ["out", "called out sick"],
+  ["hours", "not working then"],
+  ["skill", "missing a required skill"],
+  ["pref", "ruled out by the client's preferences"],
+  ["busy", "on another visit or can't drive over in time"],
+  ["cap", "at their daily or weekly hour limit"],
+  ["free", "could take it"],
+];
+
+function unfilledReasons(v, dayPlan) {
+  const client = state.cl[v.client_id], end = v.start + v.duration;
+  // Callouts re-plan one day of the CP-SAT week; the other days keep that plan.
+  const week = state.callout ? state.data.plans.cpsat : state.data.plans[state.method];
+  const counts = Object.fromEntries(WHY.map(([key]) => [key, 0]));
+  for (const k of Object.values(state.cg)) {
+    const mine = state.visits.filter((x) => (x.day === v.day ? dayPlan[x.id] : week[x.id]) === k.id);
+    const today = mine.filter((x) => x.day === v.day), win = k.availability[v.day];
+    const minutes = (vs) => vs.reduce((s, x) => s + x.duration, 0) + v.duration;
+    const fits = (x) => {
+      const c = state.cl[x.client_id], drive = travelMinutes([c.lat, c.lon], [client.lat, client.lon]);
+      return x.start + x.duration + drive <= v.start || end + drive <= x.start;
+    };
+    const why = state.callout && state.callout.k === k.id ? "out"
+      : !win || v.start < win[0] || end > win[1] ? "hours"
+      : !(v.required || []).every((s) => k.skills.includes(s)) ? "skill"
+      : (client.gender_pref && client.gender_pref !== k.gender) || client.blocked.includes(k.id) ? "pref"
+      : !today.every(fits) ? "busy"
+      : minutes(today) > k.max_daily_minutes || minutes(mine) > k.max_weekly_minutes ? "cap" : "free";
+    counts[why] += 1;
+  }
+  return counts;
+}
+
+function renderUnfilledWhy(dayPlan) {
+  const box = document.getElementById("unfilled-why");
+  box.replaceChildren();
+  const unfilled = state.visits.filter((v) => v.day === state.day && !dayPlan[v.id]).sort((a, b) => a.start - b.start || (a.id < b.id ? -1 : 1));
+  if (!unfilled.length) return;
+  const total = Object.keys(state.cg).length;
+  const ul = el("ul");
+  for (const v of unfilled) {
+    const counts = unfilledReasons(v, dayPlan);
+    const li = el("li");
+    li.append(el("b", {}, `${state.cl[v.client_id].name}, ${fmtTime(v.start)}\u2013${fmtTime(v.start + v.duration)}`),
+      `${(v.required || []).length ? ` (needs ${v.required.join(", ").replaceAll("_", " ")})` : ""}: ` +
+      WHY.filter(([key]) => counts[key]).map(([key, label]) => `${counts[key]} ${label}`).join(", ") + ".");
+    ul.append(li);
+  }
+  box.append(el("h3", {}, "Why these visits are unfilled"),
+    el("p", { class: "small muted" }, `Each of the ${total} caregivers is counted once, under the first rule that stops them.`), ul);
+}
+
 function renderCalloutPanel() {
   const sel = document.getElementById("callout-k");
   const prev = sel.value;
@@ -452,6 +507,7 @@ function render() {
   renderKpis();
   renderMap(dayPlan);
   renderTimeline(dayPlan);
+  renderUnfilledWhy(dayPlan);
   renderCalloutPanel();
   renderBench();
 }
