@@ -39,6 +39,17 @@
   $('sp-fix').addEventListener('click', () => show(normalize(input.value), 'fix'));
   $('sp-fold').addEventListener('click', () => show(fold(input.value), 'fold'));
   $('sp-ex').addEventListener('click', () => { ex = (ex + 1) % EXAMPLES.length; input.value = EXAMPLES[ex]; show(normalize(input.value), 'fix'); });
+  // Letter keys: put ɛ, ɔ or a capital at the cursor (replacing any selection) and refresh the result.
+  for (const key of $('sp-keys').querySelectorAll('button[data-ch]')) {
+    key.addEventListener('mousedown', (e) => e.preventDefault()); // keep the cursor in the text box
+    key.addEventListener('click', () => {
+      const { selectionStart: from, selectionEnd: to } = input;
+      if (input.value.length - (to - from) + 1 > MAX) { copied.textContent = 'The text box is full.'; return; }
+      input.setRangeText(key.dataset.ch, from, to, 'end');
+      input.focus();
+      show(normalize(input.value), 'fix');
+    });
+  }
   // Copy only the result text (no note). Falls back to selecting it when the clipboard is unavailable.
   $('sp-copy').addEventListener('click', async () => {
     if (!lastOut) { copied.textContent = 'Nothing to copy yet.'; return; }

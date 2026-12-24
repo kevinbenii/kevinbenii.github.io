@@ -46,3 +46,7 @@ body.print-sheet .sp-sheet{display:block;color:#000;background:#fff;font-size:12
 .sp-sheet-note{font-size:9pt;margin:0 0 8pt}
 .sp-sheet-line{border-bottom:1px solid #666;height:26pt}
 }
+
+/* Letter keys above the helper buttons */
+.sp-keys{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:var(--kb-s2)}
+.sp-keys .kb-btn{min-width:44px;font-size:1.1rem}

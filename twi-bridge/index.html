@@ -34,6 +34,11 @@ Every system is re-scored with one protocol: sacreBLEU 2.x defaults and a 1,000-
 <p class="small">Twi uses two letters most keyboards lack, ɛ and ɔ, so people type look-alikes (Greek ε, the ↄ sign) or plain e and o. The benchmark above folds them to compare systems fairly. This helper applies the same rules in your browser: nothing you type leaves this page unless you copy a share link and send it yourself.</p>
 <label class="sp-label" for="sp-in">Twi text <span class="small">(up to 2,000 characters)</span></label>
 <textarea id="sp-in" class="sp-in" rows="3" maxlength="2000" spellcheck="false">Εte sεn? Me din de Kevin. Mepε sε mesua Twi.</textarea>
+<div class="sp-keys" id="sp-keys" role="group" aria-label="Insert a Twi letter"><span class="small">Insert:</span>
+<button type="button" class="kb-btn kb-btn--secondary kb-btn--sm" data-ch="ɛ" aria-label="Small open e, ɛ">ɛ</button>
+<button type="button" class="kb-btn kb-btn--secondary kb-btn--sm" data-ch="ɔ" aria-label="Small open o, ɔ">ɔ</button>
+<button type="button" class="kb-btn kb-btn--secondary kb-btn--sm" data-ch="Ɛ" aria-label="Capital open e, Ɛ">Ɛ</button>
+<button type="button" class="kb-btn kb-btn--secondary kb-btn--sm" data-ch="Ɔ" aria-label="Capital open o, Ɔ">Ɔ</button></div>
 <div class="sp-row"><button type="button" class="kb-btn kb-btn--primary kb-btn--sm" id="sp-fix">Fix look-alike letters</button>
 <button type="button" class="kb-btn kb-btn--secondary kb-btn--sm" id="sp-fold">Show keyboard form (ɛ→e, ɔ→o)</button>
 <button type="button" class="kb-btn kb-btn--secondary kb-btn--sm" id="sp-ex">Load another example</button>
