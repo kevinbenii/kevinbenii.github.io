@@ -88,6 +88,19 @@
       <div class="card"><h3>RFM segments</h3><canvas id="ch-seg"></canvas></div>
       <div class="card"><h3>Segment detail</h3><div class="scroll"><table id="seg-table"></table></div></div>
     </div>
+    <div class="card"><h3>Win-back planner</h3>
+      <p class="muted" id="wb-note"></p>
+      <div class="wb-picks">
+        <label class="sl-pick" for="wb-rate">Customers who come back
+          <select id="wb-rate" class="kb-select"><option value="0.02">2%</option><option value="0.05" selected>5%</option><option value="0.1">10%</option><option value="0.2">20%</option></select>
+        </label>
+        <label class="sl-pick" for="wb-discount">Discount you offer
+          <select id="wb-discount" class="kb-select"><option value="0">None</option><option value="0.1" selected>10%</option><option value="0.15">15%</option><option value="0.2">20%</option><option value="0.3">30%</option></select>
+        </label>
+      </div>
+      <div class="scroll"><table id="winback"></table></div>
+      <p id="wb-total" class="ro-total" role="status"></p>
+    </div>
     <div class="card"><h3>Cohort retention (share of each first-order month that ordered again)</h3>
       <div class="scroll"><table id="cohort" class="heat"></table></div></div>
   </section>

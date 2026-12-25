@@ -198,6 +198,7 @@ function render(D) {
     { label: "Revenue share", key: "revenue_share", num: 1, fmt: (v) => pct(v, 1) },
     { label: "Avg orders", key: "avg_orders", num: 1 }, { label: "Days since last order", key: "avg_recency_days", num: 1 },
   ], A.segments);
+  buildWinback(A.segments);
   const cohorts = [...new Set(A.cohorts.map((c) => c.cohort_month))];
   const maxM = Math.max(...A.cohorts.map((c) => c.months_since));
   const ct = $("cohort");
@@ -365,6 +366,40 @@ function buildReorder(F, model) {
   buffer.addEventListener("change", update);
   update();
   addCsvButton("reorder");
+}
+
+// Win-back planner: what one returning order per customer would be worth, by lapsed segment.
+// The return rate is the visitor's assumption; only segment sizes and order values come from the data.
+const WINBACK_SEGMENTS = ["At risk", "Needs attention", "Hibernating"];
+function winbackRows(segments, rate, discount) {
+  return WINBACK_SEGMENTS.map((name) => segments.find((s) => s.rfm_segment === name))
+    .filter((s) => s && s.customers > 0 && s.avg_orders > 0)
+    .map((s) => {
+      const order = s.revenue / (s.customers * s.avg_orders);
+      const back = Math.round(s.customers * rate);
+      return { segment: s.rfm_segment, customers: s.customers, recency: s.avg_recency_days, order: Math.round(order), back, revenue: Math.round(back * order * (1 - discount)) };
+    });
+}
+function buildWinback(segments) {
+  const rate = $("wb-rate"), discount = $("wb-discount");
+  $("wb-note").textContent = "Estimate what a win-back email could bring in from customers who have gone quiet. Pick the share you expect to return: it is your assumption, not a prediction. " +
+    "Each returning customer is counted for one order at their segment's average order value. The same share is used for every segment, but customers who left long ago are usually harder to win back.";
+  const update = () => {
+    const rows = winbackRows(segments, Number(rate.value), Number(discount.value));
+    table("winback", [
+      { label: "Segment", key: "segment" }, { label: "Customers", key: "customers", num: 1, fmt: (v) => num(v) },
+      { label: "Days since last order", key: "recency", num: 1, fmt: (v) => num(v) },
+      { label: "Average order (USD)", key: "order", num: 1, fmt: (v) => usd(v) },
+      { label: "Come back", key: "back", num: 1, fmt: (v) => num(v) },
+      { label: "Revenue after discount (USD)", key: "revenue", num: 1, fmt: (v) => usd(v) },
+    ], rows);
+    const sum = (k) => rows.reduce((t, r) => t + r[k], 0);
+    const back = sum("back"), revenue = sum("revenue");
+    $("wb-total").textContent = back ? `${num(back)} returning customers would bring in about ${usd(revenue)}, or ${usd(revenue / back)} each.` : "";
+  };
+  rate.addEventListener("change", update);
+  discount.addEventListener("change", update);
+  update();
 }
 
 // One-page printable store summary (Overview > Print summary). Hidden on screen; built with

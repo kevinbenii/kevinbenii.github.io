@@ -86,3 +86,7 @@ canvas { max-width: 100%; }
 .ro-order { font-weight: 700; }
 .ro-total { margin: var(--kb-s3) 0 0; font-weight: 600; }
 #reorder td { vertical-align: middle; }
+
+/* Win-back planner */
+.wb-picks { display: flex; flex-wrap: wrap; gap: 0 var(--kb-s5); }
+.wb-picks .kb-select { flex: 0 0 auto; }
