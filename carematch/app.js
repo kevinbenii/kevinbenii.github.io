@@ -431,6 +431,66 @@ function renderUnfilledWhy(dayPlan) {
     el("p", { class: "small muted" }, `Each of the ${total} caregivers is counted once, under the first rule that stops them.`), ul);
 }
 
+// Where one more caregiver would help most: for each day of the plan shown, the most unfilled visits
+// a single new hire could take, one after another, with driving time and the daily hour limit.
+// The hire is assumed free all day and to have the skills those visits need. Clients who ask for a
+// female or male caregiver are never mixed on one hire's run.
+const HIRE_MAX_MINUTES = 600;
+
+function bestHireRun(visits, driveTime) {
+  const vs = [...visits].sort((a, b) => a.start - b.start || (a.id < b.id ? -1 : 1));
+  let best = { visits: [], minutes: 0 };
+  const better = (n, minutes) => n > best.visits.length || (n === best.visits.length && minutes > best.minutes);
+  const walk = (i, run, minutes) => {
+    if (better(run.length, minutes)) best = { visits: run, minutes };
+    if (run.length + vs.length - i < best.visits.length) return;
+    for (let j = i; j < vs.length; j++) {
+      const v = vs[j], last = run[run.length - 1];
+      if (minutes + v.duration > HIRE_MAX_MINUTES) continue;
+      if (last && last.start + last.duration + driveTime(last, v) > v.start) continue;
+      walk(j + 1, [...run, v], minutes + v.duration);
+    }
+  };
+  walk(0, [], 0);
+  return best;
+}
+
+function hiringGaps(method) {
+  const plan = state.data.plans[method] || {}, client = (v) => state.cl[v.client_id];
+  const drive = (a, b) => travelMinutes([client(a).lat, client(a).lon], [client(b).lat, client(b).lon]);
+  return state.data.instance.days.map((day, d) => {
+    const open = state.visits.filter((v) => v.day === d && !plan[v.id]);
+    const runs = ["F", "M"].map((g) => ({ gender: g, ...bestHireRun(open.filter((v) => !client(v).gender_pref || client(v).gender_pref === g), drive) }));
+    const run = runs[1].visits.length > runs[0].visits.length ? runs[1] : runs[0];
+    return { day, open: open.length, visits: run.visits, minutes: run.minutes,
+      gender: run.visits.some((v) => client(v).gender_pref) ? run.gender : null,
+      skills: [...new Set(run.visits.flatMap((v) => v.required || []))].sort() };
+  }).filter((r) => r.open).sort((a, b) => b.visits.length - a.visits.length || b.minutes - a.minutes);
+}
+
+function renderHiring() {
+  const box = document.getElementById("hiring"), rows = hiringGaps(state.method);
+  const label = state.method === "cpsat" ? "CP-SAT plan" : "greedy plan";
+  box.replaceChildren();
+  if (!rows.length) { box.append(el("p", {}, `Every visit in the ${label} has a caregiver.`)); return; }
+  const top = rows[0], open = rows.reduce((s, r) => s + r.open, 0);
+  box.append(el("p", {}, `The ${label} leaves ${open} visits unfilled this week. One more caregiver on ${top.day} would help most: they could take ${top.visits.length} of that day's ${top.open}.`));
+  const table = el("table"), head = el("tr"), thead = el("thead"), body = el("tbody");
+  ["Day", "Unfilled", "One hire could take", "Visit times", "Skills needed"].forEach((h, i) => head.append(el("th", { scope: "col", class: i === 1 || i === 2 ? "num" : "" }, h)));
+  thead.append(head);
+  for (const r of rows) {
+    const tr = el("tr");
+    const needs = [...r.skills.map((s) => s.replaceAll("_", " ")), ...(r.gender ? [`${r.gender === "F" ? "female" : "male"} caregiver (client preference)`] : [])];
+    tr.append(el("td", {}, r.day), el("td", { class: "num" }, String(r.open)), el("td", { class: "num" }, String(r.visits.length)),
+      el("td", {}, r.visits.map((v) => `${fmtTime(v.start)}\u2013${fmtTime(v.start + v.duration)}`).join(", ")), el("td", {}, needs.join(", ") || "none"));
+    body.append(tr);
+  }
+  table.append(thead, body);
+  const wrap = el("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": "Hiring gaps by day" });
+  wrap.append(table);
+  box.append(wrap, el("p", { class: "small muted" }, "Assumes the new caregiver is free all day, has the skills listed and works at most 10 hours. Driving time between visits is included. The rest of the plan stays as it is; planning the week again could do better."));
+}
+
 function renderCalloutPanel() {
   const sel = document.getElementById("callout-k");
   const prev = sel.value;
@@ -508,6 +568,7 @@ function render() {
   renderMap(dayPlan);
   renderTimeline(dayPlan);
   renderUnfilledWhy(dayPlan);
+  renderHiring();
   renderCalloutPanel();
   renderBench();
 }
