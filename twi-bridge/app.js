@@ -18,13 +18,58 @@
     const letters = Array.from(t).filter((c) => /\p{L}/u.test(c));
     return letters.length ? letters.filter((c) => SPECIAL.has(c)).length / letters.length : 0;
   };
+  // Common words that nearly always take ɛ or ɔ, keyed by how they look on a plain keyboard. Chosen by hand and kept only
+  // when at least 85% of uses in the MAFAND-MT training text have this spelling; ambiguous ones (den, sen, wope) are out.
+  const WORDS = new Map(('eye:ɛyɛ ete:ɛte ono:ɔno eno:ɛno ena:ɛna mepe:mepɛ ope:ɔpɛ yepe:yɛpɛ odo:ɔdɔ yefre:yɛfrɛ mesre:mesrɛ kyerew:kyerɛw '
+    + 'okyena:ɔkyena obaa:ɔbaa obarima:ɔbarima ohene:ɔhene se:sɛ won:wɔn ye:yɛ yen:yɛn ewo:ɛwɔ asem:asɛm oman:ɔman aye:ayɛ ese:ɛsɛ kyere:kyerɛ ode:ɔde '
+    + 'senea:sɛnea nsem:nsɛm pe:pɛ nye:nyɛ yede:yɛde bone:bɔne owo:ɔwɔ oye:ɔyɛ ema:ɛma kese:kɛse ntem:ntɛm hwe:hwɛ ebeye:ɛbɛyɛ yewo:yɛwɔ mmoden:mmɔden '
+    + 'okaa:ɔkaa kooto:kɔɔto okwan:ɔkwan nneema:nneɛma ohwe:ɔhwɛ eda:ɛda efa:ɛfa eka:ɛka oka:ɔka ote:ɔte').split(' ').map((w) => w.split(':')));
+  const WORD = /[\p{L}\p{M}\p{N}_]+/gu;
+  // Same capitals as typed: Eye -> Ɛyɛ, EYE -> ƐYƐ. Spellings have the same length, letter for letter.
+  const likeTyped = (typed, twi) => Array.from(twi, (c, i) => (typed[i] !== typed[i].toLowerCase() ? c.toUpperCase() : c)).join('');
+  // Words in the text that are on the list, in order of first use: [{ from, to, count }].
+  function wordHints(text) {
+    const found = new Map();
+    for (const [w] of text.matchAll(WORD)) {
+      const from = w.toLowerCase();
+      if (WORDS.has(from)) found.set(from, (found.get(from) || 0) + 1);
+    }
+    return [...found].map(([from, count]) => ({ from, to: WORDS.get(from), count }));
+  }
+  const applyHints = (text, picked) => text.replace(WORD, (w) => (picked.has(w.toLowerCase()) ? likeTyped(w, WORDS.get(w.toLowerCase())) : w));
   const $ = (id) => document.getElementById(id);
   const input = $('sp-in'), res = $('sp-res'), note = $('sp-note');
   if (!input) return;
   let ex = 0;
   const copied = $('sp-copied');
   let lastOut = '';
+  const hintBox = $('sp-hints'), hintList = $('sp-hint-list');
+  function useHints(picked) {
+    const n = wordHints(input.value).filter((h) => picked.has(h.from)).reduce((sum, h) => sum + h.count, 0);
+    input.value = applyHints(input.value, picked);
+    show(normalize(input.value), 'fix');
+    copied.textContent = `${n} word${n === 1 ? '' : 's'} changed.`;
+    (hintList.querySelector('button') || $('sp-copy')).focus(); // the pressed button is gone
+  }
+  function showHints() {
+    const hints = wordHints(input.value);
+    hintBox.hidden = hints.length === 0;
+    const button = (text, label, picked) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'kb-btn kb-btn--secondary kb-btn--sm';
+      b.textContent = text;
+      if (label) b.setAttribute('aria-label', label);
+      b.addEventListener('click', () => useHints(picked));
+      return b;
+    };
+    const buttons = hints.map((h) => button(`${h.from} \u2192 ${h.to}${h.count > 1 ? ` (${h.count})` : ''}`, `Change ${h.from} to ${h.to}`, new Set([h.from])));
+    if (hints.length > 1) buttons.push(button('Change all', 'Change all suggested words', new Set(hints.map((h) => h.from))));
+    hintList.replaceChildren(...buttons);
+  }
+  input.addEventListener('input', showHints);
   function show(out, mode) {
+    showHints();
     lastOut = out || '';
     copied.textContent = '';
     res.textContent = out || '(empty)';

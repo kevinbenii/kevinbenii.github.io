@@ -50,3 +50,8 @@ body.print-sheet .sp-sheet{display:block;color:#000;background:#fff;font-size:12
 /* Letter keys above the helper buttons */
 .sp-keys{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:var(--kb-s2)}
 .sp-keys .kb-btn{min-width:44px;font-size:1.1rem}
+
+/* Suggested words */
+.sp-hints{margin:0 0 var(--kb-s3)}
+.sp-hints .sp-keys{margin:0 0 6px}
+.sp-hints .sp-keys .kb-btn{font-size:1rem}
