@@ -148,6 +148,8 @@ function render(D) {
     options: { indexAxis: "y", plugins: { legend: { display: false } } },
   });
 
+  buildWeekdays(A.daily);
+
   // Forecast
   $("fc-note").textContent = `Top ${F.skus} SKUs by revenue, daily units, forecast 7 days ahead from each Monday. ` +
     `${F.folds} rolling weekly origins; every model only sees data before the origin. WAPE = total absolute error ÷ total units.`;
@@ -303,6 +305,45 @@ function render(D) {
     { label: "Product", key: "title" }, { label: "Score", key: "score", num: 1 },
     { label: "Issues", key: "issues", fmt: (v) => v.map((i) => i.check.replaceAll("_", " ")).join(", ") || "none" },
   ], S.demo_boutique.audits);
+}
+
+// Orders by day of the week, Monday first. The median is used because a few very large orders
+// would pull an average up. Days without any order are not in the data, so they are not counted.
+const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+function median(values) {
+  const v = [...values].sort((a, b) => a - b), m = Math.floor(v.length / 2);
+  return v.length ? (v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2) : null;
+}
+function weekdayRows(daily) {
+  const total = daily.reduce((t, d) => t + d.revenue, 0);
+  return WEEKDAYS.map((day, i) => {
+    const days = daily.filter((d) => (new Date(d.order_date + "T00:00:00Z").getUTCDay() + 6) % 7 === i);
+    return {
+      day, days: days.length, orders: median(days.map((d) => d.orders)), revenue: median(days.map((d) => d.revenue)),
+      share: total ? days.reduce((t, d) => t + d.revenue, 0) / total : 0,
+    };
+  });
+}
+function buildWeekdays(daily) {
+  const rows = weekdayRows(daily), open = rows.filter((r) => r.days);
+  if (!open.length) return;
+  const hi = open.reduce((a, b) => (a.revenue >= b.revenue ? a : b)), lo = open.reduce((a, b) => (a.revenue <= b.revenue ? a : b));
+  const closed = rows.filter((r) => !r.days).map((r) => r.day + "s");
+  $("wd-note").textContent = `${hi.day} is the strongest day: a typical one brings in ${usd(hi.revenue)}, ${num(hi.revenue / lo.revenue, 1)}x a typical ${lo.day}. ` +
+    (closed.length ? `The data has no orders on ${closed.join(" or ")}. ` : "") +
+    "Typical means the median day, so a few very large orders do not skew it.";
+  const dash = (f) => (v) => (v === null ? "–" : f(v));
+  table("weekday", [
+    { label: "Day", key: "day" }, { label: "Days with orders", key: "days", num: 1 },
+    { label: "Typical orders", key: "orders", num: 1, fmt: dash((v) => num(v)) },
+    { label: "Typical revenue (USD)", key: "revenue", num: 1, fmt: dash((v) => usd(v)) },
+    { label: "Share of revenue", key: "share", num: 1, fmt: (v) => pct(v, 1) },
+  ], rows, (r) => (r === hi ? "best" : ""));
+  chart("ch-weekday", {
+    type: "bar",
+    data: { labels: open.map((r) => r.day.slice(0, 3)), datasets: [{ label: "Typical revenue (USD)", data: open.map((r) => Math.round(r.revenue)), backgroundColor: BLUE }] },
+    options: { plugins: { legend: { display: false } } },
+  });
 }
 
 // Reorder planner: units to order = forecast plus safety stock, minus what is on hand, rounded up.
