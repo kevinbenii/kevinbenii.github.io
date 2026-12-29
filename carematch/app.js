@@ -228,6 +228,7 @@ function buildControls() {
     window.print();
   });
   window.addEventListener("afterprint", () => document.body.classList.remove("print-sheets"));
+  document.getElementById("continuity-csv").addEventListener("click", () => downloadText(`carematch-continuity-${state.method}.csv`, continuityCsv()));
   document.getElementById("day-csv").addEventListener("click", () => {
     const day = state.data.instance.days[state.day].toLowerCase().replace(/[^a-z0-9]+/g, "-");
     downloadText(`carematch-${day}-${state.method}${state.callout ? "-callout" : ""}.csv`, dayScheduleCsv());
@@ -491,6 +492,57 @@ function renderHiring() {
   box.append(wrap, el("p", { class: "small muted" }, "Assumes the new caregiver is free all day, has the skills listed and works at most 10 hours. Driving time between visits is included. The rest of the plan stays as it is; planning the week again could do better."));
 }
 
+// Continuity of care: how many different caregivers each client sees in the week, and how many of
+// their visits go to the one they see most. Clients with no staffed visit are left out.
+const CONTINUITY_ROWS = 8;
+
+function continuityRows(method) {
+  const plan = state.data.plans[method] || {}, seen = {};
+  for (const v of state.visits) {
+    const k = plan[v.id];
+    if (!k) continue;
+    const c = (seen[v.client_id] = seen[v.client_id] || {});
+    c[k] = (c[k] || 0) + 1;
+  }
+  return Object.entries(seen).map(([id, counts]) => {
+    const ranked = Object.entries(counts).sort((a, b) => b[1] - a[1] || (state.cg[a[0]].name < state.cg[b[0]].name ? -1 : 1));
+    return { id, client: state.cl[id].name, visits: ranked.reduce((s, r) => s + r[1], 0), caregivers: ranked.length,
+      main: state.cg[ranked[0][0]].name, mainVisits: ranked[0][1] };
+  }).sort((a, b) => b.caregivers - a.caregivers || a.mainVisits / a.visits - b.mainVisits / b.visits || (a.client < b.client ? -1 : 1));
+}
+
+function continuityCsv() {
+  const other = state.method === "cpsat" ? "greedy" : "cpsat";
+  const name = { cpsat: "CP-SAT", greedy: "Greedy" };
+  const theirs = Object.fromEntries(continuityRows(other).map((r) => [r.id, r.caregivers]));
+  const head = ["Client", "Staffed visits", "Caregivers in the week", "Main caregiver", "Visits by main caregiver", `Caregivers in the ${name[other]} plan`];
+  const rows = continuityRows(state.method).map((r) => [r.client, r.visits, r.caregivers, r.main, r.mainVisits, theirs[r.id]]);
+  return [head, ...rows].map((r) => r.map(csvCell).join(",")).join("\r\n") +
+    "\r\n\r\n" + csvCell(`CareMatch demo, ${name[state.method]} plan. Synthetic data only; no real people.`) + "\r\n";
+}
+
+function renderContinuity() {
+  const box = document.getElementById("continuity"), other = state.method === "cpsat" ? "greedy" : "cpsat";
+  const label = { cpsat: "CP-SAT plan", greedy: "greedy plan" };
+  const rows = continuityRows(state.method), otherRows = continuityRows(other);
+  const theirs = Object.fromEntries(otherRows.map((r) => [r.id, r.caregivers]));
+  const few = (rs) => rs.filter((r) => r.caregivers <= 2).length;
+  box.replaceChildren(el("p", {}, `In the ${label[state.method]}, ${few(rows)} of ${rows.length} clients see one or two caregivers all week, against ${few(otherRows)} of ${otherRows.length} in the ${label[other]}. These clients see the most different people:`));
+  const table = el("table"), head = el("tr"), thead = el("thead"), body = el("tbody");
+  ["Client", "Staffed visits", "Caregivers", "Sees most", other === "greedy" ? "In greedy plan" : "In CP-SAT plan"].forEach((h, i) => head.append(el("th", { scope: "col", class: [1, 2, 4].includes(i) ? "num" : "" }, h)));
+  thead.append(head);
+  for (const r of rows.slice(0, CONTINUITY_ROWS)) {
+    const tr = el("tr");
+    tr.append(el("td", {}, r.client), el("td", { class: "num" }, String(r.visits)), el("td", { class: "num" }, String(r.caregivers)),
+      el("td", {}, `${r.main} (${r.mainVisits} of ${r.visits})`), el("td", { class: "num" }, theirs[r.id] === undefined ? "\u2014" : String(theirs[r.id])));
+    body.append(tr);
+  }
+  table.append(thead, body);
+  const wrap = el("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": "Clients who see the most caregivers" });
+  wrap.append(table);
+  box.append(wrap, el("p", { class: "small muted" }, `Whole week, before any callout. Unfilled visits are not counted. ${Math.min(CONTINUITY_ROWS, rows.length)} of ${rows.length} clients shown; the download has them all.`));
+}
+
 function renderCalloutPanel() {
   const sel = document.getElementById("callout-k");
   const prev = sel.value;
@@ -569,6 +621,7 @@ function render() {
   renderTimeline(dayPlan);
   renderUnfilledWhy(dayPlan);
   renderHiring();
+  renderContinuity();
   renderCalloutPanel();
   renderBench();
 }
