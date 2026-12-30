@@ -11,6 +11,8 @@ h2{margin:0 0 var(--kb-s3);font-size:var(--kb-text-xl);letter-spacing:-.02em}
 .chart{overflow-x:auto;margin-bottom:var(--kb-s4)}.chart svg{min-width:640px;display:block}
 .chart text{font-family:var(--kb-font);fill:var(--kb-ink-2)}.chart .val{font-weight:650;fill:var(--kb-ink)}
 .bar{fill:#857761}.bar.ours{fill:var(--kb-accent)}.bar.floor{fill:#e2d6bf}.ci{stroke:var(--kb-ink);stroke-width:1.5}
+.csv-btn{margin-top:var(--kb-s3)}
+@media print{.csv-btn{display:none}}
 .table-wrap{overflow-x:auto;border:1px solid var(--kb-line);border-radius:var(--kb-r)}
 table{border-collapse:collapse;width:100%;font-size:var(--kb-text-sm);background:var(--kb-surface)}
 th,td{padding:9px 10px;border-bottom:1px solid var(--kb-line);text-align:left}

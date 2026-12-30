@@ -180,3 +180,40 @@
   window.addEventListener('hashchange', loadFromHash);
   if (!loadFromHash()) show(normalize(input.value), 'fix');
 })();
+
+// "Download CSV" under each benchmark table. Reads the table on the page; nothing is fetched.
+(function () {
+  const SOURCE = 'Source: Twi Bridge benchmark (kevinbenii.github.io/twi-bridge). Scores on 1,500 MAFAND-MT test sentences; 95% CI by bootstrap; chrF and BLEU are 0 to 100.';
+  const quote = (s) => `"${(/^[=+\-@\t\r]/.test(s) ? `'${s}` : s).replaceAll('"', '""')}"`;
+  // "40.77" and "11.5%" become plain numbers, so a spreadsheet can sort and chart them.
+  const cell = (s) => (/^\d+(\.\d+)?%?$/.test(s) ? s.replace('%', '') : quote(s));
+  function toCsv(table) {
+    const [head, ...body] = Array.from(table.rows, (r) => Array.from(r.cells, (c) => c.textContent.trim()));
+    const ci = head.indexOf('95% CI');
+    const split = (cells, parts) => [...cells.slice(0, ci), ...parts, ...cells.slice(ci + 1)];
+    const lines = [
+      [...split(head, ['chrF 95% CI low', 'chrF 95% CI high']).map((h) => (h.endsWith('share') ? `${h} (%)` : h)), 'Baseline built for this benchmark'].map(quote),
+      ...body.map((cells, i) => [...split(cells, cells[ci].split('\u2013')).map(cell), quote(table.rows[i + 1].classList.contains('ours') ? 'yes' : 'no')]),
+    ];
+    return `\ufeff${lines.map((l) => l.join(',')).join('\r\n')}\r\n\r\n${quote(SOURCE)}\r\n`;
+  }
+  for (const wrap of document.querySelectorAll('.card .table-wrap')) {
+    const title = wrap.closest('.card').querySelector('h2').textContent.trim(); // "English \u2192 Twi"
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'kb-btn kb-btn--secondary kb-btn--sm csv-btn';
+    b.textContent = 'Download CSV';
+    b.setAttribute('aria-label', `Download CSV: ${title}`);
+    b.addEventListener('click', () => {
+      const url = URL.createObjectURL(new Blob([toCsv(wrap.querySelector('table'))], { type: 'text/csv;charset=utf-8' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `twi-bridge-${title.toLowerCase().replace(/[^a-z]+/g, '-')}.csv`;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    wrap.after(b);
+  }
+})();
