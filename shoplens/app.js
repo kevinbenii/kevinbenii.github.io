@@ -200,6 +200,7 @@ function render(D) {
     { label: "Revenue share", key: "revenue_share", num: 1, fmt: (v) => pct(v, 1) },
     { label: "Avg orders", key: "avg_orders", num: 1 }, { label: "Days since last order", key: "avg_recency_days", num: 1 },
   ], A.segments);
+  buildNewReturning(A.monthly);
   buildWinback(A.segments);
   const cohorts = [...new Set(A.cohorts.map((c) => c.cohort_month))];
   const maxM = Math.max(...A.cohorts.map((c) => c.months_since));
@@ -407,6 +408,39 @@ function buildReorder(F, model) {
   buffer.addEventListener("change", update);
   update();
   addCsvButton("reorder");
+}
+
+// New and returning customers by month. The first month is left out: with no earlier orders to look at,
+// everyone in it counts as new. Only customers with an ID are counted.
+function newReturningRows(monthly) {
+  return monthly.slice(1).map((m, i, all) => ({
+    month: m.month.slice(0, 7), partial: i === all.length - 1, added: m.new_customers,
+    returning: m.active_customers - m.new_customers, share: m.returning_revenue_share,
+  }));
+}
+function buildNewReturning(monthly) {
+  const rows = newReturningRows(monthly), full = rows.filter((r) => !r.partial);
+  if (!full.length) return;
+  const name = (r) => new Date(r.month + "-01T00:00:00").toLocaleString("en-US", { month: "long", year: "numeric" });
+  const first = full[0], last = full[full.length - 1];
+  const low = full.reduce((a, b) => (b.added < a.added ? b : a));
+  $("nr-note").textContent = `Returning customers brought in ${pct(last.share)} of revenue in ${name(last)}, up from ${pct(first.share)} in ${name(first)}. ` +
+    `${name(low)} added the fewest new customers (${num(low.added)}). ` +
+    "The data starts in December 2010, so the early months count some older customers as new. Orders without a customer ID are left out.";
+  table("newret", [
+    { label: "Month", key: "month", fmt: (v, r) => (r.partial ? v + " (partial)" : v) },
+    { label: "New customers", key: "added", num: 1, fmt: (v) => num(v) },
+    { label: "Returning customers", key: "returning", num: 1, fmt: (v) => num(v) },
+    { label: "Revenue from returning", key: "share", num: 1, fmt: (v) => pct(v, 1) },
+  ], rows);
+  chart("ch-newret", {
+    type: "bar",
+    data: { labels: rows.map((r) => r.month), datasets: [
+      { label: "Returning customers", data: rows.map((r) => r.returning), backgroundColor: BLUE },
+      { label: "New customers", data: rows.map((r) => r.added), backgroundColor: ORANGE },
+    ] },
+    options: { aspectRatio: 1.15, scales: { x: { stacked: true }, y: { stacked: true } } },
+  });
 }
 
 // Win-back planner: what one returning order per customer would be worth, by lapsed segment.
