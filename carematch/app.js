@@ -543,6 +543,59 @@ function renderContinuity() {
   box.append(wrap, el("p", { class: "small muted" }, `Whole week, before any callout. Unfilled visits are not counted. ${Math.min(CONTINUITY_ROWS, rows.length)} of ${rows.length} clients shown; the download has them all.`));
 }
 
+// Who is hardest to cover: every caregiver called out on each day they work, one day at a time, using the
+// re-plans already in the data. "lost" is how many fewer visits that day has staffed after the re-plan.
+const COVER_ROWS = 8;
+
+function coverRows(method) {
+  const by = {};
+  for (const [key, entry] of Object.entries(state.data.callouts)) {
+    const [k, day] = key.split("|"), r = entry[method].report;
+    const row = (by[k] = by[k] || { k, name: state.cg[k].name, days: 0, visits: 0, lost: 0, worst: null });
+    const lost = r.day_coverage_before - r.day_coverage_after;
+    row.days += 1;
+    row.visits += r.orphaned;
+    row.lost += lost;
+    if (!row.worst || lost > row.worst.lost || (lost === row.worst.lost && r.orphaned > row.worst.visits)) row.worst = { day: Number(day), lost, visits: r.orphaned };
+  }
+  return Object.values(by).sort((a, b) => b.lost - a.lost || b.visits - a.visits || (a.name < b.name ? -1 : 1));
+}
+
+function renderCover() {
+  const box = document.getElementById("cover"), rows = coverRows(state.method), days = state.data.instance.days;
+  const name = { cpsat: "the CP-SAT re-plan", greedy: "the greedy dispatcher" }, other = state.method === "cpsat" ? "greedy" : "cpsat";
+  box.replaceChildren();
+  if (!rows.length) { box.append(el("p", {}, "No callouts to compare.")); return; }
+  const sum = (key) => rows.reduce((s, r) => s + r[key], 0), top = rows[0], safe = rows.filter((r) => r.worst.lost <= 0).length;
+  const theirs = coverRows(other).reduce((s, r) => s + r.lost, 0);
+  box.append(el("p", {}, `If each caregiver called out once for every day they work, ${name[state.method]} would lose ${sum("lost")} of the ${sum("visits")} visits affected, against ${theirs} for ${name[other]}. ${top.name} is hardest to cover: ${top.lost} of ${top.visits} visits over ${top.days} days would go unstaffed. ${safe} of ${rows.length} could miss any day they work without losing a visit.`));
+  const table = el("table"), head = el("tr"), thead = el("thead"), body = el("tbody");
+  ["Caregiver", "Days working", "Visits a week", "Visits lost", "Hardest day", "Try it"].forEach((h, i) => head.append(el("th", { scope: "col", class: i > 0 && i < 4 ? "num" : "" }, h)));
+  thead.append(head);
+  for (const r of rows.slice(0, COVER_ROWS)) {
+    const tr = el("tr"), go = el("button", { type: "button", class: "kb-btn kb-btn--secondary csv-btn", "aria-label": `Call ${r.name} out on ${days[r.worst.day]}` }, "Call out");
+    go.addEventListener("click", () => {
+      state.day = r.worst.day;
+      state.callout = { k: r.k, key: `${r.k}|${r.worst.day}` };
+      choose(document.getElementById("days"), document.getElementById("days").children[state.day]);
+      render();
+      const pick = document.getElementById("callout-k");
+      pick.value = r.k;
+      pick.focus({ preventScroll: true });
+      pick.closest(".card").scrollIntoView({ block: "start" });
+    });
+    const act = el("td");
+    act.append(go);
+    tr.append(el("td", {}, r.name), el("td", { class: "num" }, String(r.days)), el("td", { class: "num" }, String(r.visits)), el("td", { class: "num" }, String(r.lost)),
+      el("td", {}, `${days[r.worst.day]} (${r.worst.lost} of ${r.worst.visits} lost)`), act);
+    body.append(tr);
+  }
+  table.append(thead, body);
+  const wrap = el("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": "Caregivers who are hardest to cover" });
+  wrap.append(table);
+  box.append(wrap, el("p", { class: "small muted" }, `Starts from the CP-SAT week, with one caregiver out on one day at a time. Visits lost is the drop in staffed visits that day after the re-plan. ${Math.min(COVER_ROWS, rows.length)} of ${rows.length} caregivers shown.`));
+}
+
 function renderCalloutPanel() {
   const sel = document.getElementById("callout-k");
   const prev = sel.value;
@@ -622,6 +675,7 @@ function render() {
   renderUnfilledWhy(dayPlan);
   renderHiring();
   renderContinuity();
+  renderCover();
   renderCalloutPanel();
   renderBench();
 }

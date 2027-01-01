@@ -360,7 +360,7 @@ const html = `<!doctype html>
     </div>
     <div class="kb-footer__bar">
       <div>
-        <span>© ${new Date().getFullYear()} Kevin Beni. All rights reserved.</span>
+        <span>© 2027 Kevin Beni. All rights reserved.</span>
         <nav aria-label="Footer">
           <a href="#main">Back to top</a>
           ${ext(`${GH}/kevinbenii.github.io/blob/main/LEGAL.md`, '', 'Licenses')}

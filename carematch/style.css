@@ -101,6 +101,6 @@ td.win { color: var(--kb-good); font-weight: 700; }
 .why ul { margin: 0; padding-left: 1.2rem; font-size: var(--kb-text-sm); }
 .why li { margin-bottom: 4px; }
 
-#hiring p, #continuity p { margin: 0 0 var(--kb-s3); }
-#hiring .scroll, #continuity .scroll { overflow-x: auto; margin-bottom: var(--kb-s3); }
-#continuity td { white-space: nowrap; }
+#hiring p, #continuity p, #cover p { margin: 0 0 var(--kb-s3); }
+#hiring .scroll, #continuity .scroll, #cover .scroll { overflow-x: auto; margin-bottom: var(--kb-s3); }
+#continuity td, #cover td { white-space: nowrap; }
